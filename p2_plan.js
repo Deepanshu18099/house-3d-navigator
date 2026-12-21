@@ -2,20 +2,20 @@
 const ROOMS=[
  {id:'puja',lv:0,r:[[828,1011,1079,1193]],n:'Puja',sz:`4'-0" × 5'-6"`,d:[`3'-0" opening from the passage`,'Marble mandir with a lit niche']},
  {id:'vest',lv:0,r:[[1289,1456,1345,1569]],n:'Toilet lobby',sz:'',fl:'tileF',d:[`2'-6" door from the drawing room`,'Leads to the common washroom']},
- {id:'wash1',lv:0,r:[[1364,1456,1608,1819]],n:'Common washroom',sz:`5'-4½" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`2'-0" ventilator (south)`,'WC, vanity basin, shower']},
- {id:'wash2',lv:0,r:[[1629,1456,1944,1819]],n:'Washroom (bedroom)',sz:`7'-0" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the bedroom`,`2'-0" ventilator (south)`,'WC, vanity basin, shower']},
- {id:'mwash',lv:0,r:[[2370,895,2644,1274],[2160,1113,2370,1274]],n:'Master washroom',sz:`8'-4½" × 6'-0" + 4'-7½" × 3'-6"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the dress`,`2'-0" ventilator (east)`,'Shower with glass screen; WC and basin in the alcove']},
+ {id:'wash1',lv:0,r:[[1364,1456,1608,1819]],n:'Common washroom',sz:`5'-4½" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`2'-0" ventilator (north)`,'WC, vanity basin, shower']},
+ {id:'wash2',lv:0,r:[[1629,1456,1944,1819]],n:'Washroom (bedroom)',sz:`7'-0" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the bedroom`,`2'-0" ventilator (north)`,'WC, vanity basin, shower']},
+ {id:'mwash',lv:0,r:[[2370,895,2644,1274],[2160,1113,2370,1274]],n:'Master washroom',sz:`8'-4½" × 6'-0" + 4'-7½" × 3'-6"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the dress`,`2'-0" ventilator (west)`,'Shower with glass screen; WC and basin in the alcove']},
  {id:'dress',lv:0,r:[[2160,784,2353,1096]],n:'Dress',sz:`4'-3" × 6'-10½"`,fl:'woodF',d:['Open to the master bedroom',`2'-0" deep wardrobe, full-length mirror`,`2'-6" door to the washroom`]},
  {id:'lobby',lv:0,r:[[1961,812,2140,1274]],n:'Lobby',sz:`4'-0" wide`,d:[`5'-0" opening from the lounge`,`3'-6" doors to the master bedroom and bedroom`]},
  {id:'passage',lv:0,r:[[1096,994,1255,1193]],n:'Passage',sz:`3'-6" wide`,d:['From the foyer to the drawing room',`3'-6" door to the drawing room, puja on the side`]},
  {id:'foyer',lv:0,r:[[845,812,1255,994]],n:'Foyer',sz:`9'-0" × 4'-0"`,d:[`4'-0" main double door from the verandah`,`4'-0" opening into the lounge`,'Leads to the puja and drawing room']},
- {id:'kitchen',lv:0,r:[[845,225,1255,796]],n:'Kitchen',sz:`12'-6" × 9'-0"`,fl:'tileK',d:[`L-shaped 2'-0" counter with hob, chimney and sink`,`3'-0" window (west) and 2'-6" window (north)`,`6'-1½" open link to the stair hall`]},
- {id:'drawing',lv:0,r:[[641,1228,1255,1819],[1255,1586,1345,1819]],n:'Drawing / guest room',sz:`13'-0" × 13'-6"`,curt:1,d:[`Single guest bed 3'-0" × 6'-3" with side table`,`5'-0" window (west), 4'-0" window (south)`,`3'-6" doors from the verandah and passage`,`Built-in wardrobe 2'-0" × 5'-1½"`,'3-seater sofa, centre table, TV unit']},
- {id:'atrium',lv:0,r:[[1289,225,1927,780]],n:'Stair hall (double height)',sz:`14'-0" × 12'-1½"`,d:[`U-shaped stair, 3'-6" flights, 21 risers of 6"`,'Open void to the roof with a skylight','Two tall 2\'-6" windows on the north wall','Built-in walnut unit under the stairs: louvered wardrobe, drawers, washer bay, open shelves, sloped cupboards']},
+ {id:'kitchen',lv:0,r:[[845,225,1255,796]],n:'Kitchen',sz:`12'-6" × 9'-0"`,fl:'tileK',d:[`L-shaped 2'-0" counter with hob, chimney and sink`,`3'-0" window (east) and 2'-6" window (south)`,`6'-1½" open link to the stair hall`]},
+ {id:'drawing',lv:0,r:[[641,1228,1255,1819],[1255,1586,1345,1819]],n:'Drawing / guest room',sz:`13'-0" × 13'-6"`,curt:1,d:[`Single guest bed 3'-0" × 6'-3" with side table`,`5'-0" window (east), 4'-0" window (north)`,`3'-6" doors from the verandah and passage`,`Built-in wardrobe 2'-0" × 5'-1½"`,'3-seater sofa, centre table, TV unit']},
+ {id:'atrium',lv:0,r:[[1289,225,1927,780]],n:'Stair hall (double height)',sz:`14'-0" × 12'-1½"`,d:[`U-shaped stair, 3'-6" flights, 21 risers of 6"`,'Open void to the roof with a skylight','Two tall 2\'-6" windows on the south wall (road side)','Built-in walnut unit under the stairs: louvered wardrobe, drawers, washer bay, open shelves, sloped cupboards']},
  {id:'lounge',lv:0,r:[[1289,780,1927,1439]],n:'Lounge',sz:`14'-6" × 14'-0"`,d:['Marked Dining/Lounge on the drawing','TV cabinet, L-shaped sofa, coffee table',`4'-0" opening to the foyer, 5'-0" to the lobby`]},
- {id:'master',lv:0,r:[[1961,225,2644,784]],n:'Master bedroom',sz:`12'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`5'-0" window (east), 3'-0" window (north)`,`Wardrobe 6'-0" × 2'-0"`,'Open to the dress and washroom']},
- {id:'bed2',lv:0,r:[[1961,1308,2644,1819]],n:'Bedroom',sz:`11'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`4'-0" window (east), 3'-0" window (south)`,`Wardrobe 2'-0" × 6'-10½"`,'Attached washroom, study desk']},
- {id:'verandah',lv:0,r:[[452,379,811,1193],[452,1193,608,1223]],n:'Verandah',sz:`18'-0" × 8'-0"`,fl:'granG',wm:'clad',out:1,d:['Entry steps on the west side','Porch roof on three columns',`4'-0" main double door, 3'-6" door to the drawing room`]},
+ {id:'master',lv:0,r:[[1961,225,2644,784]],n:'Master bedroom',sz:`12'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`5'-0" window (west), 3'-0" window (south)`,`Wardrobe 6'-0" × 2'-0"`,'Open to the dress and washroom']},
+ {id:'bed2',lv:0,r:[[1961,1308,2644,1819]],n:'Bedroom',sz:`11'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`4'-0" window (west), 3'-0" window (north)`,`Wardrobe 2'-0" × 6'-10½"`,'Attached washroom, study desk']},
+ {id:'verandah',lv:0,r:[[452,379,811,1193],[452,1193,608,1223]],n:'Verandah',sz:`18'-0" × 8'-0"`,fl:'granG',wm:'clad',out:1,d:['Entry steps on the east side, from the main entry way','Porch roof on three columns',`4'-0" main double door, 3'-6" door to the drawing room`]},
  // first floor
  {id:'balcony',lv:1,r:[[1961,30,2644,192]],n:'Balcony',sz:`15'-0" × 3'-6"`,fl:'oak',wm:'clad',out:1,d:['Cantilever off the master bedroom','Grey frame and black railing, as in the exterior render']},
  {id:'void',lv:1,r:[[1289,225,1927,745]],n:'Stair cabin',sz:'',d:['Covered stairwell over the double-height stair hall',`3'-0" door out to the open first-floor terrace`,'Skylight above']},
@@ -25,11 +25,15 @@ for(const id of ['wash2','mwash','dress','lobby','bed2','master']){const r=ROOMS
 ROOMS.forEach(r=>{r.R=r.r.map(FR);r.area=Math.round(r.R.reduce((a,q)=>a+(q[2]-q[0])*(q[3]-q[1]),0));r.wm=r.wm||'paint';});
 function roomAt(lv,x,z){for(const r of ROOMS){if(r.lv!==lv)continue;for(const q of r.R)if(x>=q[0]&&x<=q[2]&&z>=q[1]&&z<=q[3])return r;}return null;}
 const SITE=[
- {n:'Street',r:[-90,-90,-30.75,140],d:['Road and footpath in front of the plot','Walk to a gate to enter']},
- {n:'Front yard & parking',r:[-30,-14,-3.5,41.5],d:[`12'-0" sliding car gate and 4'-0" pedestrian gate`,'Paved parking and a path to the verandah steps']},
- {n:'North side drive',r:[-3.5,-14,50.5,0],d:['Paved strip along the north facade','Tall stair windows and the first-floor balcony are on this side']},
- {n:'Back side space',r:[45.5,-14,50.5,41.5],d:[`5'-0" open space (as marked on the drawing)`]},
- {n:'South garden',r:[-3.5,36.5,50.5,41.5],d:['Lawn strip along the south wall']},
+ {n:'Road (south side)',r:[-300,-90,300,-42.25],d:['Road runs east–west along the south boundary',`Entry-02: 7'-6" double gate from the road`]},
+ {n:'Helper lane (east side)',r:[-46,-42.25,-30.25,90],d:['Side lane along the east boundary',`Main entry: 12'-6" double gate`]},
+ {n:'Entry-02 way',r:[-11.4,-41.5,-4,-6.3],d:[`7'-6" paved way from the road gate to the house`,'Flowering plants and shrubs along both edges']},
+ {n:'Main entry way',r:[-29.5,9.5,-6.04,22.1],d:[`12'-6" paved way from the east gate to the verandah steps`]},
+ {n:'Front lawn (south)',r:[-4,-41.5,50.5,-6.3],d:['Grass lawn with trees, facing the road']},
+ {n:'East lawns',r:[-29.5,-41.5,-11.4,48.5],d:['Grass lawns either side of the main entry way','Trees on the boundary, stone-edged flower bed to the north']},
+ {n:'North side space',r:[-11.4,36.5,50.5,48.5],d:[`12'-0" open space along the north wall`]},
+ {n:'Back side space (west)',r:[45.5,-6.3,50.5,36.5],d:[`5'-0" open space along the west wall`]},
+ {n:'Paved apron',r:[-11.4,-6.3,50.5,48.5],d:['Paving around the house']},
 ];
 
 // ---------- walls

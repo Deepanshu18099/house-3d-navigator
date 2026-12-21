@@ -20,7 +20,7 @@ const look=(x,z,tx,tz)=>Math.atan2(-(tx-x),-(tz-z));
 function place(x,z,lvY,tx,tz,pitch=-.05){const f=floorAt(x,z,lvY+.3);if(f<lvY-.5){toast('No floor there');return false;}P.x=x;P.z=z;P.feet=f;P.vy=0;P.camY=f+EYE;if(tx!==undefined)P.yaw=look(x,z,tx,tz);P.pitch=pitch;return true;}
 const lvOf=f=>f<F0-.2?'s':f<F0+.6?0:f<F1-.4?'st':1;
 const PRESETS=[
- ['Street',-34,-22,0,10,12],['Gate',-38,18.3,0,-6,18.3],['Verandah',-1.4,6.5,F0,4.5,17],['Foyer',6.8,14.8,F0,20,15],
+ ['Road (south)',-14,-57,0,14,4],['Entry-02',-7.7,-44.5,0,-7.7,0],['Main entry (east lane)',-37,15.8,0,0,15.8],['Verandah',-1.4,6.5,F0,4.5,17],['Foyer',6.8,14.8,F0,20,15],
  ['Lounge (sofa corner)',X(1765),Z(1285),F0,X(1300),Z(560)],['Under-stair library',X(1480),Z(660),F0,X(1765),Z(520)],['Kitchen',X(1170),Z(600),F0,X(900),Z(300)],
  ['Puja & passage',X(1175),Z(1120),F0,X(850),Z(1100)],['Guest room',X(760),Z(1300),F0,X(1120),Z(1700)],['Master bedroom',X(2050),Z(700),F0,X(2400),Z(300)],
  ['Master washroom',X(2540),Z(960),F0,X(2230),Z(1230)],['Bedroom',X(2060),Z(1420),F0,X(2500),Z(1700)],['Stairs',X(1370),Z(640),F0,X(1370),Z(300)],
@@ -59,7 +59,7 @@ $('card').onclick=()=>{if(innerWidth<700)$('card').classList.toggle('min');};if(
 const MC=$('map'),MX=MC.getContext('2d');let mapL='auto';
 document.querySelectorAll('#maptabs button').forEach(b=>b.onclick=()=>{mapL=mapL===b.dataset.l?'auto':b.dataset.l;});
 function mapView(){const l=mapL==='auto'?(lvOf(P.feet)==='st'?(P.feet>F0+5?1:0):lvOf(P.feet)):(mapL==='s'?'s':+mapL);
- const b=l==='s'?[-34,-17,53,45]:[-6.5,-4.5,47,38];const sc=Math.min(MC.width/(b[2]-b[0]),MC.height/(b[3]-b[1]));return {l,b,sc,ox:(MC.width-(b[2]-b[0])*sc)/2,oy:(MC.height-(b[3]-b[1])*sc)/2};}
+ const b=l==='s'?[-47,-50,53,52]:[-6.5,-4.5,47,38];const sc=Math.min(MC.width/(b[2]-b[0]),MC.height/(b[3]-b[1]));return {l,b,sc,ox:(MC.width-(b[2]-b[0])*sc)/2,oy:(MC.height-(b[3]-b[1])*sc)/2};}
 const RC={wash:'#cfe0e6',bed:'#efdcc6',out:'#dfe6d0',def:'#f1ebe1'};
 function drawMap(){const v=mapView(),{l,b,sc,ox,oy}=v,tx=x=>ox+(x-b[0])*sc,tz=z=>oy+(z-b[1])*sc,dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
  MX.clearRect(0,0,MC.width,MC.height);document.querySelectorAll('#maptabs button').forEach(q=>q.classList.toggle('on',String(l)===q.dataset.l));
@@ -69,6 +69,7 @@ function drawMap(){const v=mapView(),{l,b,sc,ox,oy}=v,tx=x=>ox+(x-b[0])*sc,tz=z=
   for(const r of rooms){if(r.id==='vest'||r.id==='void')continue;const q=r.R[0];MX.fillText(r.n.replace(' (bedroom)','').replace('Common ','').replace('Stair hall (double height)','Stairs'),tx((q[0]+q[2])/2),tz((q[1]+q[3])/2)+4);}}
  for(const w of (l==='s'?[...WALL2D.s,...WALL2D[0]]:WALL2D[l])){MX.fillStyle=w.k==='s'?(dark?'#7aa':'#6d98a6'):(dark?'#ddd':'#2b2724');const q=w.r;MX.fillRect(tx(q[0]),tz(q[1]),Math.max(1,(q[2]-q[0])*sc),Math.max(1,(q[3]-q[1])*sc));}
  if(l===0||l==='s'){MX.strokeStyle='#8a5130';MX.lineWidth=1;for(const s of ST){MX.strokeRect(tx(s.x1),tz(s.z1),(s.x2-s.x1)*sc,(s.z2-s.z1)*sc);}}
+ MX.save();MX.translate(MC.width-22,MC.height-30);MX.fillStyle=dark?'#ddd':'#2b2724';MX.beginPath();MX.moveTo(0,14);MX.lineTo(-7,-4);MX.lineTo(7,-4);MX.fill();MX.font='800 13px Manrope,sans-serif';MX.textAlign='center';MX.fillText('N',0,-10);MX.restore();
  const pl=lvOf(P.feet),same=l==='s'||pl===l||pl==='st';if(same){const px=tx(P.x),pz=tz(P.z),fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);
   MX.fillStyle='rgba(138,81,48,.25)';MX.beginPath();MX.moveTo(px,pz);const a=Math.atan2(fz,fx);MX.arc(px,pz,34,a-.6,a+.6);MX.fill();
   MX.fillStyle='#8a5130';MX.beginPath();MX.arc(px,pz,6,0,6.3);MX.fill();MX.strokeStyle='#fff';MX.lineWidth=2;MX.stroke();}}
@@ -90,7 +91,7 @@ function step(dt){if(mode==='walk'){const run=keys.ShiftLeft||keys.ShiftRight,sp
   P.camY+=(P.feet+EYE-P.camY)*(P.ground?Math.min(1,dt*12):1);camera.position.set(P.x,P.camY+Math.sin(bob)*.06,P.z);camera.rotation.set(P.pitch,P.yaw,0);}
  else orbit.update();
  let moving=false;for(const d of DOORS){const near=Math.hypot(P.x-d.x,P.z-d.z)<(d.r||5.5)&&Math.abs(P.feet-d.y)<3&&mode==='walk';const t=near?1:0;if(Math.abs(d.t-t)>.001){d.t+=(t-d.t)*Math.min(1,dt*3.2);moving=true;
-  const e=d.t*d.t*(3-2*d.t);if(d.slide)d.p.position.z=-9+d.slide*e;else d.p.rotation.y=d.open*e;}}
+  const e=d.t*d.t*(3-2*d.t);d.p.rotation.y=(d.base||0)+d.open*e;}}
  if(moving&&(acc+=dt)>.15){acc=0;renderer.shadowMap.needsUpdate=true;}
  if((lt+=dt)>.25){lt=0;const cp=camera.position;const best=ANCH.map(a=>[a,(a[0]-cp.x)**2+((a[1]-cp.y)*1.8)**2+(a[2]-cp.z)**2]).sort((a,b)=>a[1]-b[1]).slice(0,4);POOL.forEach((l,i)=>{l.position.set(...best[i][0]);});updCard();}
  if(mode==='drone'&&cut!=='all'){const lv=cut==='gf'?0:1;for(const o of labs){const on=o.r.lv===lv;if(!on){o.d.style.display='none';continue;}tmpV.copy(o.v).project(camera);const vis=tmpV.z<1;o.d.style.display=vis?'block':'none';if(vis){o.d.style.left=(tmpV.x*.5+.5)*innerWidth+'px';o.d.style.top=(-tmpV.y*.5+.5)*innerHeight+'px';}}}
@@ -102,7 +103,7 @@ let frames=0;function loop(){const dt=Math.min(.05,clock.getDelta());step(dt);re
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({x:P.x,z:P.z,feet:P.feet,yaw:P.yaw,pitch:P.pitch,mode,started:startedFlag}));
 let startedFlag=false;
 function boot(d){d=d||{};if(d.started){Object.assign(P,{x:d.x,z:d.z,feet:d.feet,yaw:d.yaw,pitch:d.pitch,camY:d.feet+EYE});startedFlag=true;if(d.mode==='drone')setMode('drone');}
- else{place(-34,-22,0,10,12);$('start').style.display='grid';}
+ else{place(-14,-57,0,14,4);$('start').style.display='grid';}
  $('jump').onpointerdown=e=>{e.preventDefault();jumpReq=true;};
  $('go').onclick=()=>{$('start').style.display='none';startedFlag=true;canvas.focus();};
  $('load').style.display='none';updCard();loop();window.__ready=true;}
