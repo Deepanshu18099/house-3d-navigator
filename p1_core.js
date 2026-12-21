@@ -76,7 +76,7 @@ mat('counter',{map:tGran,roughness:.15},[3,3]);mat('emit',{color:0xffffff,emissi
 mat('glass',{color:0xb7d0da,roughness:.05,metalness:.1,transparent:true,opacity:.28,depthWrite:false});
 mat('jaali',{map:tJaali,alphaTest:.5,side:THREE.DoubleSide,roughness:.8,color:0x55585b},[2,2]);
 // wall colour theme: null keeps the plain paint; a branch can set {rooms:{id:'hex',base:'hex'},accent:[[level,[plan rect],'hex'],...]}
-const THEME=null;
+const THEME={"rooms":{"base":"efe4d2","lounge":"e6d3b6","foyer":"eadbc2","passage":"eadbc2","puja":"efc36a","drawing":"e8cdb4","kitchen":"f1e3c6","master":"e2bfa3","bed2":"ead2a2","lobby":"eadbc2","dress":"e6d3b6","atrium":"e6d3b6","ffhall":"e9d8bd","void":"e9d8bd"},"accent":[[0,[1880,780,1927,1439],"c26b4a"],[0,[641,1780,1345,1819],"a85a3c"],[0,[1961,225,2644,265],"9c4f36"],[1,[1961,225,2644,265],"9c4f36"],[0,[1961,1308,2644,1348],"c4913b"],[1,[1961,1308,2644,1348],"c4913b"],[1,[1289,1400,1927,1439],"b8613f"]]};   // branch colours-terracotta
 function paintKey(hex){const k='pt'+hex;if(!MAT[k])mat(k,{color:parseInt(hex,16),roughness:.93});return k;}
 for(const k of ['marble','tileF','tileK','woodF','granG','terr','oak','rug','stone','paver','road','grass']){MAT[k+'_o']=MAT[k].clone();Object.assign(MAT[k+'_o'],{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});MS[k+'_o']=MS[k];}
 
