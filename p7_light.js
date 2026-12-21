@@ -52,6 +52,7 @@ const lampLux=r=>!r.on?0:r.kind==='pend'?7*600*.4/(r.area/10.764):r.np*(r.kind==
 function ownDay(r){if(r.out)return 0;let sky=0,sunIn=0;for(const w of r.win){if(w.d&&w.d.t<.5)continue;sky+=w.A;const c=w.nx*SUN.dir.x+w.nz*SUN.dir.z;if(SUN.el>0&&c>0)sunIn+=w.A*c;}
  return (sky*.7*65*SUN.Esky/100+sunIn*.7*SUN.Esun*.45)/(r.Atot*.75);}
 {const a=LR.find(q=>q.id==='atrium'),b=LR.find(q=>q.id==='lounge');if(a&&b&&!a.link.some(l=>l.q===b)){a.link.push({q:b});b.link.push({q:a});}}   // stair hall and lounge are one open space
+{const a=LR.find(q=>q.id==='ffhall'),b=LR.find(q=>q.id==='ff_lobby');if(a&&b){a.link.push({q:b});b.link.push({q:a});}}   // glass-doors: first-floor hall and lobby are one space
 const dayLux=r=>ownDay(r)+.3*r.link.reduce((a,l)=>a+(l.d&&l.d.t<.5?0:ownDay(l.q)),0);
 const roomLux=r=>lampLux(r)+dayLux(r);
 const sunWins=r=>r.win.filter(w=>!(w.d&&w.d.t<.5)&&SUN.el>0&&w.nx*SUN.dir.x+w.nz*SUN.dir.z>0).length;

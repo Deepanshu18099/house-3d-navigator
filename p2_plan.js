@@ -19,10 +19,11 @@ const ROOMS=[
  // first floor
  {id:'balcony',lv:1,r:[[1961,30,2644,192]],n:'Balcony',sz:`15'-0" × 3'-6"`,fl:'oak',wm:'clad',out:1,d:['Cantilever off the master bedroom','Grey frame and black railing, as in the exterior render']},
  {id:'void',lv:1,r:[[1289,225,1927,780]],n:'Stairwell',sz:'',d:['Opens straight into the first-floor hall (no cabin wall, no door)','Glass balustrade along the edge of the well','Skylight above']},
- {id:'ffhall',lv:1,r:[[1289,780,1927,1439]],n:'First-floor hall',sz:`14'-6" × 14'-0"`,d:['Closed hall over the lounge, the same size','The stairs arrive straight into it',`5'-0" opening into the bedroom lobby: direct access to the rooms`,`3'-6" door out to the open terrace (east)`,`6'-0" window to the pergola (east), 5'-0" window (north)`]},
+ {id:'ffhall',lv:1,r:[[1289,780,1927,1439],[1927,812,1961,1274]],n:'First-floor hall',sz:`14'-6" × 14'-0"`,d:['Closed hall over the lounge, the same size','The stairs arrive straight into it','No wall to the bedroom lobby: hall and lobby are one space',`3'-6" door out to the open terrace (east)`,`6'-0" window to the pergola (east), 5'-0" window (north)`]},
  {id:'terrace',lv:1,r:[[1255,1439,1608,1853],[811,50,1255,1193],[608,1193,1255,1853],[440,365,811,1235]],n:'Open terrace',sz:'',fl:'terr',wm:'clad',out:1,d:['Open over the hall washroom, kitchen, foyer, puja, drawing room and verandah',`Reached through the 3'-6" door in the east wall of the first-floor hall`,'Joins the roof terrace over the kitchen, foyer, puja, drawing room and verandah','Doors from the stair cabin and to the bedroom lobby','Parapet with black railing, pergola sit-out']},
 ];
 for(const id of ['wash2','mwash','dress','lobby','bed2','master']){const r=ROOMS.find(q=>q.id===id);ROOMS.splice(ROOMS.findIndex(q=>q.id==='terrace'),0,{...r,id:'ff_'+id,lv:1,d:['Same layout as the ground floor',...r.d]});}
+{const r=ROOMS.find(q=>q.id==='ff_lobby');if(r)r.d=['Open to the first-floor hall: no wall between them',`3'-6" doors to the master bedroom and bedroom`];}   // glass-doors
 ROOMS.forEach(r=>{r.R=r.r.map(FR);r.area=Math.round(r.R.reduce((a,q)=>a+(q[2]-q[0])*(q[3]-q[1]),0));r.wm=r.wm||'paint';});
 function roomAt(lv,x,z){for(const r of ROOMS){if(r.lv!==lv)continue;for(const q of r.R)if(x>=q[0]&&x<=q[2]&&z>=q[1]&&z<=q[3])return r;}return null;}
 const SITE=[
@@ -91,7 +92,8 @@ const W0=[
  [[1961,1274,2644,1308],[{a:1961,b:2121,t:'d',h:'a',sw:1}]],
 ];
 const SHARED=W0.slice(-10); // lobby/bedroom wing internal walls repeat upstairs
-const SHARED1=SHARED;   // glass-doors: the first-floor hall is indoors, so the lobby gets the same 5'-0" arch as the ground floor
+// glass-doors: no wall between the first-floor hall and the bedroom lobby (kept only beside the bedroom, from 1274 down)
+const SHARED1=SHARED.filter(w=>!(w[0][0]===1927&&w[0][1]===812)).map(w=>w[0][0]===1927&&w[0][1]===1045?[[1927,1274,1961,1456]]:w);
 const W1=[
  [[1255,192,1961,225],[{a:1462,b:1573,t:'tall',sill:0,head:9},{a:1642,b:1756,t:'tall',sill:0,head:9}]],
  [[1961,192,2678,225],[{a:1961,b:2140,t:'fd'}]],
