@@ -82,79 +82,71 @@ rail('ff',1,X(1961),X(2644),Z(42),F1,3.5);rail('ff',0,Z(30),Z(192),X(1975),F1,3.
 // ---------- staircase (U-shape, 21 risers of 6") with storage + bookshelves underneath
 const SX0=X(1289),SX1=X(1450),SX2=X(1765),SX3=X(1927),SZ0=Z(225),SZ1=Z(385),SZ2=Z(500),SZE=Z(745);
 const t1=(SZ2-SZ1)/3,t2=(SX2-SX1)/7,t3=(SZE-SZ1)/8,ST=[];
-for(let k=1;k<=3;k++)ST.push({x1:SX0,x2:SX1,z1:SZ2-t1*k,z2:SZ2-t1*(k-1),top:F0+.5*k,n:'Z'});
-ST.push({x1:SX0,x2:SX1,z1:SZ0,z2:SZ1,top:F0+2});
-for(let k=5;k<=11;k++)ST.push({x1:SX1+t2*(k-5),x2:SX1+t2*(k-4),z1:SZ0,z2:SZ1,top:F0+.5*k,n:'x',f2:1});
-ST.push({x1:SX2,x2:SX3,z1:SZ0,z2:SZ1,top:F0+6,l2:1});
-for(let k=13;k<=20;k++)ST.push({x1:SX2,x2:SX3,z1:SZ1+t3*(k-13),z2:SZ1+t3*(k-12),top:F0+.5*k,n:'z',f3:1});
+// branch mirror-stairs: the U is reversed. It starts at the lounge line on the west side (right of the drawing),
+// climbs the long flight north, crosses, and arrives over the short flight on the kitchen side onto a first-floor gallery.
+// n = side of the riser (front) of each tread
+for(let k=1;k<=8;k++)ST.push({x1:SX2,x2:SX3,z1:SZE-t3*k,z2:SZE-t3*(k-1),top:F0+.5*k,n:'Z',f1:1});
+ST.push({x1:SX2,x2:SX3,z1:SZ0,z2:SZ1,top:F0+4.5,land:1});
+for(let k=10;k<=16;k++)ST.push({x1:SX2-t2*(k-9),x2:SX2-t2*(k-10),z1:SZ0,z2:SZ1,top:F0+.5*k,n:'X',f2:1});
+ST.push({x1:SX0,x2:SX1,z1:SZ0,z2:SZ1,top:F0+8.5,land:1});
+for(let k=18;k<=20;k++)ST.push({x1:SX0,x2:SX1,z1:SZ1+t1*(k-18),z2:SZ1+t1*(k-17),top:F0+.5*k,n:'z',f3:1});
 const BOOKC=['#7a3b2e','#2f4858','#c4923a','#3f6f6a','#d9cbb4','#5b4a6b','#a65a3a','#1f2a33','#8a9a5b','#e6dfd2','#9c2f2f','#476a8a'].map(C);
-function storage(r,face,y0,h,type){const f=LF(r,face),L=f.L,D=f.D,g='gf',wh=C('#ece7de');
- lb(g,'lac',f,0,L,0,.06,y0,y0+h,{col:wh,solid:1});lb(g,'lac',f,0,.05,0,D,y0,y0+h,{col:wh});lb(g,'lac',f,L-.05,L,0,D,y0,y0+h,{col:wh});
- lb(g,'lac',f,0,L,0,D-.05,y0,y0+.25,{col:C('#3a3632')});lb(g,'lac',f,0,L,0,D,y0+h-.06,y0+h,{col:wh});
- const closedTo=type==='closed'?h:type==='mixed'?Math.min(2.2,h):0;
- if(closedTo>0){const n=closedTo>2.6?1:Math.max(1,Math.round(closedTo/1.1));const hh=(closedTo-.3)/n;
-  for(let i=0;i<n;i++){lb(g,'wood',f,.04,L-.04,D-.06,D,y0+.27+i*hh,y0+.25+(i+1)*hh-.03);lb(g,'metal',f,L/2-.18,L/2+.18,D,D+.05,y0+.25+(i+1)*hh-.25,y0+.25+(i+1)*hh-.2);}}
- for(let y=y0+Math.max(closedTo,.25);y<y0+h-.9;y+=1.15){lb(g,'oak',f,.05,L-.05,.06,D,y,y+.06);
-  let u=.1;while(u<L-.2){const bw=.07+R()*.1,bh=.55+R()*.4;if(R()<.08){u+=.2;continue;}lb(g,'books',f,u,u+bw,.3,.3+.55+R()*.15,y+.06,y+.06+bh,{col:BOOKC[(R()*BOOKC.length)|0]});u+=bw+.01;}}}
-// branch mirror-stairs: the U is reflected about its centre line (x = (SX0+SX3)/2) after it is built
-const MIR=true,MIRX=x=>SX0+SX3-x,PASS=SZ1+4*t3;   // PASS: end of the under-stair unit; walk-through to the kitchen beyond
-const mirSnap={buf:new Map([...BUF].map(([id,b])=>[id,{v:b.p.length/3,i:b.i.length}])),sol:SOLIDS.length,walk:WALK.length,mesh:GROUPS.gf.children.length};
-for(const s of ST){const low=s.top-F0<=2.05,yb=low?F0:s.top-1.1,yt=s.top-.12;
- if(s.f2)hexa('gf','paint',[[s.x1,yb,s.z1],[s.x2,yb+.5,s.z1],[s.x2,yb+.5,s.z2],[s.x1,yb,s.z2],[s.x1,yt,s.z1],[s.x2,yt,s.z1],[s.x2,yt,s.z2],[s.x1,yt,s.z2]]);
- else if(s.f3)hexa('gf','paint',[[s.x1,yb,s.z1],[s.x2,yb,s.z1],[s.x2,yb+.5,s.z2],[s.x1,yb+.5,s.z2],[s.x1,yt,s.z1],[s.x2,yt,s.z1],[s.x2,yt,s.z2],[s.x1,yt,s.z2]]);
- else box('gf','paint',s.x1,yb,s.z1,s.x2,yt,s.z2);
- let [a,b,c,d]=[s.x1,s.z1,s.x2,s.z2];if(s.n==='Z')d+=.08;if(s.n==='x')a-=.08;if(s.n==='z')b-=.08;
+const D0=2.6;  // depth of the under-stair unit
+for(const s of ST){const low=s.top-F0<=2.05,yb=low?F0:s.top-1.1,yt=s.top-.12,{x1,x2,z1,z2}=s;
+ if(low||s.land)box('gf','paint',x1,yb,z1,x2,yt,z2);
+ else{const fb=(x,z)=>(s.n==='x'&&x===x1)||(s.n==='X'&&x===x2)||(s.n==='z'&&z===z1)||(s.n==='Z'&&z===z2)?yb:yb+.5;  // bottom slopes up away from the riser
+  hexa('gf','paint',[[x1,fb(x1,z1),z1],[x2,fb(x2,z1),z1],[x2,fb(x2,z2),z2],[x1,fb(x1,z2),z2],[x1,yt,z1],[x2,yt,z1],[x2,yt,z2],[x1,yt,z2]]);}
+ let [a,b,c,d]=[x1,z1,x2,z2];if(s.n==='Z')d+=.08;if(s.n==='X')c+=.08;if(s.n==='z')b-=.08;
  box('gf','oak',a,s.top-.12,b,c,s.top,d);
- SOLIDS.push({x1:s.x1,x2:s.x2,z1:s.z1,z2:s.z2,y1:(s.f2||s.f3)?yb:F0,y2:s.top});WALK.push({x1:s.x1,x2:s.x2,z1:s.z1,z2:s.z2,y:s.top});
- if(low)continue;const h=s.top-1.1-F0;
- if(s.f2){box('gf','paint',s.x1,F0,SZ0,s.x2,F0+h,SZ1-2.6);box('gf','emit',(s.x1+s.x2)/2-.2,s.top+.5,SZ0,(s.x1+s.x2)/2+.2,s.top+.58,SZ0+.04);}
- if(s.f3){if(s.z2<=PASS+.01)box('gf','paint',SX2+2.6,F0,s.z1,SX3,F0+h,s.z2);box('gf','emit',SX3-.04,s.top+.5,(s.z1+s.z2)/2-.2,SX3,s.top+.58,(s.z1+s.z2)/2+.2);}
- if(s.l2)box('gf','paint',SX2,F0,SZ0,SX3,s.top-1.1,SZ1,{solid:1});}
+ SOLIDS.push({x1,x2,z1,z2,y1:low?F0:yb,y2:s.top});WALK.push({x1,x2,z1,z2,y:s.top});
+ if(low)continue;
+ if(s.land)box('gf','paint',x1,F0,z1,x2,yb,z2,{solid:1});                                    // landings: enclosed corners
+ if(s.f2){box('gf','paint',x1,F0,SZ0,x2,yb,SZ1-D0);box('gf','emit',(x1+x2)/2-.2,s.top+.5,SZ0,(x1+x2)/2+.2,s.top+.58,SZ0+.04);}
+ if(s.f1){box('gf','paint',SX2+D0,F0,z1,SX3,yb,z2);box('gf','emit',SX3-.04,s.top+.5,(z1+z2)/2-.2,SX3,s.top+.58,(z1+z2)/2+.2);}
+ if(s.f3){box('gf','paint',SX0,F0,z1,SX1-D0,yb,z2);box('gf','emit',SX0,s.top+.5,(z1+z2)/2-.2,SX0+.04,s.top+.58,(z1+z2)/2+.2);}}
+for(const s of ST)if(s.f1&&s.top-F0<=2.05)box('gf','emit',SX3-.04,s.top+.5,(s.z1+s.z2)/2-.2,SX3,s.top+.58,(s.z1+s.z2)/2+.2);
 // under-stair built-in: one continuous walnut unit whose top follows the stair slope
-// (tall louvered wardrobe -> drawers -> open shelves over a washing-machine bay -> sloped cupboards on the lower flight)
-{const g='gf',y0=F0,D=2.6,WAL=C('#ffffff'),DK=C('#4a2c1c'),KICK=C('#2f2a26');
+{const g='gf',y0=F0,D=D0,WAL=C('#ffffff'),DK=C('#4a2c1c'),KICK=C('#2f2a26');
  const run=(r,face,H,secs)=>{const f=LF(r,face),L=f.L,top=u=>y0+H(u)-.02;
-  for(let u=0;u<L;u+=1){const q=f.m(u,Math.min(L,u+1),0,D);SOLIDS.push({x1:q[0],x2:q[2],z1:q[1],z2:q[3],y1:y0,y2:y0+H(u)});}
-  lbs(g,'lac',f,0,L,.05,D-.06,y0,top(0),top(L),DK);                       // carcass / back
-  lb(g,'lac',f,0,L,D-.14,D-.06,y0,y0+.3,{col:KICK});                        // recessed kick
-  lbs(g,'wood',f,0,L,D-.06,D+.02,top(0)-.14,top(0),top(L),WAL,top(L)-.14);  // sloped top board
+  for(let u=0;u<L;u+=1){const q=f.m(u,Math.min(L,u+1),0,D);SOLIDS.push({x1:q[0],x2:q[2],z1:q[1],z2:q[3],y1:y0,y2:y0+Math.min(H(u),H(Math.min(L,u+1)))});}
+  lbs(g,'lac',f,0,L,.05,D-.06,y0,top(0),top(L),DK);
+  lb(g,'lac',f,0,L,D-.14,D-.06,y0,y0+.3,{col:KICK});
+  lbs(g,'wood',f,0,L,D-.06,D+.02,top(0)-.14,top(0),top(L),WAL,top(L)-.14);
   for(const [a,b,kind] of secs){
    lb(g,'wood',f,a-.03,a+.03,.05,D+.02,y0+.3,top(a));lb(g,'wood',f,b-.03,b+.03,.05,D+.02,y0+.3,top(b));
-   const door=(u1,u2,y1,y2,hu)=>{lb(g,'wood',f,u1+.02,u2-.02,D-.06,D,y1+.02,y2-.02);if(hu!==undefined)lb(g,'metal',f,hu-.025,hu+.025,D,D+.06,y1+(y2-y1)*.45,y1+(y2-y1)*.45+1.3);};
    if(kind==='louver'){const yt=Math.min(top(a),top(b))-.16,w=(b-a)/2;
     for(let i=0;i<2;i++){const u1=a+i*w+.03,u2=a+(i+1)*w-.03;lb(g,'lac',f,u1,u2,D-.08,D-.05,y0+.32,yt,{col:DK});
-     lb(g,'wood',f,u1,u1+.16,D-.06,D,y0+.32,yt);lb(g,'wood',f,u2-.16,u2,D-.06,D,y0+.32,yt);lb(g,'wood',f,u1,u2,D-.06,D,y0+.32,y0+.5);lb(g,'wood',f,u1,u2,D-.06,D,yt-.18,yt);
-     for(let yy=y0+.55;yy<yt-.25;yy+=.17)lb(g,'wood',f,u1+.16,u2-.16,D-.07,D-.01,yy,yy+.09);
-     const hu=i?u1+.1:u2-.1;lb(g,'metal',f,hu-.025,hu+.025,D,D+.06,y0+2.6,y0+4.6);}
+     lb(g,'wood',f,u1,u1+.14,D-.06,D,y0+.32,yt);lb(g,'wood',f,u2-.14,u2,D-.06,D,y0+.32,yt);lb(g,'wood',f,u1,u2,D-.06,D,y0+.32,y0+.5);lb(g,'wood',f,u1,u2,D-.06,D,yt-.18,yt);
+     for(let yy=y0+.55;yy<yt-.25;yy+=.17)lb(g,'wood',f,u1+.14,u2-.14,D-.07,D-.01,yy,yy+.09);
+     const hu=i?u1+.09:u2-.09;lb(g,'metal',f,hu-.025,hu+.025,D,D+.06,y0+2.6,y0+4.6);}
     lbs(g,'wood',f,a+.03,b-.03,D-.06,D,yt+.02,top(a)-.16,top(b)-.16);}
-   else if(kind==='drawers'){const yt=y0+2.85,n=3,dh=(yt-y0-.3)/n;for(let i=0;i<n;i++){const y1=y0+.3+i*dh;door(a+.04,b-.04,y1,y1+dh);lb(g,'metal',f,(a+b)/2-.4,(a+b)/2+.4,D,D+.05,y1+dh-.28,y1+dh-.23);}}
+   else if(kind==='drawers'){const yt=y0+2.85,n=3,dh=(yt-y0-.3)/n;for(let i=0;i<n;i++){const y1=y0+.3+i*dh;lb(g,'wood',f,a+.06,b-.06,D-.06,D,y1+.02,y1+dh-.02);lb(g,'metal',f,(a+b)/2-.4,(a+b)/2+.4,D,D+.05,y1+dh-.28,y1+dh-.23);}}
    else if(kind==='washer'){const q=f.m((a+b)/2-.95,(a+b)/2+.95,D-2.1,D-.1);box(g,'steel',q[0],y0+.05,q[1],q[2],y0+2.8,q[3]);
-    const c=f.p((a+b)/2,D-.08),dm=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.06,32),new THREE.MeshStandardMaterial({color:0x1b2430,roughness:.08,metalness:.4}));
-    dm.position.set(c[0],y0+1.25,c[1]);dm.rotation.set(face==='W'?0:Math.PI/2,0,face==='W'?Math.PI/2:0);GROUPS.gf.add(dm);
-    const rg=new THREE.Mesh(new THREE.TorusGeometry(.66,.06,10,40),hMat);rg.position.copy(dm.position);rg.rotation.set(0,face==='W'?Math.PI/2:0,0);GROUPS.gf.add(rg);
+    const c=f.p((a+b)/2,D-.08),ew=face==='W'||face==='E',dm=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.06,32),new THREE.MeshStandardMaterial({color:0x1b2430,roughness:.08,metalness:.4}));
+    dm.position.set(c[0],y0+1.25,c[1]);dm.rotation.set(ew?0:Math.PI/2,0,ew?Math.PI/2:0);GROUPS.gf.add(dm);
+    const rg=new THREE.Mesh(new THREE.TorusGeometry(.66,.06,10,40),hMat);rg.position.copy(dm.position);rg.rotation.set(0,ew?Math.PI/2:0,0);GROUPS.gf.add(rg);
     const pq=f.m((a+b)/2+.2,(a+b)/2+.85,D-.12,D-.09);box(g,'screen',pq[0],y0+2.35,pq[1],pq[2],y0+2.6,pq[3]);}
-   else if(kind==='slope'){lbs(g,'wood',f,a+.04,b-.04,D-.06,D,y0+.32,top(a)-.18,top(b)-.18);const hu=b-.25;lb(g,'metal',f,hu-.025,hu+.025,D,D+.06,y0+.6,y0+Math.min(1.6,H(b)-.6));}
-   else if(kind==='open'){lb(g,'wood',f,a,b,.05,D,y0+2.85,y0+2.95);                      // counter board over drawers + washer
-    const sh=y0+4.25;if(top(a)>sh+.6)lb(g,'wood',f,a,b,.05,D,sh,sh+.07);
+   else if(kind==='slope'){lbs(g,'wood',f,a+.04,b-.04,D-.06,D,y0+.32,top(a)-.18,top(b)-.18);const hu=H(a)<H(b)?b-.25:a+.25;lb(g,'metal',f,hu-.025,hu+.025,D,D+.06,y0+.6,y0+Math.min(1.6,Math.min(H(a),H(b))-.5));}
+   else if(kind==='open'){lb(g,'wood',f,a,b,.05,D,y0+2.85,y0+2.95);
+    const sh=y0+4.25,lo=Math.min(top(a),top(b));if(lo>sh+.6)lb(g,'wood',f,a,b,.05,D,sh,sh+.07);
     const it=(u1,u2,v1,v2,ya,yb,k,c)=>lb(g,k,f,u1,u2,v1,v2,ya,yb,{col:c});
-    it(a+.3,a+.62,.8,1.1,y0+2.95,y0+3.85,'ceramic',WAL);it(a+.75,a+1.0,.8,1.05,y0+2.95,y0+3.75,'lac',C('#5b7fa6'));it(a+1.4,a+2.5,.6,1.9,y0+2.95,y0+3.5,'oak',C('#d9c39a'));
-    if(top(a)>sh+.6){it(a+.35,a+.6,.9,1.15,sh+.07,sh+.75,'lac',C('#e9e4da'));it(a+.75,a+1.0,.9,1.15,sh+.07,sh+.7,'lac',C('#7b5a3a'));
-     let u=a+1.6;while(u<b-.4){const bw=.08+R()*.08;lb(g,'books',f,u,u+bw,.5,1.2,sh+.07,sh+.07+.6+R()*.3,{col:BOOKC[(R()*BOOKC.length)|0]});u+=bw+.012;}}}}
+    it(a+.3,a+.62,.8,1.1,y0+2.95,y0+3.85,'ceramic',WAL);it(a+.75,a+1.0,.8,1.05,y0+2.95,y0+3.75,'lac',C('#5b7fa6'));it(b-2.3,b-1.2,.6,1.9,y0+2.95,y0+3.5,'oak',C('#d9c39a'));
+    if(lo>sh+.6){it(b-.6,b-.35,.9,1.15,sh+.07,sh+.75,'lac',C('#e9e4da'));it(b-1.0,b-.75,.9,1.15,sh+.07,sh+.7,'lac',C('#7b5a3a'));
+     let u=a+.2;while(u<b-1.4){const bw=.08+R()*.08;lb(g,'books',f,u,u+bw,.5,1.2,sh+.07,sh+.07+.6+R()*.3,{col:BOOKC[(R()*BOOKC.length)|0]});u+=bw+.012;}}}}
  };
- const t3L=SZE-SZ1,t2L=SX2-SX1;
- run([SX2,SZ1,SX2+D,PASS],'W',u=>5.4+u*.5/t3,[[0,1.98,'washer'],[1.98,PASS-SZ1,'drawers'],[0,PASS-SZ1,'open']]);  // high end left open: passage to the kitchen
- run([SX1,SZ1-D,SX2,SZ1],'S',u=>1.4+u*.5/t2,[[0,2.3,'slope'],[2.3,4.6,'slope'],[4.6,t2L,'slope']]);}
+ const L2=SX2-SX1;
+ run([SX1-D,SZ1,SX1,SZ2],'E',u=>7.9+u*.5/t1,[[0,SZ2-SZ1,'louver']]);                                     // tall wardrobe under the short flight
+ run([SX1,SZ1-D,SX2,SZ1],'S',u=>3.9+(L2-u)*.5/t2,[[0,2.05,'drawers'],[2.05,4.1,'washer'],[0,4.1,'open'],[4.1,5.5,'slope'],[5.5,L2,'slope']]);
+ run([SX2,SZ1,SX2+D,SZ1+4*t3],'W',u=>3.4-u*.5/t3,[[0,1.98,'slope'],[1.98,4*t3,'slope']]);}             // low cupboards under the long flight
 // glass balustrade with walnut handrail on the open side of each flight
 function glassRail(A,B){bar('gf','glass',[A[0],A[1]-.8,A[2]],[B[0],B[1]-.8,B[2]],.04,3.9);bar('gf','wood',[A[0],A[1]+3.1,A[2]],[B[0],B[1]+3.1,B[2]],.22,.14);}
-glassRail([SX1+.05,F0+.5,SZ2],[SX1+.05,F0+2,SZ1]);
-glassRail([SX1,F0+2.5,SZ1+.05],[SX2,F0+6,SZ1+.05]);
-glassRail([SX2-.05,F0+6.5,SZ1],[SX2-.05,F1,SZE]);
-for(const s of ST){if(s.f2)SOLIDS.push({x1:s.x1,x2:s.x2,z1:SZ1-.05,z2:SZ1+.15,y1:s.top,y2:s.top+3.2});if(s.f3)SOLIDS.push({x1:SX2-.15,x2:SX2+.05,z1:s.z1,z2:s.z2,y1:s.top,y2:s.top+3.2});if(s.n==='Z')SOLIDS.push({x1:SX1-.05,x2:SX1+.15,z1:s.z1,z2:s.z2,y1:s.top,y2:s.top+3.2});}
-if(MIR){for(const [id,bf] of BUF){const s0=mirSnap.buf.get(id)||{v:0,i:0};
-  for(let v=s0.v;v<bf.p.length/3;v++){bf.p[3*v]=MIRX(bf.p[3*v]);bf.n[3*v]=-bf.n[3*v];}
-  for(let i=s0.i;i<bf.i.length;i+=3){const t=bf.i[i+1];bf.i[i+1]=bf.i[i+2];bf.i[i+2]=t;}}
- for(const arr of [SOLIDS.slice(mirSnap.sol),WALK.slice(mirSnap.walk),ST])for(const o of arr){const a1=MIRX(o.x2),a2=MIRX(o.x1);o.x1=a1;o.x2=a2;}
- GROUPS.gf.children.slice(mirSnap.mesh).forEach(m=>m.position.x=MIRX(m.position.x));}
+glassRail([SX2-.05,F0+.5,SZE],[SX2-.05,F0+4.5,SZ1]);
+glassRail([SX2,F0+5,SZ1+.05],[SX1,F0+8.5,SZ1+.05]);
+glassRail([SX1+.05,F0+9,SZ1],[SX1+.05,F1,SZ2]);
+for(const s of ST){const R6={y1:s.top,y2:s.top+3.2};if(s.f1)SOLIDS.push({x1:SX2-.15,x2:SX2+.05,z1:s.z1,z2:s.z2,...R6});if(s.f2)SOLIDS.push({x1:s.x1,x2:s.x2,z1:SZ1-.05,z2:SZ1+.15,...R6});if(s.f3)SOLIDS.push({x1:SX1-.05,x2:SX1+.15,z1:s.z1,z2:s.z2,...R6});}
+// first-floor gallery from the top of the short flight to the stair-cabin door
+bp('gfc','white',[1289,500,1450,745],F1-.5,F1,{f:'xXzZYy',fk:{Y:'marble',y:'ceil'},walk:1});box('gf','paint',SX1-.45,F1-1.25,SZ2,SX1,F1-.5,SZE);
+box('ff','glass',SX1-.02,F1,SZ2,SX1+.02,F1+3.3,SZE);box('ff','wood',SX1-.11,F1+3.3,SZ2,SX1+.11,F1+3.45,SZE);SOLIDS.push({x1:SX1-.15,x2:SX1+.1,z1:SZ2,z2:SZE,y1:F1,y2:F1+3.4});
 // beam at slab edge (walnut clad)
 box('gf','wood',SX0,F0+8.75,SZE,SX3,F0+10,Z(780));
 // stair-hall interior stone feature on the north wall

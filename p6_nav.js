@@ -21,9 +21,9 @@ function place(x,z,lvY,tx,tz,pitch=-.05){const f=floorAt(x,z,lvY+.3);if(f<lvY-.5
 const lvOf=f=>f<F0-.2?'s':f<F0+.6?0:f<F1-.4?'st':1;
 const PRESETS=[
  ['Road (south)',-14,-57,0,14,4],['Entry-02',-7.7,-44.5,0,-7.7,0],['Main entry (east lane)',-37,15.8,0,0,15.8],['Verandah',-1.4,6.5,F0,4.5,17],['Foyer',6.8,14.8,F0,20,15],
- ['Lounge (sofa corner)',X(1765),Z(1285),F0,X(1300),Z(560)],['Under-stair unit',X(1660),Z(735),F0,X(1380),Z(470)],['Kitchen',X(1170),Z(600),F0,X(900),Z(300)],
+ ['Lounge (sofa corner)',X(1765),Z(1285),F0,X(1300),Z(560)],['Under-stair unit',X(1640),Z(735),F0,X(1560),Z(330)],['Kitchen',X(1170),Z(600),F0,X(900),Z(300)],
  ['Puja & passage',X(1175),Z(1120),F0,X(850),Z(1100)],['Guest room',X(760),Z(1300),F0,X(1120),Z(1700)],['Master bedroom',X(2050),Z(700),F0,X(2400),Z(300)],
- ['Master washroom',X(2540),Z(960),F0,X(2230),Z(1230)],['Bedroom',X(2060),Z(1420),F0,X(2500),Z(1700)],['Stairs',X(1846),Z(640),F0,X(1846),Z(300)],['Under-stair walk to kitchen',X(1500),Z(620),F0,X(1100),Z(620)],
+ ['Master washroom',X(2540),Z(960),F0,X(2230),Z(1230)],['Bedroom',X(2060),Z(1420),F0,X(2500),Z(1700)],['Stairs',X(1846),Z(830),F0,X(1846),Z(300)],
  ['First-floor open terrace',X(1520),Z(1250),F1,X(1846),Z(800)],['First-floor master',X(2050),Z(700),F1,X(2400),Z(300)],['First-floor bedroom',X(2060),Z(1420),F1,X(2500),Z(1700)],
  ['Terrace',X(1150),Z(1500),F1,X(700),Z(700)],['Balcony',X(2050),Z(120),F1,X(2500),-12]];
 // ---------- input
