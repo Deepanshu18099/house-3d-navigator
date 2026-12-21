@@ -59,6 +59,9 @@ function local(f){const F=LF(f.r,f.face||'S');return {F,L:F.L,Dp:F.D,R:(u1,u2,v1
 function furn(f,lv){const t=f.k;
  if(t==='rail'){if(f.y0-LVY[lv]>.5)return;const a=f.hz?[f.a1,f.c]:[f.c,f.a1],b=f.hz?[f.a2,f.c]:[f.c,f.a2];line(a,b,C2.ink,.1);line(a,b,'#fff',.03);return;}
  if(t==='parapet')return;
+ if(t==='void'||t==='above'){const r=rr(f.r),c=[(r[0]+r[2])/2,(r[1]+r[3])/2];rect(r,null,C2.open,.03,[.4,.22]);
+  if(t==='void'){line([r[0],r[1]],[r[2],r[3]],C2.open,.02,[.4,.22]);line([r[0],r[3]],[r[2],r[1]],C2.open,.02,[.4,.22]);}
+  label([f.t||(t==='void'?'OPEN TO BELOW':'DOUBLE HEIGHT ABOVE')],c[0],t==='void'?r[3]-1.1:r[1]+.8,(r[2]-r[0])*.9,.5,C2.open,0);return;}
  if(t==='plant'){const s=f.s||1;circ(f.c,.85*s,'#f1f8ec',C2.furn,.025,[.14,.1]);circ(f.c,.5*s,'#fff',C2.furn,.03);return;}
  if(t==='glass'){const r=rr(f.r),hz=r[2]-r[0]>r[3]-r[1];line(hz?[r[0],(r[1]+r[3])/2]:[(r[0]+r[2])/2,r[1]],hz?[r[2],(r[1]+r[3])/2]:[(r[0]+r[2])/2,r[3]],C2.glass,.07);return;}
  const {L,Dp,R,P,ew}=local(f),G=C2.furn,W=C2.wood;const LL=(u1,v1,u2,v2,c,w=.02)=>line(P(u1,v1),P(u2,v2),c,w);
@@ -148,7 +151,7 @@ function levelExtras(lv){
  else{const c=FR([1255,780,1927,1439]),cr=roomAt(1,(c[0]+c[2])/2,(c[1]+c[3])/2);if(cr&&cr.out){rect(c,null,C2.open,.03,[.45,.25]);text(`CHAJJA ABOVE (${fi(c[2]-c[0])} X ${fi(c[3]-c[1])})`,(c[0]+c[2])/2,c[1]+.7,.55,C2.open);}
   if(typeof NO_SKYLIGHT==='undefined'){const s=FR([1450,385,1765,745]);rect(s,null,C2.proj,.025,[.45,.25]);text('SKYLIGHT ABOVE',(s[0]+s[2])/2,s[3]-.6,.48,C2.proj);}}}
 function house(lv,o){levelExtras(lv);
- if(o.furn){for(const f of FURN)if(f.lv===lv)furn(f,lv);for(const f of EXTRA)if(f.lv===lv)extra(f);}
+ for(const f of FURN)if(f.lv===lv&&(o.furn||f.arch||['rail','void','above'].includes(f.k)))furn(f,lv);if(o.furn)for(const f of EXTRA)if(f.lv===lv)extra(f);
  stairs(lv);walls(lv);openings(lv);roomLabels(lv,o.small);if(o.dims){roomDims(lv);chains(lv);}}
 
 // ---------- site
