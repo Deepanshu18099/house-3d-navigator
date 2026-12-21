@@ -121,7 +121,7 @@ function stairs(lv){if(typeof ST==='undefined'||!ST.length)return;
 function roomLabels(lv,small){
  for(const r of ROOMS){if(r.lv!==lv)continue;const many=r.out&&r.R.length>1;
   r.R.forEach((q,i)=>{const w=q[2]-q[0],h=q[3]-q[1];if(i&&!many)return;if(many&&w*h<100)return;
-   const rot=h>w*1.5&&w<7?-Math.PI/2:0,maxW=(rot?h:w)*.84;let nm=r.n.toUpperCase();if(r.id==='void')nm='STAIR CABIN';
+   const rot=h>w*1.5&&w<7?-Math.PI/2:0,maxW=(rot?h:w)*.84;const nm=r.n.toUpperCase();
    label([nm],(q[0]+q[2])/2,(q[1]+q[3])/2,maxW,small?.8:.95,C2.txt,rot,!small&&r.sz&&!i?r.sz.replace(' × ',' X '):'');});}}
 function roomDims(lv){for(const r of ROOMS){if(r.lv!==lv||r.out||r.id==='void')continue;const q=r.R[0],w=q[2]-q[0],h=q[3]-q[1];
  if(w>=6.5&&h>=6.5){const zz=q[1]+Math.min(1.25,h*.2),xx=q[0]+Math.min(1.25,w*.2);dim([q[0],zz],[q[2],zz],{fs:.5});dim([xx,q[1]],[xx,q[3]],{fs:.5});}}}
