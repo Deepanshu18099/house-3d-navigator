@@ -109,8 +109,8 @@ function openings(lv){
   else if(t==='md'||t==='fd'){const half=(o.B-o.A)/2,glass=t==='fd';rect(G,'#fff');
    leafArc(o,o.A,1,half,1,glass?C2.glass:C2.door);leafArc(o,o.B,-1,half,1,glass?C2.glass:C2.door);
    if(o.wood){leafArc(o,o.A,1,half,-1,C2.glass,[.22,.12]);leafArc(o,o.B,-1,half,-1,C2.glass,[.22,.12]);
-    const p=alongP(o,(o.A+o.B)/2,o.t1-half-.7);text('GLASS DOORS (AUTO)',p[0],p[1],.5,C2.glass,{rot:o.hz?0:-Math.PI/2});
-    const q=alongP(o,(o.A+o.B)/2,o.t2+half+.7);text('WOODEN DOORS (F)',q[0],q[1],.5,C2.door,{rot:o.hz?0:-Math.PI/2});}}
+    const p=alongP(o,(o.A+o.B)/2,o.t1-.45);text('GLASS DOORS (AUTO)',p[0],p[1],.4,C2.glass,{rot:o.hz?0:-Math.PI/2});
+    const q=alongP(o,(o.A+o.B)/2,o.t2+.45);text('WOODEN DOORS (F)',q[0],q[1],.4,C2.door,{rot:o.hz?0:-Math.PI/2});}}
   else if(t==='o'){for(const tt of [o.t1,o.t2])line(alongP(o,o.A,tt),alongP(o,o.B,tt),C2.open,.025,[.3,.18]);}}}
 function stairs(lv){if(typeof ST==='undefined'||!ST.length)return;
  for(const s of ST)rect([s.x1,s.z1,s.x2,s.z2],'#fff',C2.stair,.03);
