@@ -107,6 +107,6 @@ function step(dt){if(mode==='walk'){const run=keys.ShiftLeft||keys.ShiftRight,sp
  if((lt+=dt)>.25){lt=0;const cp=camera.position;const best=ANCH.filter(a=>!a[3]||a[3].on!==false).map(a=>[a,(a[0]-cp.x)**2+((a[1]-cp.y)*1.8)**2+(a[2]-cp.z)**2]).sort((a,b)=>a[1]-b[1]).slice(0,4);POOL.forEach((l,i)=>{if(best[i]){l.position.set(best[i][0][0],best[i][0][1],best[i][0][2]);l.intensity=LT.lab?0:40;}else l.intensity=0;});labTick(dt,true);updCard();}
  if(mode==='drone'&&cut!=='all'){const lv=cut==='gf'?0:1;for(const o of labs){const on=o.r.lv===lv;if(!on){o.d.style.display='none';continue;}tmpV.copy(o.v).project(camera);const vis=tmpV.z<1;o.d.style.display=vis?'block':'none';if(vis){o.d.style.left=(tmpV.x*.5+.5)*innerWidth+'px';o.d.style.top=(-tmpV.y*.5+.5)*innerHeight+'px';}}}
  else for(const o of labs)o.d.style.display='none';}
-function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<1?78:68;camera.updateProjectionMatrix();}
+function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<1?72:58;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 let frames=0;function loop(){const dt=Math.min(.05,clock.getDelta());step(dt);renderer.render(scene,camera);if(++frames%6===0)drawMap();requestAnimationFrame(loop);}
