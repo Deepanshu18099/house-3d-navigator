@@ -119,3 +119,4 @@ function lbs(g,k,f,u1,u2,v1,v2,y1,yt1,yt2,col,y1b){const P=(u,v,y)=>{const q=f.p
 function lb(g,k,f,u1,u2,v1,v2,y1,y2,o){const r=f.m(u1,u2,v1,v2);box(g,k,r[0],y1,r[1],r[2],y2,r[3],o);}
 const FR=r=>[X(r[0]),Z(r[1]),X(r[2]),Z(r[3])];
 const gOf=lv=>lv?'ff':'gf';
+const FURN=[],FL=y=>y>F0+5?1:0;   // furniture footprints for the 2D plans

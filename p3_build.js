@@ -63,12 +63,12 @@ for(const r of [[1255,192,2678,385],[1255,385,1450,780],[1450,745,1927,780],[176
 bp('roof','glass',[1450,385,1765,745],ROOF-.1,ROOF-.05);
 for(const r of [[1450,380,1765,392],[1450,738,1765,750],[1450,385,1458,745],[1757,385,1765,745],[1600,385,1610,745]])bp('roof','metal',r,ROOF-.15,ROOF+.15);
 // railing: axis-aligned line, black bars
-function rail(g,hz,a1,a2,c,y0,h,solid=1){const a0=Math.min(a1,a2),L=Math.abs(a2-a1);
+function rail(g,hz,a1,a2,c,y0,h,solid=1){const a0=Math.min(a1,a2),L=Math.abs(a2-a1);FURN.push({lv:FL(y0),k:'rail',hz,a1:a0,a2:a0+L,c,y0});
  const B=(a,b,y1,y2,w)=>hz?box(g,'metal',a,y1,c-w,b,y2,c+w):box(g,'metal',c-w,y1,a,c+w,y2,b);
  B(a0,a0+L,y0+h-.12,y0+h,.08);B(a0,a0+L,y0+.25,y0+.33,.04);for(let s=0;s<=L;s+=.42)B(a0+s-.03,a0+s+.03,y0,y0+h,.03);
  if(solid)hz?SOLIDS.push({x1:a0,x2:a0+L,z1:c-.25,z2:c+.25,y1:y0,y2:y0+h}):SOLIDS.push({x1:c-.25,x2:c+.25,z1:a0,z2:a0+L,y1:y0,y2:y0+h});}
 // parapets (grey with white coping) + railing
-function parapet(g,r,y0,h,rh){bp(g,'grey',r,y0,y0+h,{solid:1});bp(g,'white',[r[0]-4,r[1]-4,r[2]+4,r[3]+4],y0+h,y0+h+.2);
+function parapet(g,r,y0,h,rh){FURN.push({lv:y0>=ROOF-1?2:FL(y0),r:FR(r),k:'parapet'});bp(g,'grey',r,y0,y0+h,{solid:1});bp(g,'white',[r[0]-4,r[1]-4,r[2]+4,r[3]+4],y0+h,y0+h+.2);
  const hz=r[2]-r[0]>r[3]-r[1];if(rh)hz?rail(g,1,X(r[0]),X(r[2]),Z((r[1]+r[3])/2),y0+h+.2,rh):rail(g,0,Z(r[1]),Z(r[3]),X((r[0]+r[2])/2),y0+h+.2,rh);}
 [[811,50,1255,72],[811,50,833,365],[440,365,811,387],[440,365,462,1235],[440,1213,608,1235],[608,1235,630,1853],[608,1831,1255,1853],[1255,1831,1608,1853]].forEach(r=>parapet('gfc',r,F1,1,2.3));
 [[1255,192,2678,215],[2655,192,2678,1853],[1608,1830,2678,1853],[1608,1439,1631,1853],[1255,192,1278,780]].forEach(r=>parapet('roof',r,ROOF,2.3,0));
@@ -107,7 +107,7 @@ for(const s of ST){const low=s.top-F0<=2.05,yb=low?F0:s.top-1.1,yt=s.top-.12,{x1
 for(const s of ST)if(s.f1&&s.top-F0<=2.05)box('gf','emit',SX3-.04,s.top+.5,(s.z1+s.z2)/2-.2,SX3,s.top+.58,(s.z1+s.z2)/2+.2);
 // under-stair built-in: one continuous walnut unit whose top follows the stair slope
 {const g='gf',y0=F0,D=D0,WAL=C('#ffffff'),DK=C('#4a2c1c'),KICK=C('#2f2a26');
- const run=(r,face,H,secs)=>{const f=LF(r,face),L=f.L,top=u=>y0+H(u)-.02;
+ const run=(r,face,H,secs)=>{FURN.push({lv:0,r,k:'unit',face});const f=LF(r,face),L=f.L,top=u=>y0+H(u)-.02;
   for(let u=0;u<L;u+=1){const q=f.m(u,Math.min(L,u+1),0,D);SOLIDS.push({x1:q[0],x2:q[2],z1:q[1],z2:q[3],y1:y0,y2:y0+Math.min(H(u),H(Math.min(L,u+1)))});}
   lbs(g,'lac',f,0,L,.05,D-.06,y0,top(0),top(L),DK);
   lb(g,'lac',f,0,L,D-.14,D-.06,y0,y0+.3,{col:KICK});
