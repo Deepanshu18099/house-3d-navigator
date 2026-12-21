@@ -96,21 +96,25 @@ function storage(r,face,y0,h,type){const f=LF(r,face),L=f.L,D=f.D,g='gf',wh=C('#
   for(let i=0;i<n;i++){lb(g,'wood',f,.04,L-.04,D-.06,D,y0+.27+i*hh,y0+.25+(i+1)*hh-.03);lb(g,'metal',f,L/2-.18,L/2+.18,D,D+.05,y0+.25+(i+1)*hh-.25,y0+.25+(i+1)*hh-.2);}}
  for(let y=y0+Math.max(closedTo,.25);y<y0+h-.9;y+=1.15){lb(g,'oak',f,.05,L-.05,.06,D,y,y+.06);
   let u=.1;while(u<L-.2){const bw=.07+R()*.1,bh=.55+R()*.4;if(R()<.08){u+=.2;continue;}lb(g,'books',f,u,u+bw,.3,.3+.55+R()*.15,y+.06,y+.06+bh,{col:BOOKC[(R()*BOOKC.length)|0]});u+=bw+.01;}}}
+// branch mirror-stairs: the U is reflected about its centre line (x = (SX0+SX3)/2) after it is built
+const MIR=true,MIRX=x=>SX0+SX3-x,PASS=SZ1+4*t3;   // PASS: end of the under-stair unit; walk-through to the kitchen beyond
+const mirSnap={buf:new Map([...BUF].map(([id,b])=>[id,{v:b.p.length/3,i:b.i.length}])),sol:SOLIDS.length,walk:WALK.length,mesh:GROUPS.gf.children.length};
 for(const s of ST){const low=s.top-F0<=2.05,yb=low?F0:s.top-1.1,yt=s.top-.12;
  if(s.f2)hexa('gf','paint',[[s.x1,yb,s.z1],[s.x2,yb+.5,s.z1],[s.x2,yb+.5,s.z2],[s.x1,yb,s.z2],[s.x1,yt,s.z1],[s.x2,yt,s.z1],[s.x2,yt,s.z2],[s.x1,yt,s.z2]]);
  else if(s.f3)hexa('gf','paint',[[s.x1,yb,s.z1],[s.x2,yb,s.z1],[s.x2,yb+.5,s.z2],[s.x1,yb+.5,s.z2],[s.x1,yt,s.z1],[s.x2,yt,s.z1],[s.x2,yt,s.z2],[s.x1,yt,s.z2]]);
  else box('gf','paint',s.x1,yb,s.z1,s.x2,yt,s.z2);
  let [a,b,c,d]=[s.x1,s.z1,s.x2,s.z2];if(s.n==='Z')d+=.08;if(s.n==='x')a-=.08;if(s.n==='z')b-=.08;
  box('gf','oak',a,s.top-.12,b,c,s.top,d);
- SOLIDS.push({x1:s.x1,x2:s.x2,z1:s.z1,z2:s.z2,y1:F0,y2:s.top});WALK.push({x1:s.x1,x2:s.x2,z1:s.z1,z2:s.z2,y:s.top});
+ SOLIDS.push({x1:s.x1,x2:s.x2,z1:s.z1,z2:s.z2,y1:(s.f2||s.f3)?yb:F0,y2:s.top});WALK.push({x1:s.x1,x2:s.x2,z1:s.z1,z2:s.z2,y:s.top});
  if(low)continue;const h=s.top-1.1-F0;
  if(s.f2){box('gf','paint',s.x1,F0,SZ0,s.x2,F0+h,SZ1-2.6);box('gf','emit',(s.x1+s.x2)/2-.2,s.top+.5,SZ0,(s.x1+s.x2)/2+.2,s.top+.58,SZ0+.04);}
- if(s.f3){box('gf','paint',SX2+2.6,F0,s.z1,SX3,F0+h,s.z2);box('gf','emit',SX3-.04,s.top+.5,(s.z1+s.z2)/2-.2,SX3,s.top+.58,(s.z1+s.z2)/2+.2);}
+ if(s.f3){if(s.z2<=PASS+.01)box('gf','paint',SX2+2.6,F0,s.z1,SX3,F0+h,s.z2);box('gf','emit',SX3-.04,s.top+.5,(s.z1+s.z2)/2-.2,SX3,s.top+.58,(s.z1+s.z2)/2+.2);}
  if(s.l2)box('gf','paint',SX2,F0,SZ0,SX3,s.top-1.1,SZ1,{solid:1});}
 // under-stair built-in: one continuous walnut unit whose top follows the stair slope
 // (tall louvered wardrobe -> drawers -> open shelves over a washing-machine bay -> sloped cupboards on the lower flight)
 {const g='gf',y0=F0,D=2.6,WAL=C('#ffffff'),DK=C('#4a2c1c'),KICK=C('#2f2a26');
  const run=(r,face,H,secs)=>{const f=LF(r,face),L=f.L,top=u=>y0+H(u)-.02;
+  for(let u=0;u<L;u+=1){const q=f.m(u,Math.min(L,u+1),0,D);SOLIDS.push({x1:q[0],x2:q[2],z1:q[1],z2:q[3],y1:y0,y2:y0+H(u)});}
   lbs(g,'lac',f,0,L,.05,D-.06,y0,top(0),top(L),DK);                       // carcass / back
   lb(g,'lac',f,0,L,D-.14,D-.06,y0,y0+.3,{col:KICK});                        // recessed kick
   lbs(g,'wood',f,0,L,D-.06,D+.02,top(0)-.14,top(0),top(L),WAL,top(L)-.14);  // sloped top board
@@ -138,7 +142,7 @@ for(const s of ST){const low=s.top-F0<=2.05,yb=low?F0:s.top-1.1,yt=s.top-.12;
      let u=a+1.6;while(u<b-.4){const bw=.08+R()*.08;lb(g,'books',f,u,u+bw,.5,1.2,sh+.07,sh+.07+.6+R()*.3,{col:BOOKC[(R()*BOOKC.length)|0]});u+=bw+.012;}}}}
  };
  const t3L=SZE-SZ1,t2L=SX2-SX1;
- run([SX2,SZ1,SX2+D,SZE],'W',u=>5.4+u*.5/t3,[[0,2.05,'washer'],[2.05,4.1,'drawers'],[0,4.1,'open'],[4.1,t3L,'louver']]);
+ run([SX2,SZ1,SX2+D,PASS],'W',u=>5.4+u*.5/t3,[[0,1.98,'washer'],[1.98,PASS-SZ1,'drawers'],[0,PASS-SZ1,'open']]);  // high end left open: passage to the kitchen
  run([SX1,SZ1-D,SX2,SZ1],'S',u=>1.4+u*.5/t2,[[0,2.3,'slope'],[2.3,4.6,'slope'],[4.6,t2L,'slope']]);}
 // glass balustrade with walnut handrail on the open side of each flight
 function glassRail(A,B){bar('gf','glass',[A[0],A[1]-.8,A[2]],[B[0],B[1]-.8,B[2]],.04,3.9);bar('gf','wood',[A[0],A[1]+3.1,A[2]],[B[0],B[1]+3.1,B[2]],.22,.14);}
@@ -146,6 +150,11 @@ glassRail([SX1+.05,F0+.5,SZ2],[SX1+.05,F0+2,SZ1]);
 glassRail([SX1,F0+2.5,SZ1+.05],[SX2,F0+6,SZ1+.05]);
 glassRail([SX2-.05,F0+6.5,SZ1],[SX2-.05,F1,SZE]);
 for(const s of ST){if(s.f2)SOLIDS.push({x1:s.x1,x2:s.x2,z1:SZ1-.05,z2:SZ1+.15,y1:s.top,y2:s.top+3.2});if(s.f3)SOLIDS.push({x1:SX2-.15,x2:SX2+.05,z1:s.z1,z2:s.z2,y1:s.top,y2:s.top+3.2});if(s.n==='Z')SOLIDS.push({x1:SX1-.05,x2:SX1+.15,z1:s.z1,z2:s.z2,y1:s.top,y2:s.top+3.2});}
+if(MIR){for(const [id,bf] of BUF){const s0=mirSnap.buf.get(id)||{v:0,i:0};
+  for(let v=s0.v;v<bf.p.length/3;v++){bf.p[3*v]=MIRX(bf.p[3*v]);bf.n[3*v]=-bf.n[3*v];}
+  for(let i=s0.i;i<bf.i.length;i+=3){const t=bf.i[i+1];bf.i[i+1]=bf.i[i+2];bf.i[i+2]=t;}}
+ for(const arr of [SOLIDS.slice(mirSnap.sol),WALK.slice(mirSnap.walk),ST])for(const o of arr){const a1=MIRX(o.x2),a2=MIRX(o.x1);o.x1=a1;o.x2=a2;}
+ GROUPS.gf.children.slice(mirSnap.mesh).forEach(m=>m.position.x=MIRX(m.position.x));}
 // beam at slab edge (walnut clad)
 box('gf','wood',SX0,F0+8.75,SZE,SX3,F0+10,Z(780));
 // stair-hall interior stone feature on the north wall

@@ -11,7 +11,7 @@ const ROOMS=[
  {id:'foyer',lv:0,r:[[845,812,1255,994]],n:'Foyer',sz:`9'-0" × 4'-0"`,d:[`4'-0" main double door from the verandah`,`4'-0" opening into the lounge`,'Leads to the puja and drawing room']},
  {id:'kitchen',lv:0,r:[[845,225,1255,796]],n:'Kitchen',sz:`12'-6" × 9'-0"`,fl:'tileK',d:[`L-shaped 2'-0" counter with hob, chimney and sink`,`3'-0" window (east) and 2'-6" window (south)`,`6'-1½" open link to the stair hall`]},
  {id:'drawing',lv:0,r:[[641,1228,1255,1819],[1255,1586,1345,1819]],n:'Drawing / guest room',sz:`13'-0" × 13'-6"`,curt:1,d:[`Single guest bed 3'-0" × 6'-3" with side table`,`5'-0" window (east), 4'-0" window (north)`,`3'-6" doors from the verandah and passage`,`Built-in wardrobe 2'-0" × 5'-1½"`,'3-seater sofa, centre table, TV unit']},
- {id:'atrium',lv:0,r:[[1289,225,1927,780]],n:'Stair hall (double height)',sz:`14'-0" × 12'-1½"`,d:[`U-shaped stair, 3'-6" flights, 21 risers of 6"`,'Open void to the roof with a skylight','Two tall 2\'-6" windows on the south wall (road side)','Built-in walnut unit under the stairs: louvered wardrobe, drawers, washer bay, open shelves, sloped cupboards']},
+ {id:'atrium',lv:0,r:[[1289,225,1927,780]],n:'Stair hall (double height)',sz:`14'-0" × 12'-1½"`,d:['Branch mirror-stairs: U-stair mirrored about its centre line','Starts on the west side, arrives on the east side (21 risers of 6")',`Walk under the high end of the east flight into the kitchen (7'-4" headroom and more)`,'Under-stair unit: washer bay, drawers and open shelves; sloped cupboards under the south flight','Two tall 2\'-6" windows on the south wall (road side)']},
  {id:'lounge',lv:0,r:[[1289,780,1927,1439]],n:'Lounge',sz:`14'-6" × 14'-0"`,d:['Marked Dining/Lounge on the drawing','TV cabinet, L-shaped sofa, coffee table',`4'-0" opening to the foyer, 5'-0" to the lobby`]},
  {id:'master',lv:0,r:[[1961,225,2644,784]],n:'Master bedroom',sz:`12'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`5'-0" window (west), 3'-0" window (south)`,`Wardrobe 6'-0" × 2'-0"`,'Open to the dress and washroom']},
  {id:'bed2',lv:0,r:[[1961,1308,2644,1819]],n:'Bedroom',sz:`11'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`4'-0" window (west), 3'-0" window (north)`,`Wardrobe 2'-0" × 6'-10½"`,'Attached washroom, study desk']},
@@ -97,7 +97,7 @@ const W1=[
  W0[3],
  [[1608,1819,2678,1853],[{a:1768,b:1858,t:'v'},{a:1961,b:2096,t:'w'}]],
  [[1255,225,1289,780]],
- [[1289,745,1927,780],[{a:1775,b:1917,t:'d',h:'b',sw:1}]],
+ [[1289,745,1927,780],[{a:1299,b:1441,t:'d',h:'a',sw:1}]],   // mirror-stairs: arrival door on the east end
  [[1608,1439,1927,1456]],
  [[1608,1456,1629,1819]],
  ...SHARED1,
