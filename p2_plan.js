@@ -1,8 +1,8 @@
 // ---------- rooms (plan pixel rects) — smallest first for lookup
 const ROOMS=[
  {id:'puja',lv:0,r:[[828,1011,1079,1193]],n:'Puja',sz:`4'-0" × 5'-6"`,d:[`3'-0" opening from the passage`,'Marble mandir with a lit niche']},
- {id:'vest',lv:0,r:[[1289,1456,1345,1569]],n:'Toilet lobby',sz:'',fl:'tileF',d:[`2'-6" door from the drawing room`,'Leads to the common washroom']},
- {id:'wash1',lv:0,r:[[1364,1456,1608,1819]],n:'Common washroom',sz:`5'-4½" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`2'-0" ventilator (north)`,'WC, vanity basin, shower']},
+ {id:'vest',lv:0,r:[[1289,1456,1345,1569]],n:'Washroom lobby',sz:'',fl:'tileF',d:[`2'-6" door from the lounge (south-east corner of the hall)`,'Leads to the common washroom']},
+ {id:'wash1',lv:0,r:[[1364,1456,1608,1819]],n:'Common washroom',sz:`5'-4½" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`Entered from the lounge through a 2'-6" door and a small lobby`,`2'-0" ventilator (north)`,'WC, vanity basin, shower']},
  {id:'wash2',lv:0,r:[[1629,1456,1944,1819]],n:'Washroom (bedroom)',sz:`7'-0" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the bedroom`,`2'-0" ventilator (north)`,'WC, vanity basin, shower']},
  {id:'mwash',lv:0,r:[[2370,895,2644,1274],[2160,1113,2370,1274]],n:'Master washroom',sz:`8'-4½" × 6'-0" + 4'-7½" × 3'-6"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the dress`,`2'-0" ventilator (west)`,'Shower with glass screen; WC and basin in the alcove']},
  {id:'dress',lv:0,r:[[2160,784,2353,1096]],n:'Dress',sz:`4'-3" × 6'-10½"`,fl:'woodF',d:['Open to the master bedroom',`2'-0" deep wardrobe, full-length mirror`,`2'-6" door to the washroom`]},
@@ -12,7 +12,7 @@ const ROOMS=[
  {id:'kitchen',lv:0,r:[[845,225,1255,796]],n:'Kitchen',sz:`12'-6" × 9'-0"`,fl:'tileK',d:[`L-shaped 2'-0" counter with hob, chimney and sink`,`3'-0" window (east) and 2'-6" window (south)`,`6'-1½" open link to the stair hall`]},
  {id:'drawing',lv:0,r:[[641,1228,1255,1819],[1255,1586,1345,1819]],n:'Drawing / guest room',sz:`13'-0" × 13'-6"`,curt:1,d:[`Single guest bed 3'-0" × 6'-3" with side table`,`5'-0" window (east), 4'-0" window (north)`,`3'-6" doors from the verandah and passage`,`Built-in wardrobe 2'-0" × 5'-1½"`,'3-seater sofa, centre table, TV unit']},
  {id:'atrium',lv:0,r:[[1289,225,1927,780]],n:'Stair hall (double height)',sz:`14'-0" × 12'-1½"`,d:['Branch mirror-stairs: the U-stair is reversed','Starts at the lounge line on the west side with the long flight (21 risers of 6")','Arrives over the short flight on the kitchen (east) side, onto a first-floor gallery to the stair-cabin door','Kitchen opening stays fully open','Under-stair unit: tall louvered wardrobe, drawers, washer bay, open shelves, sloped cupboards']},
- {id:'lounge',lv:0,r:[[1289,780,1927,1439]],n:'Lounge',sz:`14'-6" × 14'-0"`,d:['Marked Dining/Lounge on the drawing','TV cabinet, L-shaped sofa, coffee table',`4'-0" opening to the foyer, 5'-0" to the lobby`]},
+ {id:'lounge',lv:0,r:[[1289,780,1927,1439]],n:'Lounge',sz:`14'-6" × 14'-0"`,d:['Marked Dining/Lounge on the drawing','TV cabinet, L-shaped sofa, coffee table',`4'-0" opening to the foyer, 5'-0" to the lobby`,`2'-6" door to the common washroom in the corner by the TV wall`]},
  {id:'master',lv:0,r:[[1961,225,2644,784]],n:'Master bedroom',sz:`12'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`5'-0" window (west), 3'-0" window (south)`,`Wardrobe 6'-0" × 2'-0"`,'Open to the dress and washroom']},
  {id:'bed2',lv:0,r:[[1961,1308,2644,1819]],n:'Bedroom',sz:`11'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`4'-0" window (west), 3'-0" window (north)`,`Wardrobe 2'-0" × 6'-10½"`,'Attached washroom, study desk']},
  {id:'verandah',lv:0,r:[[452,379,811,1193],[452,1193,608,1223]],n:'Verandah',sz:`18'-0" × 8'-0"`,fl:'granG',wm:'clad',out:1,d:['Entry steps on the east side, from the main entry way','Porch roof on three columns',`4'-0" main double door, 3'-6" door to the drawing room`]},
@@ -73,10 +73,10 @@ const W0=[
  [[828,994,1096,1011]],
  [[1079,1148,1096,1193]],
  [[1097,1193,1255,1228],[{a:1097,b:1255,t:'d',h:'b',sw:1}]],
- [[1255,1439,1289,1569],[{a:1456,b:1569,t:'d',h:'a',sw:1}]],
+ [[1255,1439,1289,1569]],   // washroom-from-hall: no door from the guest room
  [[1255,1569,1352,1586]],
  [[1345,1586,1364,1819]],
- [[1289,1439,1927,1456]],
+ [[1289,1439,1927,1456],[{a:1295,b:1408,t:'d',h:'a',sw:1}]],   // washroom-from-hall: door from the lounge
  [[1608,1456,1629,1819]],
  [[1944,1456,1961,1819],[{a:1456,b:1569,t:'d',h:'a',sw:-1}]],
  [[1927,225,1961,812]],
