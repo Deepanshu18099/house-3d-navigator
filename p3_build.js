@@ -63,13 +63,14 @@ for(const r of ROOMS){if(!r.fl||r.fl==='terr')continue;const y=LVY[r.lv]+(r.id==
 const SL={f:'xXzZYy',fk:{Y:'marble',y:'ceil'}};
 const TS={f:'xXzZYy',fk:{Y:'terr',y:'ceil'},walk:1};
 bp('gfc','white',[1927,745,2678,1853],F1-.5,F1,{...SL,walk:1});bp('gfc','white',[1608,1439,1927,1853],F1-.5,F1,{...SL,walk:1});bp('gfc','white',[1927,192,2678,745],F1-.5,F1,{...SL,walk:1});
-// glass-doors: the first-floor hall floor stops short of a railed opening over the lounge sofa area (double height below)
-bp('gfc','white',[1255,745,1927,920],F1-.5,F1,{...SL,walk:1});bp('gfc','white',[1255,920,1480,1439],F1-.5,F1,{...SL,walk:1});
-{const g=(x1,z1,x2,z2)=>{const hz=x2-x1>z2-z1;box('ff','glass',x1-(hz?0:.02),F1,z1-(hz?.02:0),x2+(hz?0:.02),F1+3.3,z2+(hz?.02:0));
-  box('ff','wood',x1-(hz?0:.11),F1+3.3,z1-(hz?.11:0),x2+(hz?0:.11),F1+3.45,z2+(hz?.11:0));SOLIDS.push({x1:x1-(hz?0:.14),x2:x2+(hz?0:.14),z1:z1-(hz?.14:0),z2:z2+(hz?.14:0),y1:F1,y2:F1+3.4});
-  FURN.push({lv:1,k:'glass',arch:true,r:[x1-(hz?0:.03),z1-(hz?.03:0),x2+(hz?0:.03),z2+(hz?.03:0)]});};
- g(X(1480),Z(920),X(1927),Z(920));g(X(1480),Z(920),X(1480),Z(1439));g(X(1927)+.1,Z(920),X(1927)+.1,Z(1274));
- FURN.push({lv:1,k:'void',r:FR([1480,920,1927,1439]),t:'OPEN TO LOUNGE BELOW'},{lv:0,k:'above',r:FR([1480,920,1927,1439]),t:'DOUBLE HEIGHT: OPEN TO THE FIRST-FLOOR HALL'});}bp('gfc','white',[1255,1439,1608,1853],F1-.5,F1,TS);
+// glass-doors: jangla - a 4'-6" square opening in the centre of the first-floor hall floor, covered by a walk-on iron grille (light and air to the lounge below)
+const JG=[1506,1007,1710,1212];
+for(const r of [[1255,745,1927,JG[1]],[1255,JG[3],1927,1439],[1255,JG[1],JG[0],JG[3]],[JG[2],JG[1],1927,JG[3]]])bp('gfc','white',r,F1-.5,F1,{...SL,walk:1});
+{const [x1,z1,x2,z2]=FR(JG),y=F1,fw=.22;WALK.push({x1,x2,z1,z2,y});
+ box('ff','metal',x1,y-.16,z1,x2,y+.01,z1+fw);box('ff','metal',x1,y-.16,z2-fw,x2,y+.01,z2);box('ff','metal',x1,y-.16,z1,x1+fw,y+.01,z2);box('ff','metal',x2-fw,y-.16,z1,x2,y+.01,z2);
+ const n=Math.round((x2-x1-2*fw)/.36),sx=(x2-x1-2*fw)/n,sz=(z2-z1-2*fw)/n;
+ for(let i=1;i<n;i++){const xx=x1+fw+i*sx,zz=z1+fw+i*sz;box('ff','metal',xx-.035,y-.14,z1+fw,xx+.035,y,z2-fw);box('ff','metal',x1+fw,y-.12,zz-.035,x2-fw,y-.01,zz+.035);}
+ FURN.push({lv:1,k:'void',r:[x1,z1,x2,z2],t:'JANGLA',arch:true},{lv:0,k:'above',r:[x1,z1,x2,z2],t:'JANGLA ABOVE'});}bp('gfc','white',[1255,1439,1608,1853],F1-.5,F1,TS);
 bp('gfc','white',[811,192,1255,812],F1-.5,F1,TS);bp('gfc','white',[805,812,1255,1193],F1-.5,F1,TS);bp('gfc','white',[608,1193,1255,1853],F1-.5,F1,TS);
 bp('gfc','white',[811,50,1255,192],F1-.5,F1,{...TS,fk:{Y:'terr',y:'woodP'}});bp('gfc','white',[440,365,811,1235],F1-.5,F1,{...TS,fk:{Y:'terr',y:'woodP'}});
 bp('gfc','white',[1927,30,2678,192],F1-.5,F1,{f:'xXzZYy',fk:{Y:'oak',y:'woodP'},walk:1});
