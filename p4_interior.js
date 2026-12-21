@@ -73,13 +73,12 @@ art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
 function wing(lv){const g=gOf(lv),y=LVY[lv];
  bed(g,y,[2220,228,2496,544],'S',C('#d9d2c5'),C('#8a6e58'));side(g,y,[2150,240,2215,300]);side(g,y,[2500,240,2565,300]);
  wardrobe(g,y,[2370,784,2644,879],'N',C('#cdb79c'));table(g,y,[1965,320,2045,520],2.5);rug(g,y,[2160,380,2560,700],C('#cfc3b1'));
- wardrobe(g,y,[2160,1006,2353,1096],'N',C('#cdb79c'));
- // dressing area opposite the washroom door: table with drawers either side, lit mirror, stool
- {const x0=X(2160),za=Z(845),zb=Z(1000);box(g,'wood',x0,y+2.3,za,x0+1.5,y+2.45,zb,{solid:1});
-  box(g,'wood',x0,y+.35,za,x0+1.5,y+2.3,za+.95,{solid:1});box(g,'wood',x0,y+.35,zb-.95,x0+1.5,y+2.3,zb,{solid:1});
-  for(const zz of [za+.95,zb])for(const yy of [y+1,y+1.65])box(g,'metal',x0+1.5,yy,zz-.6,x0+1.55,yy+.05,zz-.35);
-  box(g,'mirror',x0,y+3,za+.35,x0+.05,y+6.6,zb-.35);box(g,'emit',x0,y+2.9,za+.25,x0+.07,y+3,zb-.25);box(g,'emit',x0,y+6.6,za+.25,x0+.07,y+6.7,zb-.25);
-  const zc=(za+zb)/2;box(g,'fabric',x0+1.25,y+1.35,zc-.55,x0+2.25,y+1.6,zc+.55,{col:C('#b8a48c'),solid:1});box(g,'metal',x0+1.7,y,zc-.08,x0+1.86,y+1.35,zc+.08);}
+ // dressing area on the north wall of the dress (in place of its wardrobe), beside the washroom door
+ {const zw=Z(1096),xa=X(2185),xb=X(2330);box(g,'wood',xa,y+2.3,zw-1.5,xb,y+2.45,zw,{solid:1});
+  box(g,'wood',xa,y+.35,zw-1.5,xa+.95,y+2.3,zw,{solid:1});box(g,'wood',xb-.95,y+.35,zw-1.5,xb,y+2.3,zw,{solid:1});
+  for(const xx of [xa+.95,xb])for(const yy of [y+1,y+1.65])box(g,'metal',xx-.6,yy,zw-1.55,xx-.35,yy+.05,zw-1.5);
+  box(g,'mirror',xa+.35,y+3,zw-.05,xb-.35,y+6.6,zw);box(g,'emit',xa+.25,y+2.9,zw-.07,xb-.25,y+3,zw);box(g,'emit',xa+.25,y+6.6,zw-.07,xb-.25,y+6.7,zw);
+  const xc=(xa+xb)/2;box(g,'fabric',xc-.55,y+1.35,zw-2.25,xc+.55,y+1.6,zw-1.25,{col:C('#b8a48c'),solid:1});box(g,'metal',xc-.08,y,zw-1.86,xc+.08,y+1.35,zw-1.7);}
  wc(g,y,[2205,1170,2255,1274],'N');vanity(g,y,[2290,1215,2368,1274],'N');screenG(g,y,X(2470),Z(1100),X(2470)+.04,Z(1274));head(g,y,X(2580),Z(1190));
  bed(g,y,[2200,1312,2476,1620],'S',C('#a9b5a0'),C('#6d7b72'));side(g,y,[2130,1312,2195,1375]);side(g,y,[2480,1312,2545,1375]);
  wardrobe(g,y,[2552,1507,2644,1819],'W',C('#cdb79c'));table(g,y,[1975,1745,2160,1819],2.5);chair(g,y,[2030,1680,2100,1740],'S',C('#6d7b72'));rug(g,y,[2150,1450,2520,1760],C('#d6d0c2'));

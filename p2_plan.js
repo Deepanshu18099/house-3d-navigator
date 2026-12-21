@@ -5,7 +5,7 @@ const ROOMS=[
  {id:'wash1',lv:0,r:[[1364,1456,1608,1819]],n:'Common washroom',sz:`5'-4½" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`Entered from the lounge through a 2'-6" door and a small lobby`,`2'-0" ventilator (north)`,'WC, vanity basin, shower']},
  {id:'wash2',lv:0,r:[[1629,1456,1944,1819]],n:'Washroom (bedroom)',sz:`7'-0" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the bedroom`,`2'-0" ventilator (north)`,'WC, vanity basin, shower']},
  {id:'mwash',lv:0,r:[[2370,895,2644,1274],[2160,1113,2370,1274]],n:'Master washroom',sz:`8'-4½" × 6'-0" + 4'-7½" × 3'-6"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the dress`,`2'-0" ventilator (west)`,'Shower with glass screen; WC and basin in the alcove']},
- {id:'dress',lv:0,r:[[2160,784,2353,1096]],n:'Dress',sz:`4'-3" × 6'-10½"`,fl:'woodF',d:['Open to the master bedroom',`2'-0" deep wardrobe`,'Dressing table with lit mirror, drawers and stool, opposite the washroom door',`2'-6" door to the washroom`]},
+ {id:'dress',lv:0,r:[[2160,784,2353,1096]],n:'Dress',sz:`4'-3" × 6'-10½"`,fl:'woodF',d:['Open to the master bedroom','Dressing table with lit mirror, drawers and stool on the north wall, in place of the wardrobe',`2'-6" door to the washroom, right beside the dressing table`]},
  {id:'lobby',lv:0,r:[[1961,812,2140,1274]],n:'Lobby',sz:`4'-0" wide`,d:[`5'-0" opening from the lounge`,`3'-6" doors to the master bedroom and bedroom`]},
  {id:'passage',lv:0,r:[[1096,994,1255,1193]],n:'Passage',sz:`3'-6" wide`,d:['From the foyer to the drawing room',`3'-6" door to the drawing room, puja on the side`]},
  {id:'foyer',lv:0,r:[[845,812,1255,994]],n:'Foyer',sz:`9'-0" × 4'-0"`,d:[`4'-0" main double door from the verandah`,`4'-0" opening into the lounge`,'Leads to the puja and drawing room','Kept clear (no console)']},
