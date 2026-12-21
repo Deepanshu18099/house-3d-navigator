@@ -12,11 +12,19 @@ function leaf(len,ht,hz,dir,glass){const geo=hz?new THREE.BoxGeometry(len,ht,.14
    const bg=hz?new THREE.BoxGeometry(u2-u1,v2-v1,.16):new THREE.BoxGeometry(.16,v2-v1,u2-u1);const mu=dir*(u1+u2)/2,mv=(v1+v2)/2;
    hz?bg.translate(mu,mv,0):bg.translate(0,mv,mu);const e=new THREE.Mesh(bg,fm);e.castShadow=true;grp.add(e);}}
  return grp;}
-function addDoor(o,hinge,len,dir,sw,glass){const g=GROUPS[gOf(o.lv)],ht=o.head;const p=new THREE.Group();
- if(o.hz)p.position.set(hinge,o.y0,o.c);else p.position.set(o.c,o.y0,hinge);
+// branch glass-doors: every hinged door = glass door (opens as you approach) + wooden second door (F to open/close)
+const GLASSDOORS=true;
+function addDoor(o,hinge,len,dir,sw,glass,opt={}){const g=GROUPS[gOf(o.lv)],ht=o.head;const p=new THREE.Group(),off=opt.off||0;
+ if(o.hz)p.position.set(hinge,o.y0,o.c+off);else p.position.set(o.c+off,o.y0,hinge);
  p.add(leaf(len,ht,o.hz,dir,glass));g.add(p);
- const open=(o.hz?-sw*dir:sw*dir)*Math.PI/2*.95;
- DOORS.push({p,open,t:0,x:o.hz?(o.A+o.B)/2:o.c,z:o.hz?o.c:(o.A+o.B)/2,y:o.y0});}
+ const open=(o.hz?-sw*dir:sw*dir)*Math.PI/2*.95,d={p,open,t:0,x:o.hz?(o.A+o.B)/2:o.c,z:o.hz?o.c:(o.A+o.B)/2,y:o.y0};
+ if(opt.manual){d.manual=true;d.state=1;d.t=1;p.rotation.y=open;}
+ DOORS.push(d);return d;}
+// wooden leaf on the face it swings to, glass leaf on the other face; a closed wooden door blocks the way
+function doorPair(o,pairs){const half=(o.t2-o.t1)/2-.08,woods=[];
+ for(const [hinge,len,dir,sw] of pairs){woods.push(addDoor(o,hinge,len,dir,sw,false,{off:sw*half,manual:true}));addDoor(o,hinge,len,dir,-sw,true,{off:-sw*half});}
+ const w=woods[0];if(woods[1]){const w2=woods[1];w2.twin=w;w.twin=w2;}o.wood=w;
+ SOLIDS.push(o.hz?{x1:o.A,x2:o.B,z1:o.t1,z2:o.t2,y1:o.y0,y2:o.y0+o.head,door:w}:{x1:o.t1,x2:o.t2,z1:o.A,z2:o.B,y1:o.y0,y2:o.y0+o.head,door:w});}
 function sideRooms(o){const e=(o.t2-o.t1)/2+.7,m=(o.A+o.B)/2;const pt=s=>o.hz?[m,o.c+s*e]:[o.c+s*e,m];
  const a=roomAt(o.lv,...pt(-1)),b=roomAt(o.lv,...pt(1));return [a,b];}
 function along(o,a1,a2,t1,t2,y1,y2,k,col,g){g=g||gOf(o.lv);o.hz?box(g,k,a1,y1,t1,a2,y2,t2,{col}):box(g,k,t1,y1,a1,t2,y2,a2,{col});}
@@ -36,9 +44,9 @@ for(const o of OPEN){const t=o.s.t,[ra,rb]=sideRooms(o);const extNeg=!ra||ra.out
   if(inside){along(o,o.A-.1,o.B+.1,iT,iT+s*.18,y1-.08,y1,'white');
    if(inside.curt){const cy=o.y0;for(const [p,q] of [[o.A-1.3,o.A+.2],[o.B-.2,o.B+1.3]])along(o,p,q,iT+s*.25,iT+s*.45,cy+.15,cy+9.3,'curtain',C('#d9cdb8'));
     along(o,o.A-1.5,o.B+1.5,iT+s*.3,iT+s*.36,cy+9.35,cy+9.45,'metal');}}}
- else if(t==='d'){const len=o.B-o.A-.1,dir=o.s.h==='a'?1:-1,hinge=o.s.h==='a'?o.A+.05:o.B-.05;addDoor(o,hinge,len,dir,o.s.sw);
+ else if(t==='d'){const len=o.B-o.A-.1,dir=o.s.h==='a'?1:-1,hinge=o.s.h==='a'?o.A+.05:o.B-.05;doorPair(o,[[hinge,len,dir,o.s.sw]]);
   for(const [p,q] of [[fT1-.06,fT1],[fT2,fT2+.06]]){along(o,o.A-.3,o.A,p,q,o.y0,o.y0+o.head+.3,'wood');along(o,o.B,o.B+.3,p,q,o.y0,o.y0+o.head+.3,'wood');along(o,o.A-.3,o.B+.3,p,q,o.y0+o.head,o.y0+o.head+.3,'wood');}}
- else if(t==='md'||t==='fd'){const half=(o.B-o.A)/2-.05,glass=t==='fd',sw=glass?1:1;addDoor(o,o.A+.05,half,1,sw,glass);addDoor(o,o.B-.05,half,-1,sw,glass);
+ else if(t==='md'||t==='fd'){const half=(o.B-o.A)/2-.05,glass=t==='fd',sw=1;if(glass){addDoor(o,o.A+.05,half,1,sw,true);addDoor(o,o.B-.05,half,-1,sw,true);}else doorPair(o,[[o.A+.05,half,1,sw],[o.B-.05,half,-1,sw]]);
   if(extNeg)frameRing(o,fT1-.14,fT1,.5,'gran');if(extPos)frameRing(o,fT2,fT2+.14,.5,'gran');}
  else if(t==='o'&&o.s.arch){for(const [p,q] of [[fT1-.06,fT1],[fT2,fT2+.06]]){along(o,o.A-.35,o.A,p,q,o.y0,o.y0+o.head+.35,'wood');along(o,o.B,o.B+.35,p,q,o.y0,o.y0+o.head+.35,'wood');along(o,o.A-.35,o.B+.35,p,q,o.y0+o.head,o.y0+o.head+.35,'wood');}}}
 // tall stair windows (span both floors)

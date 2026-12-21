@@ -30,10 +30,10 @@ for(const r of LR){if(r.out)continue;const o=OPEN.find(o=>['d','md','o','fd'].in
 // windows of each room (for the daylight factor) and open links (borrowed daylight)
 for(const r of LR){r.win=[];r.link=[];const q=r.R[0],h=r.id==='atrium'?20.5:10;r.Atot=2*r.area+2*((q[2]-q[0])+(q[3]-q[1]))*h;}
 for(const o of OPEN){const [a,b]=sideRooms(o);
- if(o.s.t==='o'&&a&&b&&!a.out&&!b.out){a.link.push(b);b.link.push(a);continue;}
- if(!['w','v','fd'].includes(o.s.t))continue;const negOut=!a||a.out,posOut=!b||b.out;if(negOut===posOut)continue;
+ if((o.s.t==='o'||o.wood)&&a&&b&&!a.out&&!b.out){a.link.push({q:b,d:o.wood});b.link.push({q:a,d:o.wood});continue;}
+ if(!['w','v','fd'].includes(o.s.t)&&!o.wood)continue;const negOut=!a||a.out,posOut=!b||b.out;if(negOut===posOut)continue;
  const r=negOut?b:a,cover=(negOut?a:b)?.id==='verandah'?.5:1,s=negOut?-1:1;if(!r||!LR.includes(r))continue;
- r.win.push({A:(o.B-o.A)*(o.head-o.sill)*cover,nx:o.hz?0:s,nz:o.hz?s:0});}
+ r.win.push({A:(o.B-o.A)*(o.head-o.sill)*cover*(o.wood?.75:1),nx:o.hz?0:s,nz:o.hz?s:0,d:o.wood});}
 {const at=LR.find(r=>r.id==='atrium');for(const [a,b] of [[1462,1573],[1642,1756]])at.win.push({A:(X(b)-X(a))*13.5,nx:0,nz:-1});}
 // sun position for latitude 22°N. Compass: north = +Z (bottom of the drawing), east = -X
 let SUN=null;
@@ -45,12 +45,12 @@ function sunCalc(){const N=LT.month*30.44+15,dec=23.44*Math.PI/180*Math.sin(2*Ma
  const Esun=el>0?100000*k[0]*Math.pow(s,.35):0,Esky=el>0?(2000+18000*s)*k[1]:el>-.1?2000*k[1]*(1+el/.1):.5;
  SUN={el,A,dir,Esun,Esky:Math.max(.5,Esky)};}
 const lampLux=r=>!r.on?0:r.kind==='pend'?7*600*.4/(r.area/10.764):r.np*(r.kind==='down'?900:LM[LT.watt])*.4/(r.area/10.764);
-function ownDay(r){if(r.out)return 0;let sky=0,sunIn=0;for(const w of r.win){sky+=w.A;const c=w.nx*SUN.dir.x+w.nz*SUN.dir.z;if(SUN.el>0&&c>0)sunIn+=w.A*c;}
+function ownDay(r){if(r.out)return 0;let sky=0,sunIn=0;for(const w of r.win){if(w.d&&w.d.t<.5)continue;sky+=w.A;const c=w.nx*SUN.dir.x+w.nz*SUN.dir.z;if(SUN.el>0&&c>0)sunIn+=w.A*c;}
  return (sky*.7*65*SUN.Esky/100+sunIn*.7*SUN.Esun*.45)/(r.Atot*.75);}
-const dayLux=r=>ownDay(r)+.3*r.link.reduce((a,b)=>a+ownDay(b),0);
+const dayLux=r=>ownDay(r)+.3*r.link.reduce((a,l)=>a+(l.d&&l.d.t<.5?0:ownDay(l.q)),0);
 const roomLux=r=>lampLux(r)+dayLux(r);
-const sunWins=r=>r.win.filter(w=>SUN.el>0&&w.nx*SUN.dir.x+w.nz*SUN.dir.z>0).length;
-const sunFlux=r=>r.win.reduce((a,w)=>{const c=w.nx*SUN.dir.x+w.nz*SUN.dir.z;return a+(SUN.el>0&&c>0?w.A*.7*SUN.Esun*c:0);},0)/Math.max(10,r.area);
+const sunWins=r=>r.win.filter(w=>!(w.d&&w.d.t<.5)&&SUN.el>0&&w.nx*SUN.dir.x+w.nz*SUN.dir.z>0).length;
+const sunFlux=r=>r.win.reduce((a,w)=>{if(w.d&&w.d.t<.5)return a;const c=w.nx*SUN.dir.x+w.nz*SUN.dir.z;return a+(SUN.el>0&&c>0?w.A*.7*SUN.Esun*c:0);},0)/Math.max(10,r.area);
 // shadow-casting room lights near you (others still glow but do not light surfaces)
 const LABN=6,LABL=[...Array(LABN)].map(()=>{const l=new THREE.PointLight(0xfff0dc,0,70,2);l.castShadow=true;l.shadow.mapSize.set(512,512);
  l.shadow.camera.near=.3;l.shadow.camera.far=70;l.shadow.bias=-.004;l.shadow.normalBias=.06;l.visible=false;scene.add(l);return l;});

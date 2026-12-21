@@ -9,12 +9,12 @@ const ROOMS=[
  {id:'lobby',lv:0,r:[[1961,812,2140,1274]],n:'Lobby',sz:`4'-0" wide`,d:[`5'-0" opening from the lounge`,`3'-6" doors to the master bedroom and bedroom`]},
  {id:'passage',lv:0,r:[[1096,994,1255,1193]],n:'Passage',sz:`3'-6" wide`,d:['From the foyer to the drawing room',`3'-6" door to the drawing room, puja on the side`]},
  {id:'foyer',lv:0,r:[[845,812,1255,994]],n:'Foyer',sz:`9'-0" × 4'-0"`,d:[`4'-0" main double door from the verandah`,`4'-0" opening into the lounge`,'Leads to the puja and drawing room','Kept clear (no console)']},
- {id:'kitchen',lv:0,r:[[845,225,1255,796]],n:'Kitchen',sz:`12'-6" × 9'-0"`,fl:'tileK',d:[`L-shaped 2'-0" counter with hob, chimney and sink`,`3'-0" window (east) and 2'-6" window (south)`,`6'-1½" open link to the stair hall`]},
- {id:'drawing',lv:0,r:[[641,1228,1255,1819],[1255,1586,1345,1819]],n:'Drawing / guest room',sz:`13'-0" × 13'-6"`,curt:1,d:[`Single guest bed 3'-0" × 6'-3" with side table`,`5'-0" window (east), 4'-0" window (north)`,`3'-6" doors from the verandah and passage`,`Built-in wardrobe 2'-0" × 5'-1½"`,'3-seater sofa, centre table, TV unit']},
+ {id:'kitchen',lv:0,r:[[845,225,1255,796]],n:'Kitchen',sz:`12'-6" × 9'-0"`,fl:'tileK',d:[`L-shaped 2'-0" counter with hob, chimney and sink`,`4'-2" window (east) and 4'-11" window (south)`,`6'-1½" open link to the stair hall`]},
+ {id:'drawing',lv:0,r:[[641,1228,1255,1819],[1255,1586,1345,1819]],n:'Drawing / guest room',sz:`13'-0" × 13'-6"`,curt:1,d:[`Single guest bed 3'-0" × 6'-3" with side table`,`9'-3" window (east), 6'-7" window (north)`,`3'-6" doors from the verandah and passage`,`Built-in wardrobe 2'-0" × 5'-1½"`,'3-seater sofa, centre table, TV unit']},
  {id:'atrium',lv:0,r:[[1289,225,1927,780]],n:'Stair hall (double height)',sz:`14'-0" × 12'-1½"`,d:['Branch mirror-stairs: the U-stair is reversed','Starts at the lounge line on the west side with the long flight (21 risers of 6")','Arrives over the short flight on the kitchen (east) side, onto a first-floor gallery to the stair-cabin door','Kitchen opening stays fully open','Under-stair unit: tall louvered wardrobe, drawers, washer bay, open shelves, sloped cupboards']},
  {id:'lounge',lv:0,r:[[1289,780,1927,1439]],n:'Lounge',sz:`14'-6" × 14'-0"`,d:['Marked Dining/Lounge on the drawing','TV cabinet, L-shaped sofa, coffee table',`4'-0" opening to the foyer, 5'-0" to the lobby`,`2'-6" door to the common washroom in the corner by the TV wall`]},
- {id:'master',lv:0,r:[[1961,225,2644,784]],n:'Master bedroom',sz:`12'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`5'-0" window (west), 3'-0" window (south)`,`Wardrobe 6'-0" × 2'-0"`,'Open to the dress and washroom']},
- {id:'bed2',lv:0,r:[[1961,1308,2644,1819]],n:'Bedroom',sz:`11'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`4'-0" window (west), 3'-0" window (north)`,`Wardrobe 2'-0" × 6'-10½"`,'Attached washroom, study desk']},
+ {id:'master',lv:0,r:[[1961,225,2644,784]],n:'Master bedroom',sz:`12'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`7'-6" window (west), 3'-10" window (south)`,`Wardrobe 6'-0" × 2'-0"`,'Open to the dress and washroom']},
+ {id:'bed2',lv:0,r:[[1961,1308,2644,1819]],n:'Bedroom',sz:`11'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`4'-0" window (west), 6'-3" window (north, over the desk)`,`Wardrobe 2'-0" × 6'-10½"`,'Attached washroom, study desk']},
  {id:'verandah',lv:0,r:[[452,379,811,1193],[452,1193,608,1223]],n:'Verandah',sz:`18'-0" × 8'-0"`,fl:'granG',wm:'clad',out:1,d:['Entry steps on the east side, from the main entry way','Porch roof on three columns',`4'-0" main double door, 3'-6" door to the drawing room`]},
  // first floor
  {id:'balcony',lv:1,r:[[1961,30,2644,192]],n:'Balcony',sz:`15'-0" × 3'-6"`,fl:'oak',wm:'clad',out:1,d:['Cantilever off the master bedroom','Grey frame and black railing, as in the exterior render']},
@@ -56,16 +56,16 @@ function wall(lv,r,ops=[]){const [a1,b1,a2,b2]=r,x1=X(a1),x2=X(a2),z1=Z(b1),z2=Z
   if(y0+head<y1)mk(y0+head,y1);
   OPEN.push({lv,hz,s,A,B,c:hz?(z1+z2)/2:(x1+x2)/2,t1:hz?z1:x1,t2:hz?z2:x2,y0,sill,head});}}
 const W0=[
- [[811,192,1255,225],[{a:1142,b:1255,t:'w'}]],
+ [[811,192,1255,225],[{a:1005,b:1230,t:'w'}]],   // glass-doors: wider kitchen window
  [[1255,192,1961,225],[{a:1462,b:1573,t:'tall',sill:7.5,head:99},{a:1642,b:1756,t:'tall',sill:7.5,head:99}]],
- [[1961,192,2678,225],[{a:1961,b:2096,t:'w'}]],
- [[2644,225,2678,1819],[{a:318,b:544,t:'w'},{a:1132,b:1221,t:'v'},{a:1308,b:1489,t:'w'}]],
- [[608,1819,2678,1853],[{a:865,b:1046,t:'w'},{a:1397,b:1486,t:'v'},{a:1768,b:1858,t:'v'},{a:1961,b:2096,t:'w'}]],
- [[608,1228,641,1819],[{a:1428,b:1653,t:'w'}]],
+ [[1961,192,2678,225],[{a:1965,b:2140,t:'w'}]],
+ [[2644,225,2678,1819],[{a:280,b:620,t:'w'},{a:1110,b:1245,t:'v'},{a:1308,b:1489,t:'w'}]],
+ [[608,1819,2678,1853],[{a:700,b:1000,t:'w'},{a:1397,b:1486,t:'v'},{a:1768,b:1858,t:'v'},{a:1975,b:2260,t:'w'}]],
+ [[608,1228,641,1819],[{a:1320,b:1740,t:'w'}]],
  [[608,1193,1097,1228],[{a:641,b:800,t:'d',h:'a',sw:1}]],
  [[805,994,828,1193]],
  [[811,780,845,994],[{a:812,b:994,t:'md'}]],
- [[811,225,845,780],[{a:499,b:635,t:'w'}]],
+ [[811,225,845,780],[{a:455,b:645,t:'w'}]],
  [[845,796,1255,812]],
  [[1255,225,1289,812],[{a:499,b:780,t:'o'}]],
  [[1255,812,1289,994],[{a:812,b:994,t:'o',arch:1}]],
@@ -93,9 +93,9 @@ const SHARED=W0.slice(-10); // lobby/bedroom wing internal walls repeat upstairs
 const SHARED1=SHARED.map(w=>w[0][0]===1927&&w[0][1]===812?[[1927,812,1961,1045],[{a:850,b:1010,t:'d',h:'a',sw:1}]]:w);
 const W1=[
  [[1255,192,1961,225],[{a:1462,b:1573,t:'tall',sill:0,head:9},{a:1642,b:1756,t:'tall',sill:0,head:9}]],
- [[1961,192,2678,225],[{a:1961,b:2096,t:'fd'}]],
+ [[1961,192,2678,225],[{a:1961,b:2140,t:'fd'}]],
  W0[3],
- [[1608,1819,2678,1853],[{a:1768,b:1858,t:'v'},{a:1961,b:2096,t:'w'}]],
+ [[1608,1819,2678,1853],[{a:1768,b:1858,t:'v'},{a:1975,b:2260,t:'w'}]],
  [[1255,225,1289,780]],
  [[1289,745,1927,780],[{a:1299,b:1441,t:'d',h:'a',sw:1}]],   // mirror-stairs: arrival door on the east end
  [[1608,1439,1927,1456]],

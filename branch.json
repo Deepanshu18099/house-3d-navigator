@@ -1,1 +1,1 @@
-{"name":"washroom-from-hall","parent":"mirror-stairs","title":"Washroom door from the hall","notes":"Common washroom entered from the lounge corner by the TV wall; door from the guest room removed"}
+{"name":"glass-doors","parent":"washroom-from-hall","title":"Glass doors for daylight","notes":"Every hinged door is a glass door that opens as you approach, plus a wooden second door you open or close with F; main entrance gets a glass pair outside the wooden pair"}

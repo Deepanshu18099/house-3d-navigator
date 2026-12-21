@@ -66,7 +66,7 @@ const ME=[9.5,22.1], E2=[-11.4,-4.0];                    // main entry (east wal
  for(const r of [[452,379,511,404],[452,524,477,550],[452,1198,511,1223]])bp('gf','grey',[r[0]-4,r[1]-4,r[2]+4,r[3]+4],F0,F1-.5,{solid:1});
  for(const r of [[452,560,500,845],[520,379,800,410]]){bp('gf','grey',r,F0,F0+1.8,{solid:1});const q=FR(r);for(let i=0;i<5;i++)PLANTS.push(['gf',q[0]+R()*(q[2]-q[0]),F0+2,q[1]+R()*(q[3]-q[1]),.6+R()*.3,R()<.4?4:2]);}
  for(const z of [790,1016])box('gf','emit',X(811)-.2,F0+6.3,Z(z)-.15,X(811),F0+7,Z(z)+.15);
- box('gf','grey',X(845),F0,-.12,X(1095),F1-1.2,0);box('gf','jaali',X(870),F0+1,-.22,X(1070),F1-1.6,-.14);
+ box('gf','grey',X(845),F0,-.12,X(995),F1-1.2,0);box('gf','jaali',X(860),F0+1,-.22,X(982),F1-1.6,-.14);   // glass-doors: narrower to clear the wider kitchen window
 }
 // ---------- instanced plants and trees
 {const geo=new THREE.IcosahedronGeometry(1,1),mt=new THREE.MeshStandardMaterial({roughness:.85,flatShading:true});

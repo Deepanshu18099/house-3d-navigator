@@ -13,9 +13,9 @@ renderer.shadowMap.needsUpdate=true;
 // ---------- player
 const EYE=5.4,RAD=.7,STEP=.75,BODY=5.9;
 const P={x:-40,z:-20,feet:0,yaw:0,pitch:-.04,vy:0,camY:EYE,ground:true};let jumpReq=false;
-function canBe(x,z,f){for(const s of SOLIDS){if(s.y2<=f+STEP||s.y1>=f+BODY)continue;const cx=x<s.x1?s.x1:x>s.x2?s.x2:x,cz=z<s.z1?s.z1:z>s.z2?s.z2:z,dx=x-cx,dz=z-cz;if(dx*dx+dz*dz<RAD*RAD)return false;}return true;}
+function canBe(x,z,f){for(const s of SOLIDS){if(s.y2<=f+STEP||s.y1>=f+BODY||(s.door&&s.door.t>.5))continue;const cx=x<s.x1?s.x1:x>s.x2?s.x2:x,cz=z<s.z1?s.z1:z>s.z2?s.z2:z,dx=x-cx,dz=z-cz;if(dx*dx+dz*dz<RAD*RAD)return false;}return true;}
 function floorAt(x,z,f){let b=-1e9;for(const w of WALK)if(x>=w.x1&&x<=w.x2&&z>=w.z1&&z<=w.z2&&w.y<=f+STEP&&w.y>b)b=w.y;
- for(const w of SOLIDS)if(w.y2>b&&w.y2<=f+STEP&&x>=w.x1&&x<=w.x2&&z>=w.z1&&z<=w.z2)b=w.y2;return b;}
+ for(const w of SOLIDS)if(!w.door&&w.y2>b&&w.y2<=f+STEP&&x>=w.x1&&x<=w.x2&&z>=w.z1&&z<=w.z2)b=w.y2;return b;}
 const look=(x,z,tx,tz)=>Math.atan2(-(tx-x),-(tz-z));
 function place(x,z,lvY,tx,tz,pitch=-.05){const f=floorAt(x,z,lvY+.3);if(f<lvY-.5){toast('No floor there');return false;}P.x=x;P.z=z;P.feet=f;P.vy=0;P.camY=f+EYE;if(tx!==undefined)P.yaw=look(x,z,tx,tz);P.pitch=pitch;return true;}
 const lvOf=f=>f<F0-.2?'s':f<F0+.6?0:f<F1-.4?'st':1;
@@ -42,6 +42,11 @@ let mode='walk',cut='all';const orbit=new OrbitControls(camera,canvas);orbit.ena
 function setMode(m){mode=m;$('mWalk').classList.toggle('on',m==='walk');$('mDrone').classList.toggle('on',m==='drone');$('cut').style.display=m==='drone'?'flex':'none';$('cross').style.display=m==='walk'?'block':'none';
  orbit.enabled=m==='drone';if(m==='drone'){camera.position.set(-14,44,-16);orbit.target.set(20,6,17);orbit.update();}else{setCut('all');}J.style.display=m==='walk'&&coarse?'block':'none';$('jump').style.display=m==='walk'&&coarse?'grid':'none';}
 function setCut(c){cut=c;GROUPS.roof.visible=c==='all';GROUPS.ff.visible=c!=='gf';GROUPS.gfc.visible=c!=='gf';document.querySelectorAll('#cut button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));renderer.shadowMap.needsUpdate=true;}
+// F: open or close the nearest wooden door (glass doors open by themselves)
+addEventListener('keydown',e=>{if(e.code!=='KeyF'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||mode!=='walk')return;
+ let best=null,bd=6;for(const d of DOORS){if(!d.manual||Math.abs(P.feet-d.y)>3)continue;const dd=Math.hypot(P.x-d.x,P.z-d.z);if(dd<bd){bd=dd;best=d;}}
+ if(!best){toast('No wooden door nearby');return;}const st=best.state?0:1;best.state=st;if(best.twin)best.twin.state=st;
+ if(typeof PRB!=='undefined')PRB.dirty=true;toast(st?'Wooden door opened':'Wooden door closed');});
 $('mWalk').onclick=()=>setMode('walk');$('mLab').onclick=()=>{const o=$('lab').hidden;$('lab').hidden=!o;$('mLab').classList.toggle('on',o);$('mLab').setAttribute('aria-expanded',String(o));};$('mDrone').onclick=()=>setMode('drone');document.querySelectorAll('#cut button').forEach(b=>b.onclick=()=>setCut(b.dataset.c));
 const LBL=$('labels');const labs=ROOMS.filter(r=>(!r.out||r.id==='verandah')&&!['vest','passage','void','foyer','ff_lobby','lobby'].includes(r.id)).map(r=>{const d=document.createElement('div');d.textContent=r.n;LBL.appendChild(d);const q=r.R[0];return {r,d,v:new THREE.Vector3((q[0]+q[2])/2,LVY[r.lv]+3,(q[1]+q[3])/2)};});
 // ---------- go-to chips
@@ -91,7 +96,7 @@ function step(dt){if(mode==='walk'){const run=keys.ShiftLeft||keys.ShiftRight,sp
   P.camY+=(P.feet+EYE-P.camY)*(P.ground?Math.min(1,dt*12):1);camera.position.set(P.x,P.camY+Math.sin(bob)*.06,P.z);camera.rotation.set(P.pitch,P.yaw,0);}
  else orbit.update();
  labTick(dt,false);
- let moving=false;for(const d of DOORS){const near=Math.hypot(P.x-d.x,P.z-d.z)<(d.r||5.5)&&Math.abs(P.feet-d.y)<3&&mode==='walk';const t=near?1:0;if(Math.abs(d.t-t)>.001){d.t+=(t-d.t)*Math.min(1,dt*3.2);moving=true;
+ let moving=false;for(const d of DOORS){const near=Math.hypot(P.x-d.x,P.z-d.z)<(d.r||5.5)&&Math.abs(P.feet-d.y)<3&&mode==='walk';const t=d.manual?d.state:near?1:0;if(Math.abs(d.t-t)>.001){d.t+=(t-d.t)*Math.min(1,dt*3.2);moving=true;
   const e=d.t*d.t*(3-2*d.t);d.p.rotation.y=(d.base||0)+d.open*e;}}
  if(moving&&(acc+=dt)>.15){acc=0;renderer.shadowMap.needsUpdate=true;}
  if((lt+=dt)>.25){lt=0;const cp=camera.position;const best=ANCH.filter(a=>!a[3]||a[3].on!==false).map(a=>[a,(a[0]-cp.x)**2+((a[1]-cp.y)*1.8)**2+(a[2]-cp.z)**2]).sort((a,b)=>a[1]-b[1]).slice(0,4);POOL.forEach((l,i)=>{if(best[i]){l.position.set(best[i][0][0],best[i][0][1],best[i][0][2]);l.intensity=LT.lab?0:40;}else l.intensity=0;});labTick(dt,true);updCard();}
