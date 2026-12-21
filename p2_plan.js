@@ -18,8 +18,9 @@ const ROOMS=[
  {id:'verandah',lv:0,r:[[452,379,811,1193],[452,1193,608,1223]],n:'Verandah',sz:`18'-0" × 8'-0"`,fl:'granG',wm:'clad',out:1,d:['Entry steps on the east side, from the main entry way','Porch roof on three columns',`4'-0" main double door, 3'-6" door to the drawing room`]},
  // first floor
  {id:'balcony',lv:1,r:[[1961,30,2644,192]],n:'Balcony',sz:`15'-0" × 3'-6"`,fl:'oak',wm:'clad',out:1,d:['Cantilever off the master bedroom','Grey frame and black railing, as in the exterior render']},
- {id:'void',lv:1,r:[[1289,225,1927,745]],n:'Stair cabin',sz:'',d:['Covered stairwell over the double-height stair hall',`3'-0" door out to the open first-floor terrace`,'Skylight above']},
- {id:'terrace',lv:1,r:[[1255,780,1927,1439],[1255,1439,1608,1853],[811,50,1255,1193],[608,1193,1255,1853],[440,365,811,1235]],n:'Open terrace',sz:'',fl:'terr',wm:'clad',out:1,d:['First floor over the hall and hall washroom is left open (no hall, no washroom)',`Chajja (roof canopy) over the hall-size part, 14'-0" × 14'-6"`,'Joins the roof terrace over the kitchen, foyer, puja, drawing room and verandah','Doors from the stair cabin and to the bedroom lobby','Parapet with black railing, pergola sit-out']},
+ {id:'void',lv:1,r:[[1289,225,1927,780]],n:'Stairwell',sz:'',d:['Opens straight into the first-floor hall (no cabin wall, no door)','Glass balustrade along the edge of the well','Skylight above']},
+ {id:'ffhall',lv:1,r:[[1289,780,1927,1439]],n:'First-floor hall',sz:`14'-6" × 14'-0"`,d:['Closed hall over the lounge, the same size','The stairs arrive straight into it',`5'-0" opening into the bedroom lobby: direct access to the rooms`,`3'-6" door out to the open terrace (east)`,`6'-0" window to the pergola (east), 5'-0" window (north)`]},
+ {id:'terrace',lv:1,r:[[1255,1439,1608,1853],[811,50,1255,1193],[608,1193,1255,1853],[440,365,811,1235]],n:'Open terrace',sz:'',fl:'terr',wm:'clad',out:1,d:['Open over the hall washroom, kitchen, foyer, puja, drawing room and verandah',`Reached through the 3'-6" door in the east wall of the first-floor hall`,'Joins the roof terrace over the kitchen, foyer, puja, drawing room and verandah','Doors from the stair cabin and to the bedroom lobby','Parapet with black railing, pergola sit-out']},
 ];
 for(const id of ['wash2','mwash','dress','lobby','bed2','master']){const r=ROOMS.find(q=>q.id===id);ROOMS.splice(ROOMS.findIndex(q=>q.id==='terrace'),0,{...r,id:'ff_'+id,lv:1,d:['Same layout as the ground floor',...r.d]});}
 ROOMS.forEach(r=>{r.R=r.r.map(FR);r.area=Math.round(r.R.reduce((a,q)=>a+(q[2]-q[0])*(q[3]-q[1]),0));r.wm=r.wm||'paint';});
@@ -90,14 +91,16 @@ const W0=[
  [[1961,1274,2644,1308],[{a:1961,b:2121,t:'d',h:'a',sw:1}]],
 ];
 const SHARED=W0.slice(-10); // lobby/bedroom wing internal walls repeat upstairs
-const SHARED1=SHARED.map(w=>w[0][0]===1927&&w[0][1]===812?[[1927,812,1961,1045],[{a:850,b:1010,t:'d',h:'a',sw:1}]]:w);
+const SHARED1=SHARED;   // glass-doors: the first-floor hall is indoors, so the lobby gets the same 5'-0" arch as the ground floor
 const W1=[
  [[1255,192,1961,225],[{a:1462,b:1573,t:'tall',sill:0,head:9},{a:1642,b:1756,t:'tall',sill:0,head:9}]],
  [[1961,192,2678,225],[{a:1961,b:2140,t:'fd'}]],
  W0[3],
  [[1608,1819,2678,1853],[{a:1768,b:1858,t:'v'},{a:1975,b:2260,t:'w'}]],
  [[1255,225,1289,780]],
- [[1289,745,1927,780],[{a:1299,b:1441,t:'d',h:'a',sw:1}]],   // mirror-stairs: arrival door on the east end
+ // glass-doors: no stair-cabin wall; the hall over the lounge is closed, with a door and windows to the terrace
+ [[1255,780,1289,1456],[{a:860,b:1130,t:'w'},{a:1250,b:1409,t:'d',h:'b',sw:1}]],
+ [[1255,1439,1608,1456],[{a:1330,b:1560,t:'w'}]],
  [[1608,1439,1927,1456]],
  [[1608,1456,1629,1819]],
  ...SHARED1,

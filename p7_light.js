@@ -10,11 +10,11 @@ const LR=ROOMS.filter(r=>!['void','balcony'].includes(r.id));
 const tgt=r=>TARGET[r.id.replace('ff_','')]||[100,200];
 // panel grid per room (the lounge uses the recess of its false ceiling)
 const panelMat=()=>new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xfff3e3,emissiveIntensity:2.2,roughness:.4});
-for(const r of LR){r.on=true;const g=GROUPS[r.id==='terrace'?'roof':r.out?'gfc':r.lv?'ff':'gf'];
+for(const r of LR){r.on=true;const g=GROUPS[r.id==='terrace'?'gfc':r.out?'gfc':r.lv?'ff':'gf'];
  r.kind=r.id==='atrium'?'pend':r.id==='verandah'||r.id==='terrace'?'down':'panel';
- const q=r.id==='lounge'?FR([1370,860,1846,1360]):r.id==='terrace'?FR([1255,780,1927,1439]):r.R[0];
- r.np=r.kind==='pend'?0:r.kind==='down'?(r.id==='verandah'?4:5):Math.max(1,Math.round(r.area/36));
- r.ceil=r.id==='terrace'?ROOF-.5:r.id==='verandah'?F1-.5:LVY[r.lv]+10;
+ const q=r.id==='lounge'?FR([1370,860,1846,1360]):r.id==='terrace'?FR([890,850,1220,1170]):r.R[0];   // glass-doors: terrace lights hang under the pergola
+ r.np=r.kind==='pend'?0:r.kind==='down'?(r.id==='verandah'?4:4):Math.max(1,Math.round(r.area/36));
+ r.ceil=r.id==='terrace'?F1+9.2:r.id==='verandah'?F1-.5:LVY[r.lv]+10;
  r.lpos=new THREE.Vector3((q[0]+q[2])/2,r.kind==='pend'?F0+11:r.ceil-.6,(q[1]+q[3])/2);
  if(r.np){const w=q[2]-q[0],d=q[3]-q[1],cols=Math.max(1,Math.round(Math.sqrt(r.np*w/d))),rows=Math.ceil(r.np/cols),geos=[],sz=r.kind==='down'?.7:1.2;
   for(let i=0;i<r.np;i++){const cx=i%cols,cz=Math.floor(i/cols),inRow=cz===rows-1?r.np-cols*(rows-1):cols;
