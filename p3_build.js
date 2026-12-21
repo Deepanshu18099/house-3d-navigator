@@ -12,7 +12,7 @@ function leaf(len,ht,hz,dir,glass){const geo=hz?new THREE.BoxGeometry(len,ht,.14
    const bg=hz?new THREE.BoxGeometry(u2-u1,v2-v1,.16):new THREE.BoxGeometry(.16,v2-v1,u2-u1);const mu=dir*(u1+u2)/2,mv=(v1+v2)/2;
    hz?bg.translate(mu,mv,0):bg.translate(0,mv,mu);const e=new THREE.Mesh(bg,fm);e.castShadow=true;grp.add(e);}}
  return grp;}
-// branch glass-doors: every hinged door = glass door (opens as you approach) + wooden second door (F to open/close)
+// branch glass-doors: the main entrance = glass doors (open as you approach) + wooden second doors (F to open/close)
 const GLASSDOORS=true;
 function addDoor(o,hinge,len,dir,sw,glass,opt={}){const g=GROUPS[gOf(o.lv)],ht=o.head;const p=new THREE.Group(),off=opt.off||0;
  if(o.hz)p.position.set(hinge,o.y0,o.c+off);else p.position.set(o.c+off,o.y0,hinge);
@@ -44,7 +44,7 @@ for(const o of OPEN){const t=o.s.t,[ra,rb]=sideRooms(o);const extNeg=!ra||ra.out
   if(inside){along(o,o.A-.1,o.B+.1,iT,iT+s*.18,y1-.08,y1,'white');
    if(inside.curt){const cy=o.y0;for(const [p,q] of [[o.A-1.3,o.A+.2],[o.B-.2,o.B+1.3]])along(o,p,q,iT+s*.25,iT+s*.45,cy+.15,cy+9.3,'curtain',C('#d9cdb8'));
     along(o,o.A-1.5,o.B+1.5,iT+s*.3,iT+s*.36,cy+9.35,cy+9.45,'metal');}}}
- else if(t==='d'){const len=o.B-o.A-.1,dir=o.s.h==='a'?1:-1,hinge=o.s.h==='a'?o.A+.05:o.B-.05;doorPair(o,[[hinge,len,dir,o.s.sw]]);
+ else if(t==='d'){const len=o.B-o.A-.1,dir=o.s.h==='a'?1:-1,hinge=o.s.h==='a'?o.A+.05:o.B-.05;addDoor(o,hinge,len,dir,o.s.sw);
   for(const [p,q] of [[fT1-.06,fT1],[fT2,fT2+.06]]){along(o,o.A-.3,o.A,p,q,o.y0,o.y0+o.head+.3,'wood');along(o,o.B,o.B+.3,p,q,o.y0,o.y0+o.head+.3,'wood');along(o,o.A-.3,o.B+.3,p,q,o.y0+o.head,o.y0+o.head+.3,'wood');}}
  else if(t==='md'||t==='fd'){const half=(o.B-o.A)/2-.05,glass=t==='fd',sw=1;if(glass){addDoor(o,o.A+.05,half,1,sw,true);addDoor(o,o.B-.05,half,-1,sw,true);}else doorPair(o,[[o.A+.05,half,1,sw],[o.B-.05,half,-1,sw]]);
   if(extNeg)frameRing(o,fT1-.14,fT1,.5,'gran');if(extPos)frameRing(o,fT2,fT2+.14,.5,'gran');}

@@ -45,7 +45,7 @@ function setCut(c){cut=c;GROUPS.roof.visible=c==='all';GROUPS.ff.visible=c!=='gf
 // F: open or close the nearest wooden door (glass doors open by themselves)
 addEventListener('keydown',e=>{if(e.code!=='KeyF'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||mode!=='walk')return;
  let best=null,bd=6;for(const d of DOORS){if(!d.manual||Math.abs(P.feet-d.y)>3)continue;const dd=Math.hypot(P.x-d.x,P.z-d.z);if(dd<bd){bd=dd;best=d;}}
- if(!best){toast('No wooden door nearby');return;}const st=best.state?0:1;best.state=st;if(best.twin)best.twin.state=st;
+ if(!best){toast('F works at the main entrance: walk up to it');return;}const st=best.state?0:1;best.state=st;if(best.twin)best.twin.state=st;
  if(typeof PRB!=='undefined')PRB.dirty=true;toast(st?'Wooden door opened':'Wooden door closed');});
 $('mWalk').onclick=()=>setMode('walk');$('mLab').onclick=()=>{const o=$('lab').hidden;$('lab').hidden=!o;$('mLab').classList.toggle('on',o);$('mLab').setAttribute('aria-expanded',String(o));};$('mDrone').onclick=()=>setMode('drone');document.querySelectorAll('#cut button').forEach(b=>b.onclick=()=>setCut(b.dataset.c));
 const LBL=$('labels');const labs=ROOMS.filter(r=>(!r.out||r.id==='verandah')&&!['vest','passage','void','foyer','ff_lobby','lobby'].includes(r.id)).map(r=>{const d=document.createElement('div');d.textContent=r.n;LBL.appendChild(d);const q=r.R[0];return {r,d,v:new THREE.Vector3((q[0]+q[2])/2,LVY[r.lv]+3,(q[1]+q[3])/2)};});
