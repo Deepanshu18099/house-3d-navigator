@@ -1,11 +1,11 @@
 // ---------- sky + lights
-{const t=tex(4,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#4f86c6');gr.addColorStop(.45,'#9fc1e2');gr.addColorStop(.5,'#dfe9f1');gr.addColorStop(1,'#cfd8dc');g.fillStyle=gr;g.fillRect(0,0,w,h);});
- const sky=new THREE.Mesh(new THREE.SphereGeometry(1500,32,16),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,depthWrite:false}));scene.add(sky);}
+let SKY;{const t=tex(4,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#4f86c6');gr.addColorStop(.45,'#9fc1e2');gr.addColorStop(.5,'#dfe9f1');gr.addColorStop(1,'#cfd8dc');g.fillStyle=gr;g.fillRect(0,0,w,h);});
+ SKY=new THREE.Mesh(new THREE.SphereGeometry(1500,32,16),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,depthWrite:false}));scene.add(SKY);}
 const CTR=new THREE.Vector3(18,0,15);
 const sun=new THREE.DirectionalLight(0xfff0dc,2.9);sun.position.set(CTR.x-62,90,CTR.z-48);sun.target.position.copy(CTR);scene.add(sun,sun.target);
 sun.castShadow=true;const coarse=matchMedia('(pointer:coarse)').matches;sun.shadow.mapSize.set(coarse?2048:4096,coarse?2048:4096);
 Object.assign(sun.shadow.camera,{left:-62,right:62,top:62,bottom:-62,near:1,far:320});sun.shadow.bias=-.0004;sun.shadow.normalBias=.04;
-scene.add(new THREE.HemisphereLight(0xd3e3f2,0x9a8c76,.55));
+const HEMI=new THREE.HemisphereLight(0xd3e3f2,0x9a8c76,.55);scene.add(HEMI);
 const POOL=[0,1,2,3].map(()=>{const l=new THREE.PointLight(0xffd9a8,40,32,2);scene.add(l);return l;});
 const atL=new THREE.PointLight(0xffd6a0,90,40,2);atL.position.set(X(1607),F0+11,Z(565));scene.add(atL);
 renderer.shadowMap.needsUpdate=true;
@@ -27,12 +27,21 @@ const PRESETS=[
  ['First-floor open terrace',X(1520),Z(1250),F1,X(1846),Z(800)],['First-floor master',X(2050),Z(700),F1,X(2400),Z(300)],['First-floor bedroom',X(2060),Z(1420),F1,X(2500),Z(1700)],
  ['Terrace',X(1150),Z(1500),F1,X(700),Z(700)],['Balcony',X(2050),Z(120),F1,X(2500),-12]];
 // ---------- input
-const keys={};addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=1;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();});addEventListener('keyup',e=>{keys[e.code]=0;});
+const keys={};addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;keys[e.code]=1;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();});addEventListener('keyup',e=>{keys[e.code]=0;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;});
 let drag=null;const joy={x:0,y:0,id:null};
-canvas.addEventListener('pointerdown',e=>{if(mode!=='walk')return;canvas.focus();drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const s=e.pointerType==='touch'?.006:.0042;P.yaw-=(e.clientX-drag.x)*s;P.pitch=Math.max(-1.3,Math.min(1.3,P.pitch-(e.clientY-drag.y)*s));drag.x=e.clientX;drag.y=e.clientY;});
+// desktop: the view follows the mouse with no click; resting at the left/right edge keeps turning; a click locks the mouse (Esc releases)
+let hov=null;const LOOK=.0036;
+canvas.addEventListener('pointermove',e=>{if(mode!=='walk')return;
+ if(document.pointerLockElement===canvas){P.yaw-=e.movementX*.0026;P.pitch=Math.max(-1.3,Math.min(1.3,P.pitch-e.movementY*.0026));return;}
+ if(e.pointerType==='mouse'){if(hov){P.yaw-=(e.clientX-hov.x)*LOOK;P.pitch=Math.max(-1.3,Math.min(1.3,P.pitch-(e.clientY-hov.y)*LOOK));}hov={x:e.clientX,y:e.clientY};return;}
+ if(!drag||drag.id!==e.pointerId)return;P.yaw-=(e.clientX-drag.x)*.006;P.pitch=Math.max(-1.3,Math.min(1.3,P.pitch-(e.clientY-drag.y)*.006));drag.x=e.clientX;drag.y=e.clientY;});
+canvas.addEventListener('pointerleave',()=>{hov=null;});
+canvas.addEventListener('pointerdown',e=>{if(mode!=='walk')return;canvas.focus();
+ if(e.pointerType==='mouse'){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(err){}return;}
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
 const endDrag=e=>{if(drag&&drag.id===e.pointerId)drag=null;};canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+document.addEventListener('pointerlockchange',()=>{hov=null;});
 const J=$('joy'),K=$('knob');if(coarse){J.style.display='block';$('jump').style.display='grid';$('hint').style.display='none';}
 J.addEventListener('pointerdown',e=>{joy.id=e.pointerId;J.setPointerCapture(e.pointerId);jmove(e);});J.addEventListener('pointermove',e=>{if(joy.id===e.pointerId)jmove(e);});
 const jend=()=>{joy.id=null;joy.x=joy.y=0;K.style.transform='';};J.addEventListener('pointerup',jend);J.addEventListener('pointercancel',jend);
@@ -42,7 +51,7 @@ let mode='walk',cut='all';const orbit=new OrbitControls(camera,canvas);orbit.ena
 function setMode(m){mode=m;$('mWalk').classList.toggle('on',m==='walk');$('mDrone').classList.toggle('on',m==='drone');$('cut').style.display=m==='drone'?'flex':'none';$('cross').style.display=m==='walk'?'block':'none';
  orbit.enabled=m==='drone';if(m==='drone'){camera.position.set(-14,44,-16);orbit.target.set(20,6,17);orbit.update();}else{setCut('all');}J.style.display=m==='walk'&&coarse?'block':'none';$('jump').style.display=m==='walk'&&coarse?'grid':'none';}
 function setCut(c){cut=c;GROUPS.roof.visible=c==='all';GROUPS.ff.visible=c!=='gf';GROUPS.gfc.visible=c!=='gf';document.querySelectorAll('#cut button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));renderer.shadowMap.needsUpdate=true;}
-$('mWalk').onclick=()=>setMode('walk');$('mDrone').onclick=()=>setMode('drone');document.querySelectorAll('#cut button').forEach(b=>b.onclick=()=>setCut(b.dataset.c));
+$('mWalk').onclick=()=>setMode('walk');$('mLab').onclick=()=>{const o=$('lab').hidden;$('lab').hidden=!o;$('mLab').classList.toggle('on',o);$('mLab').setAttribute('aria-expanded',String(o));};$('mDrone').onclick=()=>setMode('drone');document.querySelectorAll('#cut button').forEach(b=>b.onclick=()=>setCut(b.dataset.c));
 const LBL=$('labels');const labs=ROOMS.filter(r=>(!r.out||r.id==='verandah')&&!['vest','passage','void','foyer','ff_lobby','lobby'].includes(r.id)).map(r=>{const d=document.createElement('div');d.textContent=r.n;LBL.appendChild(d);const q=r.R[0];return {r,d,v:new THREE.Vector3((q[0]+q[2])/2,LVY[r.lv]+3,(q[1]+q[3])/2)};});
 // ---------- go-to chips
 {const nav=$('goto');nav.innerHTML='<span class="h">Go to</span>'+PRESETS.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('')+'<button data-i="drone">Drone view</button>';
@@ -81,6 +90,7 @@ MC.addEventListener('click',e=>{const v=mapView(),r=MC.getBoundingClientRect(),m
 const clock=new THREE.Clock();let acc=0,lt=0,bob=0;const tmpV=new THREE.Vector3();
 function step(dt){if(mode==='walk'){const run=keys.ShiftLeft||keys.ShiftRight,sp=(run?13:6.5)*dt;
   if(keys.ArrowLeft)P.yaw+=1.9*dt;if(keys.ArrowRight)P.yaw-=1.9*dt;
+  if(hov&&document.pointerLockElement!==canvas){const fx=hov.x/innerWidth,E=.07;if(fx<E)P.yaw+=1.8*dt*(1-fx/E);else if(fx>1-E)P.yaw-=1.8*dt*(1-(1-fx)/E);}
   let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+joy.x;const l=Math.hypot(f,s);
   if(l>0){f/=Math.max(1,l);s/=Math.max(1,l);const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),dx=(-sy*f+cy*s)*sp,dz=(-cy*f-sy*s)*sp;const free=!canBe(P.x,P.z,P.feet);
    const ok=(x,z)=>free||canBe(x,z,Math.max(P.feet,floorAt(x,z,P.feet)));
@@ -90,23 +100,13 @@ function step(dt){if(mode==='walk'){const run=keys.ShiftLeft||keys.ShiftRight,sp
   if(P.vy>0||fl<P.feet){P.vy-=32*dt;P.feet+=P.vy*dt;if(P.feet<=fl){P.feet=fl;P.vy=0;P.ground=true;}else P.ground=false;}else{P.feet=fl;P.vy=0;P.ground=true;}
   P.camY+=(P.feet+EYE-P.camY)*(P.ground?Math.min(1,dt*12):1);camera.position.set(P.x,P.camY+Math.sin(bob)*.06,P.z);camera.rotation.set(P.pitch,P.yaw,0);}
  else orbit.update();
+ labTick(dt,false);
  let moving=false;for(const d of DOORS){const near=Math.hypot(P.x-d.x,P.z-d.z)<(d.r||5.5)&&Math.abs(P.feet-d.y)<3&&mode==='walk';const t=near?1:0;if(Math.abs(d.t-t)>.001){d.t+=(t-d.t)*Math.min(1,dt*3.2);moving=true;
   const e=d.t*d.t*(3-2*d.t);d.p.rotation.y=(d.base||0)+d.open*e;}}
  if(moving&&(acc+=dt)>.15){acc=0;renderer.shadowMap.needsUpdate=true;}
- if((lt+=dt)>.25){lt=0;const cp=camera.position;const best=ANCH.map(a=>[a,(a[0]-cp.x)**2+((a[1]-cp.y)*1.8)**2+(a[2]-cp.z)**2]).sort((a,b)=>a[1]-b[1]).slice(0,4);POOL.forEach((l,i)=>{l.position.set(...best[i][0]);});updCard();}
+ if((lt+=dt)>.25){lt=0;const cp=camera.position;const best=ANCH.filter(a=>!a[3]||a[3].on!==false).map(a=>[a,(a[0]-cp.x)**2+((a[1]-cp.y)*1.8)**2+(a[2]-cp.z)**2]).sort((a,b)=>a[1]-b[1]).slice(0,4);POOL.forEach((l,i)=>{if(best[i]){l.position.set(best[i][0][0],best[i][0][1],best[i][0][2]);l.intensity=LT.lab?0:40;}else l.intensity=0;});labTick(dt,true);updCard();}
  if(mode==='drone'&&cut!=='all'){const lv=cut==='gf'?0:1;for(const o of labs){const on=o.r.lv===lv;if(!on){o.d.style.display='none';continue;}tmpV.copy(o.v).project(camera);const vis=tmpV.z<1;o.d.style.display=vis?'block':'none';if(vis){o.d.style.left=(tmpV.x*.5+.5)*innerWidth+'px';o.d.style.top=(-tmpV.y*.5+.5)*innerHeight+'px';}}}
  else for(const o of labs)o.d.style.display='none';}
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<1?78:68;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 let frames=0;function loop(){const dt=Math.min(.05,clock.getDelta());step(dt);renderer.render(scene,camera);if(++frames%6===0)drawMap();requestAnimationFrame(loop);}
-// ---------- start
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({x:P.x,z:P.z,feet:P.feet,yaw:P.yaw,pitch:P.pitch,mode,started:startedFlag}));
-let startedFlag=false;
-function boot(d){d=d||{};if(d.started){Object.assign(P,{x:d.x,z:d.z,feet:d.feet,yaw:d.yaw,pitch:d.pitch,camY:d.feet+EYE});startedFlag=true;if(d.mode==='drone')setMode('drone');}
- else{place(-14,-57,0,14,4);$('start').style.display='grid';}
- $('jump').onpointerdown=e=>{e.preventDefault();jumpReq=true;};
- $('go').onclick=()=>{$('start').style.display='none';startedFlag=true;canvas.focus();};
- $('load').style.display='none';updCard();loop();window.__ready=true;}
-window.__nav={P,keys,DOORS,place,setMode,setCut,PRESETS,step,camera,renderer,scene,floorAt,canBe};
-hot?.ready?hot.ready(boot):boot(hot?.data);
-}

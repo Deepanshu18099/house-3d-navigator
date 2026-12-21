@@ -39,7 +39,8 @@ kbd{font:600 12px Manrope,sans-serif;border:1px solid var(--ln);border-bottom-wi
 <p>Built from your ground-floor drawing (45'-6" wide) and styled after your exterior render. You start on the street outside the gate.</p>
 <ul>
 <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk, <kbd>Shift</kbd> run, <kbd>Space</kbd> jump, <kbd>←</kbd><kbd>→</kbd> turn</li>
-<li>Drag the view to look all around (360°). On a phone, the left pad walks and a drag looks.</li>
+<li>Just move the mouse to look around, no click needed. Rest the cursor at the left or right edge to keep turning. Click once to lock the mouse like a game; <kbd>Esc</kbd> releases it.</li>
+<li><kbd>E</kbd> switches the lights of the room you are in. <b>Lighting</b> (top right) sets the time of day, the sky and the panel lights.</li>
 <li>Doors and gates open as you walk up to them. Walk up the stairs to reach the first floor. Jump over low walls, planters and railings, or onto them.</li>
 <li>Click the minimap to jump anywhere. Drone view orbits the house and can cut away each floor.</li>
 </ul>
@@ -70,6 +71,19 @@ kbd{font:600 12px Manrope,sans-serif;border:1px solid var(--ln);border-bottom-wi
 #joy{position:fixed;left:22px;bottom:78px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.55);display:none;z-index:6;touch-action:none}
 #knob{position:absolute;left:38px;top:38px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.8)}
 #jump{position:fixed;right:22px;bottom:92px;width:76px;height:76px;border-radius:50%;display:none;place-items:center;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.65);color:#fff;font-weight:800;z-index:6;touch-action:none;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#lab{position:fixed;right:12px;top:330px;width:270px;max-height:calc(100vh - 400px);overflow:auto;padding:10px 12px;z-index:5;font-size:13.5px}
+#lab .lrow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:4px 0}
+#lab .lrow2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#lab .lfield{display:grid;gap:2px;margin:6px 0;font-weight:600}
+#lab select,#lab input[type=range]{width:100%;font:inherit;font-size:14px}
+#lab select{padding:4px;border-radius:6px;border:1px solid var(--ln);background:transparent;color:inherit}
+#lab p{margin:6px 0;color:var(--mut)}
+#roomLx{background:var(--ac2);border-radius:8px;padding:6px 8px;margin:6px 0}
+#roomLx b{display:block}
+.lb,.swb{border:1px solid var(--ln);background:transparent;border-radius:8px;padding:5px 9px;font-weight:600;min-height:32px}
+.swb{display:flex;justify-content:space-between;width:100%;margin:3px 0;text-align:left;font-size:12.5px}
+.swb.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#swList h4{margin:8px 0 2px;font-size:12px;color:var(--mut)}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:2}
 #labels div{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:800;padding:2px 8px;border-radius:12px;background:rgba(249,245,238,.9);color:#2b2621;white-space:nowrap}
 #toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:6px 14px;border-radius:20px;z-index:8;opacity:0;transition:opacity .3s;pointer-events:none;font-weight:600}
@@ -80,11 +94,21 @@ kbd{font:600 12px Manrope,sans-serif;border:1px solid var(--ln);border-bottom-wi
 <section id="mapbox" class="pn">
 <div class="seg" id="maptabs"><button data-l="s">Site</button><button data-l="0">Ground</button><button data-l="1">First</button></div>
 <canvas id="map" width="480" height="400" aria-label="Floor plan minimap. Click to jump there."></canvas>
-<div class="seg" id="modes"><button id="mWalk" class="on">Walk</button><button id="mDrone">Drone view</button></div>
+<div class="seg" id="modes"><button id="mWalk" class="on">Walk</button><button id="mDrone">Drone</button><button id="mLab" aria-expanded="false" aria-controls="lab">Lighting</button></div>
 <div class="seg" id="cut"><button data-c="all" class="on">Whole</button><button data-c="ff">1st floor</button><button data-c="gf">Ground</button></div>
 </section>
+<section id="lab" class="pn" hidden>
+<div class="lrow"><b>Lighting lab</b><label class="chk"><input type="checkbox" id="labOn"> Realistic</label></div>
+<label class="lfield">Time <output id="tVal">10:00</output><input type="range" id="tHour" min="5" max="22" step="0.25" value="10"></label>
+<div class="lrow2"><label class="lfield">Month<select id="tMon"></select></label><label class="lfield">Sky<select id="tSky"><option value="clear">Clear</option><option value="hazy">Hazy</option><option value="overcast">Overcast</option></select></label></div>
+<div class="lrow2"><label class="lfield">Panel<select id="pW"><option value="12">12 W · 1200 lm</option><option value="15" selected>15 W · 1500 lm</option><option value="18">18 W · 1800 lm</option><option value="36">36 W · 3600 lm</option></select></label><label class="lfield">Exposure<select id="exMode"><option value="auto">Auto (eye)</option><option value="fixed">Fixed</option></select></label></div>
+<label class="lfield">Exposure EV <output id="evVal">0</output><input type="range" id="ev" min="-4" max="4" step="0.5" value="0"></label>
+<p id="sunTxt"></p><div id="roomLx"></div>
+<div class="lrow"><button id="allOn" class="lb">All on</button><button id="allOff" class="lb">All off</button></div>
+<div id="swList"></div>
+</section>
 <nav id="goto" aria-label="Go to"></nav>
-<div id="hint" class="pn">WASD walk · Space jump · drag to look · Shift run · doors open as you approach</div>
+<div id="hint" class="pn">Mouse looks · click to lock (Esc) · WASD walk · Space jump · E lights · doors open as you approach</div>
 <div id="cross"></div>
 <div id="joy"><div id="knob"></div></div>
 <button id="jump" aria-label="Jump">Jump</button>
