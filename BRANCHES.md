@@ -1,7 +1,7 @@
 # House 3D navigator: branches
 
-Each branch builds to its own artifact link. `main` is the agreed design.
+One link (https://claude.ai/artifact/MmcNxkfbWmWSbPyiBCUfe1) holds every branch: the tree switcher at the top loads any of them.
 
-| branch | artifact | what it tries |
-|---|---|---|
-| main | https://claude.ai/artifact/MmcNxkfbWmWSbPyiBCUfe1 | Agreed design: open first floor with hall-size chajja, continuous under-stair unit, guest bed |
+- Each git branch has `branch.json` (parent, title, notes).
+- `python3 release.py` builds every branch into `dist/branches/<name>.html` and the tree shell into `dist/index.html`.
+- A correction to the base goes on `main`, then `main` is merged into every branch tip.
