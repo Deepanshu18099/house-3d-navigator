@@ -38,7 +38,11 @@ const SITE=[
 
 // ---------- walls
 const OPEN=[];
-function faceMat(lv,x,z){const r=roomAt(lv,x,z);return r?r.wm:'clad';}
+const THM=THEME&&{rooms:THEME.rooms||{},acc:(THEME.accent||[]).map(([lv,r,h])=>[lv,FR(r),h])};
+function faceMat(lv,x,z){const r=roomAt(lv,x,z);if(!r)return 'clad';
+ if(THM&&r.wm==='paint'){for(const a of THM.acc)if(a[0]===lv&&x>=a[1][0]&&x<=a[1][2]&&z>=a[1][1]&&z<=a[1][3])return paintKey(a[2]);
+  const h=THM.rooms[r.id]||THM.rooms[r.id.replace('ff_','')]||THM.rooms.base;if(h)return paintKey(h);}
+ return r.wm;}
 function wallBox(g,lv,x1,y1,z1,x2,y2,z2,end){ // vertical faces get the finish of the room they face
  const cx=(x1+x2)/2,cz=(z1+z2)/2,e=.6;
  const fk={X:faceMat(lv,x2+e,cz),x:faceMat(lv,x1-e,cz),Z:faceMat(lv,cx,z2+e),z:faceMat(lv,cx,z1-e),Y:'paint',y:'paint'};
