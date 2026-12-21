@@ -61,7 +61,7 @@ function furn(f,lv){const t=f.k;
  if(t==='parapet')return;
  if(t==='void'||t==='above'){const r=rr(f.r),c=[(r[0]+r[2])/2,(r[1]+r[3])/2];rect(r,null,C2.open,.03,[.4,.22]);
   if(t==='void'){line([r[0],r[1]],[r[2],r[3]],C2.open,.02,[.4,.22]);line([r[0],r[3]],[r[2],r[1]],C2.open,.02,[.4,.22]);}
-  label([f.t||(t==='void'?'OPEN TO BELOW':'DOUBLE HEIGHT ABOVE')],c[0],t==='void'?r[3]-1.1:r[1]+.8,(r[2]-r[0])*.9,.5,C2.open,0);return;}
+  label([f.t||(t==='void'?'OPEN TO BELOW':'DOUBLE HEIGHT ABOVE')],c[0],c[1],(r[2]-r[0])*.9,.5,C2.open,0);return;}
  if(t==='plant'){const s=f.s||1;circ(f.c,.85*s,'#f1f8ec',C2.furn,.025,[.14,.1]);circ(f.c,.5*s,'#fff',C2.furn,.03);return;}
  if(t==='glass'){const r=rr(f.r),hz=r[2]-r[0]>r[3]-r[1];line(hz?[r[0],(r[1]+r[3])/2]:[(r[0]+r[2])/2,r[1]],hz?[r[2],(r[1]+r[3])/2]:[(r[0]+r[2])/2,r[3]],C2.glass,.07);return;}
  const {L,Dp,R,P,ew}=local(f),G=C2.furn,W=C2.wood;const LL=(u1,v1,u2,v2,c,w=.02)=>line(P(u1,v1),P(u2,v2),c,w);
@@ -125,7 +125,9 @@ function roomLabels(lv,small){
  for(const r of ROOMS){if(r.lv!==lv)continue;const many=r.out&&r.R.length>1;
   r.R.forEach((q,i)=>{const w=q[2]-q[0],h=q[3]-q[1];if(i&&!many)return;if(many&&w*h<100)return;
    const rot=h>w*1.5&&w<7?-Math.PI/2:0,maxW=(rot?h:w)*.84;const nm=r.n.toUpperCase();
-   label([nm],(q[0]+q[2])/2,(q[1]+q[3])/2,maxW,small?.8:.95,C2.txt,rot,!small&&r.sz&&!i?r.sz.replace(' × ',' X '):'');});}}
+   let cx=(q[0]+q[2])/2,cz=(q[1]+q[3])/2;const v=FURN.find(f=>f.lv===lv&&(f.k==='void'||f.k==='above')&&(()=>{const b=rr(f.r);return cx>=b[0]-1&&cx<=b[2]+1&&cz>=b[1]-1.5&&cz<=b[3]+1.5;})());
+   if(v){const b=rr(v.r);cz=q[3]-b[3]>b[1]-q[1]?(b[3]+q[3])/2:(q[1]+b[1])/2;}
+   label([nm],cx,cz,maxW,small?.8:.95,C2.txt,rot,!small&&r.sz&&!i?r.sz.replace(' × ',' X '):'');});}}
 function roomDims(lv){for(const r of ROOMS){if(r.lv!==lv||r.out||r.id==='void')continue;const q=r.R[0],w=q[2]-q[0],h=q[3]-q[1];
  if(w>=6.5&&h>=6.5){const zz=q[1]+Math.min(1.25,h*.2),xx=q[0]+Math.min(1.25,w*.2);dim([q[0],zz],[q[2],zz],{fs:.5});dim([xx,q[1]],[xx,q[3]],{fs:.5});}}}
 function chains(lv){const ws=(WALL2D[lv]||[]).map(w=>w.r);if(!ws.length)return;
