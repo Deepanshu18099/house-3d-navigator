@@ -75,6 +75,9 @@ mat('mirror',{color:0xffffff,roughness:.03,metalness:1});mat('ceramic',{color:0x
 mat('counter',{map:tGran,roughness:.15},[3,3]);mat('emit',{color:0xffffff,emissive:0xffe2b8,emissiveIntensity:2.2});
 mat('glass',{color:0xb7d0da,roughness:.05,metalness:.1,transparent:true,opacity:.28,depthWrite:false});
 mat('jaali',{map:tJaali,alphaTest:.5,side:THREE.DoubleSide,roughness:.8,color:0x55585b},[2,2]);
+// wall colour theme: null keeps the plain paint; a branch can set {rooms:{id:'hex',base:'hex'},accent:[[level,[plan rect],'hex'],...]}
+const THEME=null;
+function paintKey(hex){const k='pt'+hex;if(!MAT[k])mat(k,{color:parseInt(hex,16),roughness:.93});return k;}
 for(const k of ['marble','tileF','tileK','woodF','granG','terr','oak','rug','stone','paver','road','grass']){MAT[k+'_o']=MAT[k].clone();Object.assign(MAT[k+'_o'],{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});MS[k+'_o']=MS[k];}
 
 // ---------- batched geometry: everything static is merged per (group, material)
