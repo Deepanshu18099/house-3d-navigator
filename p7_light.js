@@ -86,7 +86,7 @@ function labTick(dt,slow){
  if(slow)LT.meter=meter();
  const target=(LT.auto?.16/Math.max(1e-5,LT.meter||.2):1)*2**LT.ev;LT.exp=Math.exp(Math.log(LT.exp)+(Math.log(Math.min(80,Math.max(.0004,target)))-Math.log(LT.exp))*Math.min(1,dt*2));
  renderer.toneMappingExposure=LT.exp;
- if(PRB.on&&PRB.rt){scene.environmentIntensity=1;}else{scene.environmentIntensity=inside?roomLux(r)*LUX*.18:SUN.Esky*LUX*.55;
+ if(PRB.on&&PRB.rt){scene.environmentIntensity=.7;}else{scene.environmentIntensity=inside?roomLux(r)*LUX*.18:SUN.Esky*LUX*.55;
  for(const k of ['mirror','chrome','steel'])MAT[k].envMapIntensity=inside?Math.max(.05,roomLux(r)*LUX*.8):SUN.Esky*LUX*.55;}}
 // ---------- lab panel UI
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
