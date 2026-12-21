@@ -1,6 +1,9 @@
 // ---------- lighting lab: room switches, LED panels (~1 per 36 sq ft), sun by time and month, daylight, eye-like exposure
 // Units: three.js intensity = lux * LUX. Lux figures are design estimates (lumen method + daylight factor), not a GI simulation.
-const LUX=1/300, LAT=22*Math.PI/180;
+const LUX=1/300, LAT=29*Math.PI/180, LON=76.5, TAU=.75;   // Haryana (about 29°N, 76.5°E), clock in IST; clear window glass passes about 75% of the light
+// eye-like highlight roll-off for the lab: the room keeps the filmic (ACES) look, sun patches are compressed instead of clipped to white
+THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',
+ 'vec3 CustomToneMapping( vec3 color ) { vec3 c=color*toneMappingExposure; float L=dot(c,vec3(.2126,.7152,.0722)); if(L>.5){ c*=(.5*(1.+.4*log(L/.5)))/L; } return ACESFilmicToneMapping(c/max(toneMappingExposure,1e-6)); }');
 const LT={lab:false,hour:10,month:11,sky:'clear',watt:15,ev:0,auto:true,exp:1};
 const LM={12:1200,15:1500,18:1800,36:3600};
 const PRB={on:true,rt:null,last:new THREE.Vector3(1e9,0,0),dirty:true,t:0};
@@ -30,24 +33,26 @@ for(const r of LR){if(r.out)continue;const o=OPEN.find(o=>['d','md','o','fd'].in
 // windows of each room (for the daylight factor) and open links (borrowed daylight)
 for(const r of LR){r.win=[];r.link=[];const q=r.R[0],h=r.id==='atrium'?20.5:10;r.Atot=2*r.area+2*((q[2]-q[0])+(q[3]-q[1]))*h;}
 for(const o of OPEN){const [a,b]=sideRooms(o);
- if(o.s.t==='o'&&a&&b&&!a.out&&!b.out){a.link.push(b);b.link.push(a);continue;}
+ if(o.s.t==='o'&&a&&b&&!a.out&&!b.out){a.link.push({q:b});b.link.push({q:a});continue;}
  if(!['w','v','fd'].includes(o.s.t))continue;const negOut=!a||a.out,posOut=!b||b.out;if(negOut===posOut)continue;
  const r=negOut?b:a,cover=(negOut?a:b)?.id==='verandah'?.5:1,s=negOut?-1:1;if(!r||!LR.includes(r))continue;
  r.win.push({A:(o.B-o.A)*(o.head-o.sill)*cover,nx:o.hz?0:s,nz:o.hz?s:0});}
 {const at=LR.find(r=>r.id==='atrium');for(const [a,b] of [[1462,1573],[1642,1756]])at.win.push({A:(X(b)-X(a))*13.5,nx:0,nz:-1});}
 // sun position for latitude 22°N. Compass: north = +Z (bottom of the drawing), east = -X
 let SUN=null;
-function sunCalc(){const N=LT.month*30.44+15,dec=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+N)/365),H=(LT.hour-12)*15*Math.PI/180;
+function sunCalc(){const N=LT.month*30.44+15,dec=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+N)/365),B=2*Math.PI*(N-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),
+ solar=LT.hour+(4*(LON-82.5)+eot)/60,H=(solar-12)*15*Math.PI/180;
  const sinEl=Math.sin(LAT)*Math.sin(dec)+Math.cos(LAT)*Math.cos(dec)*Math.cos(H),el=Math.asin(sinEl);
  let A=Math.acos(Math.max(-1,Math.min(1,(Math.sin(dec)-sinEl*Math.sin(LAT))/(Math.cos(el)*Math.cos(LAT)))));if(H>0)A=2*Math.PI-A;
  const dir=new THREE.Vector3(-Math.sin(A)*Math.cos(el),Math.sin(el),Math.cos(A)*Math.cos(el));
  const k={clear:[1,1],hazy:[.5,1.15],overcast:[.03,.65]}[LT.sky],s=Math.max(0,sinEl);
  const Esun=el>0?100000*k[0]*Math.pow(s,.35):0,Esky=el>0?(2000+18000*s)*k[1]:el>-.1?2000*k[1]*(1+el/.1):.5;
- SUN={el,A,dir,Esun,Esky:Math.max(.5,Esky)};}
+ SUN={el,A,dir,Esun,Esky:Math.max(.5,Esky),noon:12-(4*(LON-82.5)+eot)/60};}
 const lampLux=r=>!r.on?0:r.kind==='pend'?7*600*.4/(r.area/10.764):r.np*(r.kind==='down'?900:LM[LT.watt])*.4/(r.area/10.764);
 function ownDay(r){if(r.out)return 0;let sky=0,sunIn=0;for(const w of r.win){sky+=w.A;const c=w.nx*SUN.dir.x+w.nz*SUN.dir.z;if(SUN.el>0&&c>0)sunIn+=w.A*c;}
  return (sky*.7*65*SUN.Esky/100+sunIn*.7*SUN.Esun*.45)/(r.Atot*.75);}
-const dayLux=r=>ownDay(r)+.3*r.link.reduce((a,b)=>a+ownDay(b),0);
+{const a=LR.find(q=>q.id==='atrium'),b=LR.find(q=>q.id==='lounge');if(a&&b&&!a.link.some(l=>l.q===b)){a.link.push({q:b});b.link.push({q:a});}}   // stair hall and lounge are one open space
+const dayLux=r=>ownDay(r)+.3*r.link.reduce((a,l)=>a+ownDay(l.q),0);
 const roomLux=r=>lampLux(r)+dayLux(r);
 const sunWins=r=>r.win.filter(w=>SUN.el>0&&w.nx*SUN.dir.x+w.nz*SUN.dir.z>0).length;
 const sunFlux=r=>r.win.reduce((a,w)=>{const c=w.nx*SUN.dir.x+w.nz*SUN.dir.z;return a+(SUN.el>0&&c>0?w.A*.7*SUN.Esun*c:0);},0)/Math.max(10,r.area);
@@ -60,7 +65,7 @@ let assigned='',lastShadow=0,dirty=true;
 function curRoom(){const l=lvOf(P.feet);if(mode!=='walk')return null;if(l==='st')return LR.find(r=>r.id==='atrium');return l===0||l===1?LR.find(r=>r===roomAt(l,P.x,P.z))||null:null;}
 function applyNormal(){for(const r of LR){if(r.pm)r.pm.emissiveIntensity=r.on?2.2:0;if(r.dot)r.dot.emissiveIntensity=r.on?1.5:0;}
  const at=LR.find(r=>r.id==='atrium');PEND.emissiveIntensity=at.on?2:0;atL.intensity=at.on?90:0;}
-function setLab(on){LT.lab=on;$('labOn').checked=on;LABL.forEach(l=>l.visible=on);HEMI.intensity=on?0:.55;
+function setLab(on){LT.lab=on;$('labOn').checked=on;renderer.toneMapping=on?THREE.CustomToneMapping:THREE.ACESFilmicToneMapping;LABL.forEach(l=>l.visible=on);HEMI.intensity=on?0:.55;
  if(!on){renderer.toneMappingExposure=1;scene.environmentIntensity=PRB.on&&PRB.rt?.8:.55;for(const k of ['mirror','chrome','steel'])MAT[k].envMapIntensity=.55;sun.intensity=2.9;sun.position.set(CTR.x-62,90,CTR.z-48);SKY.material.color.setScalar(1);scene.fog.color.copy(baseFog);applyNormal();}
  dirty=true;PRB.dirty=true;renderer.shadowMap.needsUpdate=true;updUI();}
 function labTick(dt,slow){
@@ -78,15 +83,16 @@ function labTick(dt,slow){
   if(key!==assigned){assigned=key;dirty=true;}
   for(const q of LR){const L=q.np?(q.kind==='down'?900:LM[LT.watt])/(Math.PI*(q.kind==='down'?.045:.134))*LUX:0;if(q.pm)q.pm.emissiveIntensity=q.on?Math.min(60,L):0;if(q.dot)q.dot.emissiveIntensity=q.on?1.5:0;}
   PEND.emissiveIntensity=LR.find(q=>q.id==='atrium').on?6:0;atL.intensity=0;
-  sun.intensity=SUN.Esun*LUX;sun.position.copy(CTR).addScaledVector(SUN.dir,150);
-  const skyL=Math.max(.0004,SUN.Esky*LUX/Math.PI*2);SKY.material.color.setScalar(skyL);scene.fog.color.copy(baseFog).multiplyScalar(Math.min(1,skyL*.4));
+  const tau=inside?TAU:1;   // seen from indoors, everything outside comes through glass
+  sun.intensity=SUN.Esun*LUX*tau;sun.position.copy(CTR).addScaledVector(SUN.dir,150);
+  const skyL=Math.max(.0004,SUN.Esky*LUX/Math.PI*2*tau);SKY.material.color.setScalar(skyL);scene.fog.color.copy(baseFog).multiplyScalar(Math.min(1,skyL*.4));
   if(dirty&&performance.now()-lastShadow>450){renderer.shadowMap.needsUpdate=true;lastShadow=performance.now();dirty=false;}
   updReadout(r);}
  // eye adaptation: metered from the rendered frame (log-average luminance)
  if(slow)LT.meter=meter();
  const target=(LT.auto?.16/Math.max(1e-5,LT.meter||.2):1)*2**LT.ev;LT.exp=Math.exp(Math.log(LT.exp)+(Math.log(Math.min(80,Math.max(.0004,target)))-Math.log(LT.exp))*Math.min(1,dt*2));
  renderer.toneMappingExposure=LT.exp;
- if(PRB.on&&PRB.rt){scene.environmentIntensity=.7;}else{scene.environmentIntensity=inside?roomLux(r)*LUX*.18:SUN.Esky*LUX*.55;
+ if(PRB.on&&PRB.rt){scene.environmentIntensity=1;}else{scene.environmentIntensity=inside?roomLux(r)*LUX*.18:SUN.Esky*LUX*.55;
  for(const k of ['mirror','chrome','steel'])MAT[k].envMapIntensity=inside?Math.max(.05,roomLux(r)*LUX*.8):SUN.Esky*LUX*.55;}}
 // ---------- lab panel UI
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -95,7 +101,7 @@ const fmtT=h=>`${String(Math.floor(h)).padStart(2,'0')}:${String(Math.round((h%1
 const comp=a=>['N','NE','E','SE','S','SW','W','NW'][Math.round(a/(Math.PI/4))%8];
 const nf=v=>Math.round(v).toLocaleString('en-IN');
 function updSun(){sunCalc();dirty=true;PRB.dirty=true;$('tVal').textContent=fmtT(LT.hour);
- $('sunTxt').textContent=SUN.el>0?`Sun ${Math.round(SUN.el*180/Math.PI)}° up, from ${comp(SUN.A)} · direct ${nf(SUN.Esun)} lx · sky ${nf(SUN.Esky)} lx`:`Sun below the horizon · sky ${nf(SUN.Esky)} lx`;}
+ const nn=fmtT(SUN.noon);$('sunTxt').textContent=(SUN.el>0?`Sun ${Math.round(SUN.el*180/Math.PI)}° up, from ${comp(SUN.A)} · direct ${nf(SUN.Esun)} lx · sky ${nf(SUN.Esky)} lx`:`Sun below the horizon · sky ${nf(SUN.Esky)} lx`)+` · Haryana 29°N, solar noon ${nn} IST`;}
 function updReadout(r){const el=$('roomLx');el.replaceChildren();
  if(!r){el.textContent='Outdoors: the exposure adapts to the daylight.';return;}
  const lamp=lampLux(r),day=dayLux(r),t=tgt(r),tot=lamp+day,sw=sunWins(r);
