@@ -21,7 +21,7 @@ for b in git('for-each-ref', '--format=%(refname:short)', 'refs/heads').split():
     info = json.load(open(os.path.join(tmp, 'branch.json')))
     parent = info.get('parent')
     info.update(name=b, date=git('log', '-1', '--format=%cs', b), subject=git('log', '-1', '--format=%s', b),
-                commits=int(git('rev-list', '--count', f'{parent}..{b}' if parent else b)))
+                commits=int(git('rev-list', '--count', '--no-merges', f'{parent}..{b}' if parent else b)))
     meta.append(info)
     shutil.rmtree(tmp)
 shell = open(os.path.join(ROOT, 'shell.html')).read()
