@@ -116,3 +116,19 @@ $('ev').oninput=e=>{LT.ev=+e.target.value;$('evVal').textContent=(LT.ev>0?'+':''
 $('allOn').onclick=()=>{LR.forEach(r=>r.on=true);if(!LT.lab)applyNormal();dirty=true;updUI();};
 $('allOff').onclick=()=>{LR.forEach(r=>r.on=false);if(!LT.lab)applyNormal();dirty=true;updUI();};
 updSun();updUI();
+
+// ---------- tape measure (M): mark a point under the crosshair, then a second one; a third press clears
+const ray=new THREE.Raycaster(),TM={a:null,b:null,g:new THREE.Group()};scene.add(TM.g);
+const ftin=d=>{const i=Math.round(Math.abs(d)*12);return `${Math.floor(i/12)}'-${i%12}"`;};
+function aim(){camera.updateMatrixWorld();ray.setFromCamera(new THREE.Vector2(0,0),camera);const objs=Object.values(GROUPS).filter(g=>g.visible);
+ const h=ray.intersectObjects(objs,true).find(h=>h.object.visible&&!h.object.material?.transparent&&!(h.object.material?.alphaTest>0));return h?h.point.clone():null;}
+function tapeShow(a,b,fixed){const d=a.distanceTo(b),plan=Math.hypot(b.x-a.x,b.z-a.z),up=b.y-a.y;const t=$('tape');t.hidden=false;
+ t.textContent=`${fixed?'Measured':'Tape'} ${ftin(d)} (${(d*.3048).toFixed(2)} m) · plan ${ftin(plan)} · height ${up<0?'−':''}${ftin(up)}${fixed?' · M to clear':' · M to fix'}`;}
+function tapeDraw(){TM.g.clear();const m=new THREE.MeshBasicMaterial({color:0xd7372f,depthTest:false});
+ for(const p of [TM.a,TM.b].filter(Boolean)){const s=new THREE.Mesh(new THREE.SphereGeometry(.12,12,8),m);s.position.copy(p);s.renderOrder=9;TM.g.add(s);}
+ if(TM.a&&TM.b){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([TM.a,TM.b]),new THREE.LineBasicMaterial({color:0xd7372f,depthTest:false}));l.renderOrder=9;TM.g.add(l);}}
+addEventListener('keydown',e=>{if(e.code!=='KeyM'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||mode!=='walk')return;
+ if(TM.a&&TM.b){TM.a=TM.b=null;$('tape').hidden=true;tapeDraw();return;}
+ const p=aim();if(!p){toast('Aim at a surface');return;}
+ if(!TM.a){TM.a=p;tapeDraw();toast('First point marked: aim at the second and press M');}else{TM.b=p;tapeDraw();tapeShow(TM.a,TM.b,true);}});
+setInterval(()=>{if(TM.a&&!TM.b&&mode==='walk'){const p=aim();if(p)tapeShow(TM.a,p,false);}},200);

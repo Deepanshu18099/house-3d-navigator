@@ -40,6 +40,7 @@ const tGranG=tex(256,256,(g,w,h)=>{g.fillStyle='#86837e';g.fillRect(0,0,w,h);noi
 const tMarble=tex(512,512,(g,w,h)=>{g.fillStyle='#ece6db';g.fillRect(0,0,w,h);
  for(let i=0;i<22;i++){g.globalAlpha=.1+R()*.16;g.strokeStyle=R()<.7?'#b8ae9f':'#d3c8b6';g.lineWidth=.6+R()*2;g.beginPath();let x=R()*w,y=R()*h;g.moveTo(x,y);for(let k=0;k<6;k++){x+=(R()-.3)*110;y+=(R()-.5)*80;g.quadraticCurveTo(x+(R()-.5)*50,y+(R()-.5)*50,x,y);}g.stroke();}
  g.globalAlpha=1;g.fillStyle='#cdc3b3';for(let k=0;k<2;k++){g.fillRect(k*256,0,2,h);g.fillRect(0,k*256,w,2);}});
+tMarble.offset.set(-X(1289)/4,-Z(225)/4);  // 2'-0" tiles start at the hall's walls
 const tWoodF=tex(512,512,(g,w,h)=>{const cs=['#b98c5f','#c49869','#ad8054','#bf915f'];for(let r=0;r<8;r++){const off=(r*173)%512;g.fillStyle=cs[r%4];g.fillRect(0,r*64,w,64);g.fillStyle=cs[(r+2)%4];g.fillRect(off,r*64,w-off,64);
  for(let i=0;i<18;i++){g.globalAlpha=.15;g.fillStyle='#8a6038';g.fillRect(0,r*64+R()*64,w,1);}g.globalAlpha=1;g.fillStyle='#6d4a2c';g.fillRect(0,r*64,w,2);g.fillRect(off,r*64,2,64);}});
 const tile=(base,line,n,cols,tw,th)=>tex(256,256,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);noise(g,w,h,2500,cols,.15,.45,1,2.5);g.fillStyle=line;for(let y=0;y<h;y+=th){g.fillRect(0,y,w,2);for(let x=0;x<w;x+=tw)g.fillRect(x,y,2,th);}});
