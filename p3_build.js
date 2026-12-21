@@ -63,7 +63,13 @@ for(const r of ROOMS){if(!r.fl||r.fl==='terr')continue;const y=LVY[r.lv]+(r.id==
 const SL={f:'xXzZYy',fk:{Y:'marble',y:'ceil'}};
 const TS={f:'xXzZYy',fk:{Y:'terr',y:'ceil'},walk:1};
 bp('gfc','white',[1927,745,2678,1853],F1-.5,F1,{...SL,walk:1});bp('gfc','white',[1608,1439,1927,1853],F1-.5,F1,{...SL,walk:1});bp('gfc','white',[1927,192,2678,745],F1-.5,F1,{...SL,walk:1});
-bp('gfc','white',[1255,745,1927,1439],F1-.5,F1,{...SL,walk:1});bp('gfc','white',[1255,1439,1608,1853],F1-.5,F1,TS);
+// glass-doors: the first-floor hall floor stops short of a railed opening over the lounge sofa area (double height below)
+bp('gfc','white',[1255,745,1927,920],F1-.5,F1,{...SL,walk:1});bp('gfc','white',[1255,920,1480,1439],F1-.5,F1,{...SL,walk:1});
+{const g=(x1,z1,x2,z2)=>{const hz=x2-x1>z2-z1;box('ff','glass',x1-(hz?0:.02),F1,z1-(hz?.02:0),x2+(hz?0:.02),F1+3.3,z2+(hz?.02:0));
+  box('ff','wood',x1-(hz?0:.11),F1+3.3,z1-(hz?.11:0),x2+(hz?0:.11),F1+3.45,z2+(hz?.11:0));SOLIDS.push({x1:x1-(hz?0:.14),x2:x2+(hz?0:.14),z1:z1-(hz?.14:0),z2:z2+(hz?.14:0),y1:F1,y2:F1+3.4});
+  FURN.push({lv:1,k:'glass',arch:true,r:[x1-(hz?0:.03),z1-(hz?.03:0),x2+(hz?0:.03),z2+(hz?.03:0)]});};
+ g(X(1480),Z(920),X(1927),Z(920));g(X(1480),Z(920),X(1480),Z(1439));g(X(1927)+.1,Z(920),X(1927)+.1,Z(1274));
+ FURN.push({lv:1,k:'void',r:FR([1480,920,1927,1439]),t:'OPEN TO LOUNGE BELOW'},{lv:0,k:'above',r:FR([1480,920,1927,1439]),t:'DOUBLE HEIGHT: OPEN TO THE FIRST-FLOOR HALL'});}bp('gfc','white',[1255,1439,1608,1853],F1-.5,F1,TS);
 bp('gfc','white',[811,192,1255,812],F1-.5,F1,TS);bp('gfc','white',[805,812,1255,1193],F1-.5,F1,TS);bp('gfc','white',[608,1193,1255,1853],F1-.5,F1,TS);
 bp('gfc','white',[811,50,1255,192],F1-.5,F1,{...TS,fk:{Y:'terr',y:'woodP'}});bp('gfc','white',[440,365,811,1235],F1-.5,F1,{...TS,fk:{Y:'terr',y:'woodP'}});
 bp('gfc','white',[1927,30,2678,192],F1-.5,F1,{f:'xXzZYy',fk:{Y:'oak',y:'woodP'},walk:1});
@@ -157,7 +163,7 @@ bp('gfc','white',[1289,500,1450,745],F1-.5,F1,{f:'xXzZYy',fk:{Y:'marble',y:'ceil
 box('ff','glass',SX1-.02,F1,SZ2,SX1+.02,F1+3.3,SZE);box('ff','wood',SX1-.11,F1+3.3,SZ2,SX1+.11,F1+3.45,SZE);SOLIDS.push({x1:SX1-.15,x2:SX1+.1,z1:SZ2,z2:SZE,y1:F1,y2:F1+3.4});
 // glass-doors: glass balustrade along the stairwell edge, open to the first-floor hall
 box('ff','glass',SX1,F1,SZE-.02,SX3,F1+3.3,SZE+.02);box('ff','wood',SX1,F1+3.3,SZE-.11,SX3,F1+3.45,SZE+.11);SOLIDS.push({x1:SX1,x2:SX3,z1:SZE-.12,z2:SZE+.15,y1:F1,y2:F1+3.4});
-FURN.push({lv:1,k:'glass',r:[SX1,SZE-.03,SX3,SZE+.03]},{lv:1,k:'glass',r:[SX1-.03,SZ2,SX1+.03,SZE]});
+FURN.push({lv:1,k:'glass',arch:true,r:[SX1,SZE-.03,SX3,SZE+.03]},{lv:1,k:'glass',arch:true,r:[SX1-.03,SZ2,SX1+.03,SZE]});
 // beam at slab edge (walnut clad)
 box('gf','wood',SX0,F0+8.75,SZE,SX3,F0+10,Z(780));
 // stair-hall interior stone feature on the north wall

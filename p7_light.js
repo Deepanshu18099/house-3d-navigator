@@ -15,7 +15,7 @@ const tgt=r=>TARGET[r.id.replace('ff_','')]||[100,200];
 const panelMat=()=>new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xfff3e3,emissiveIntensity:2.2,roughness:.4});
 for(const r of LR){r.on=true;const g=GROUPS[r.id==='terrace'?'gfc':r.out?'gfc':r.lv?'ff':'gf'];
  r.kind=r.id==='atrium'?'pend':r.id==='verandah'||r.id==='terrace'?'down':'panel';
- const q=r.id==='lounge'?FR([1370,860,1846,1360]):r.id==='terrace'?FR([890,850,1220,1170]):r.R[0];   // glass-doors: terrace lights hang under the pergola
+ const q=r.id==='lounge'?FR([1300,800,1470,1420]):r.id==='terrace'?FR([890,850,1220,1170]):r.R[0];   // glass-doors: terrace lights hang under the pergola
  r.np=r.kind==='pend'?0:r.kind==='down'?(r.id==='verandah'?4:4):Math.max(1,Math.round(r.area/36));
  r.ceil=r.id==='terrace'?F1+9.2:r.id==='verandah'?F1-.5:LVY[r.lv]+10;
  r.lpos=new THREE.Vector3((q[0]+q[2])/2,r.kind==='pend'?F0+11:r.ceil-.6,(q[1]+q[3])/2);
@@ -53,6 +53,7 @@ function ownDay(r){if(r.out)return 0;let sky=0,sunIn=0;for(const w of r.win){if(
  return (sky*.7*65*SUN.Esky/100+sunIn*.7*SUN.Esun*.45)/(r.Atot*.75);}
 {const a=LR.find(q=>q.id==='atrium'),b=LR.find(q=>q.id==='lounge');if(a&&b&&!a.link.some(l=>l.q===b)){a.link.push({q:b});b.link.push({q:a});}}   // stair hall and lounge are one open space
 {const a=LR.find(q=>q.id==='ffhall'),b=LR.find(q=>q.id==='ff_lobby');if(a&&b){a.link.push({q:b});b.link.push({q:a});}}   // glass-doors: first-floor hall and lobby are one space
+{const a=LR.find(q=>q.id==='ffhall'),b=LR.find(q=>q.id==='lounge');if(a&&b){a.link.push({q:b});b.link.push({q:a});}}   // glass-doors: railed opening joins the hall and the lounge
 const dayLux=r=>ownDay(r)+.3*r.link.reduce((a,l)=>a+(l.d&&l.d.t<.5?0:ownDay(l.q)),0);
 const roomLux=r=>lampLux(r)+dayLux(r);
 const sunWins=r=>r.win.filter(w=>!(w.d&&w.d.t<.5)&&SUN.el>0&&w.nx*SUN.dir.x+w.nz*SUN.dir.z>0).length;
