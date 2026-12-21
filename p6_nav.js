@@ -30,18 +30,9 @@ const PRESETS=[
 const keys={};addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;keys[e.code]=1;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();});addEventListener('keyup',e=>{keys[e.code]=0;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;});
 let drag=null;const joy={x:0,y:0,id:null};
-// desktop: the view follows the mouse with no click; resting at the left/right edge keeps turning; a click locks the mouse (Esc releases)
-let hov=null;const LOOK=.0036;
-canvas.addEventListener('pointermove',e=>{if(mode!=='walk')return;
- if(document.pointerLockElement===canvas){P.yaw-=e.movementX*.0026;P.pitch=Math.max(-1.3,Math.min(1.3,P.pitch-e.movementY*.0026));return;}
- if(e.pointerType==='mouse'){if(hov){P.yaw-=(e.clientX-hov.x)*LOOK;P.pitch=Math.max(-1.3,Math.min(1.3,P.pitch-(e.clientY-hov.y)*LOOK));}hov={x:e.clientX,y:e.clientY};return;}
- if(!drag||drag.id!==e.pointerId)return;P.yaw-=(e.clientX-drag.x)*.006;P.pitch=Math.max(-1.3,Math.min(1.3,P.pitch-(e.clientY-drag.y)*.006));drag.x=e.clientX;drag.y=e.clientY;});
-canvas.addEventListener('pointerleave',()=>{hov=null;});
-canvas.addEventListener('pointerdown',e=>{if(mode!=='walk')return;canvas.focus();
- if(e.pointerType==='mouse'){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(err){}return;}
- drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointerdown',e=>{if(mode!=='walk')return;canvas.focus();drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const s=e.pointerType==='touch'?.006:.0042;P.yaw-=(e.clientX-drag.x)*s;P.pitch=Math.max(-1.3,Math.min(1.3,P.pitch-(e.clientY-drag.y)*s));drag.x=e.clientX;drag.y=e.clientY;});
 const endDrag=e=>{if(drag&&drag.id===e.pointerId)drag=null;};canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
-document.addEventListener('pointerlockchange',()=>{hov=null;});
 const J=$('joy'),K=$('knob');if(coarse){J.style.display='block';$('jump').style.display='grid';$('hint').style.display='none';}
 J.addEventListener('pointerdown',e=>{joy.id=e.pointerId;J.setPointerCapture(e.pointerId);jmove(e);});J.addEventListener('pointermove',e=>{if(joy.id===e.pointerId)jmove(e);});
 const jend=()=>{joy.id=null;joy.x=joy.y=0;K.style.transform='';};J.addEventListener('pointerup',jend);J.addEventListener('pointercancel',jend);
@@ -90,7 +81,6 @@ MC.addEventListener('click',e=>{const v=mapView(),r=MC.getBoundingClientRect(),m
 const clock=new THREE.Clock();let acc=0,lt=0,bob=0;const tmpV=new THREE.Vector3();
 function step(dt){if(mode==='walk'){const run=keys.ShiftLeft||keys.ShiftRight,sp=(run?13:6.5)*dt;
   if(keys.ArrowLeft)P.yaw+=1.9*dt;if(keys.ArrowRight)P.yaw-=1.9*dt;
-  if(hov&&document.pointerLockElement!==canvas){const fx=hov.x/innerWidth,E=.07;if(fx<E)P.yaw+=1.8*dt*(1-fx/E);else if(fx>1-E)P.yaw-=1.8*dt*(1-(1-fx)/E);}
   let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+joy.x;const l=Math.hypot(f,s);
   if(l>0){f/=Math.max(1,l);s/=Math.max(1,l);const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),dx=(-sy*f+cy*s)*sp,dz=(-cy*f-sy*s)*sp;const free=!canBe(P.x,P.z,P.feet);
    const ok=(x,z)=>free||canBe(x,z,Math.max(P.feet,floorAt(x,z,P.feet)));
