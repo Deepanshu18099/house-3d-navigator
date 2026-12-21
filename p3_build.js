@@ -76,7 +76,7 @@ function parapet(g,r,y0,h,rh){bp(g,'grey',r,y0,y0+h,{solid:1});bp(g,'white',[r[0
 bp('roof','white',[1255,780,1927,1439],ROOF-.5,ROOF,{f:'xXzZYy',fk:{Y:'terr',y:'woodP'}});
 for(const r of [[1245,770,1255,1449],[1245,1439,1608,1449]]){bp('roof','grey',r,ROOF-1.3,ROOF+.9);bp('roof','white',r,ROOF-1.6,ROOF-1.3);}
 bp('roof','grey',[1255,1404,1290,1439],F1,ROOF-.5,{solid:1});
-for(const [x,z] of [[1450,950],[1700,950],[1450,1250],[1700,1250],[1400,1100]])box('roof','emit',X(x)-.35,ROOF-.53,Z(z)-.35,X(x)+.35,ROOF-.5,Z(z)+.35,{f:'y'});
+
 rail('ff',1,X(1961),X(2644),Z(42),F1,3.5);rail('ff',0,Z(30),Z(192),X(1975),F1,3.5);rail('ff',0,Z(30),Z(192),X(2630),F1,3.5);
 
 // ---------- staircase (U-shape, 21 risers of 6") with storage + bookshelves underneath

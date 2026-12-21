@@ -1,4 +1,5 @@
 // ---------- furniture (simple, to scale)
+const PEND=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffdcaa,emissiveIntensity:2});
 const PLANTS=[];const ANCH=[];
 const DARK=C('#3a3430'),WD=C('#ffffff');
 function sofa(g,y,r,face,col,a0=1,a1=1){const f=LF(FR(r),face),L=f.L,D=f.D,A0=a0?.45:0,A1=a1?.45:0;
@@ -42,7 +43,7 @@ function shelfUnit(g,y,r,face,h){const f=LF(FR(r),face),L=f.L,D=f.D,wh=C('#ece7d
  table(g,y,[1630,1080,1720,1250],1.35);side(g,y,[1440,1344,1496,1396]);rug(g,y,[1420,1030,1780,1330],C('#e2d8c8'));
  plant(g,X(1330),y,Z(1400),1.1);art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
  // atrium: pendant cluster under the skylight
- {const pm2=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffdcaa,emissiveIntensity:2});
+ {const pm2=PEND;
   for(let i=0;i<7;i++){const a=i*0.9,x=X(1607)+Math.cos(a)*1.4*(i%3?1:.3),z=Z(565)+Math.sin(a)*1.4*(i%3?1:.3),yy=F0+9.5+i*1.25;
    const s=new THREE.Mesh(new THREE.SphereGeometry(.42,20,14),pm2);s.position.set(x,yy,z);GROUPS.ff.add(s);
    const cord=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,ROOF-.5-yy),hMat);cord.position.set(x,(ROOF-.5+yy)/2,z);GROUPS.ff.add(cord);}}
@@ -72,7 +73,13 @@ function shelfUnit(g,y,r,face,h){const f=LF(FR(r),face),L=f.L,D=f.D,wh=C('#ece7d
 function wing(lv){const g=gOf(lv),y=LVY[lv];
  bed(g,y,[2220,228,2496,544],'S',C('#d9d2c5'),C('#8a6e58'));side(g,y,[2150,240,2215,300]);side(g,y,[2500,240,2565,300]);
  wardrobe(g,y,[2370,784,2644,879],'N',C('#cdb79c'));table(g,y,[1965,320,2045,520],2.5);rug(g,y,[2160,380,2560,700],C('#cfc3b1'));
- wardrobe(g,y,[2160,1006,2353,1096],'N',C('#cdb79c'));box(g,'mirror',X(2160),y+1,Z(830),X(2160)+.04,y+7,Z(990));
+ wardrobe(g,y,[2160,1006,2353,1096],'N',C('#cdb79c'));
+ // dressing area opposite the washroom door: table with drawers either side, lit mirror, stool
+ {const x0=X(2160),za=Z(845),zb=Z(1000);box(g,'wood',x0,y+2.3,za,x0+1.5,y+2.45,zb,{solid:1});
+  box(g,'wood',x0,y+.35,za,x0+1.5,y+2.3,za+.95,{solid:1});box(g,'wood',x0,y+.35,zb-.95,x0+1.5,y+2.3,zb,{solid:1});
+  for(const zz of [za+.95,zb])for(const yy of [y+1,y+1.65])box(g,'metal',x0+1.5,yy,zz-.6,x0+1.55,yy+.05,zz-.35);
+  box(g,'mirror',x0,y+3,za+.35,x0+.05,y+6.6,zb-.35);box(g,'emit',x0,y+2.9,za+.25,x0+.07,y+3,zb-.25);box(g,'emit',x0,y+6.6,za+.25,x0+.07,y+6.7,zb-.25);
+  const zc=(za+zb)/2;box(g,'fabric',x0+1.25,y+1.35,zc-.55,x0+2.25,y+1.6,zc+.55,{col:C('#b8a48c'),solid:1});box(g,'metal',x0+1.7,y,zc-.08,x0+1.86,y+1.35,zc+.08);}
  wc(g,y,[2205,1170,2255,1274],'N');vanity(g,y,[2290,1215,2368,1274],'N');screenG(g,y,X(2470),Z(1100),X(2470)+.04,Z(1274));head(g,y,X(2580),Z(1190));
  bed(g,y,[2200,1312,2476,1620],'S',C('#a9b5a0'),C('#6d7b72'));side(g,y,[2130,1312,2195,1375]);side(g,y,[2480,1312,2545,1375]);
  wardrobe(g,y,[2552,1507,2644,1819],'W',C('#cdb79c'));table(g,y,[1975,1745,2160,1819],2.5);chair(g,y,[2030,1680,2100,1740],'S',C('#6d7b72'));rug(g,y,[2150,1450,2520,1760],C('#d6d0c2'));
@@ -90,9 +97,8 @@ wing(0);wing(1);
 }
 // ceiling light panels + room light anchors
 for(const r of ROOMS){const q=r.R[0],cx=(q[0]+q[2])/2,cz=(q[1]+q[3])/2;
- if(r.out||r.id==='void'){if(r.id!=='void')ANCH.push([cx,LVY[r.lv]+8,cz]);continue;}
- if(r.id!=='atrium'){const cy=LVY[r.lv]+10-.03;box(gOf(r.lv),'emit',cx-.6,cy,cz-.6,cx+.6,cy+.03,cz+.6,{f:'y'});}
- ANCH.push([cx,LVY[r.lv]+8.2,cz]);}
+ if(r.id==='void')continue;
+ ANCH.push([cx,LVY[r.lv]+(r.out?8:8.2),cz,r]);}
 // lounge cove (simple false-ceiling band)
 for(const [a,b,c,d] of [[1289,780,1927,860],[1289,1360,1927,1439],[1289,860,1370,1360],[1846,860,1927,1360]])bp('gf','ceil',[a,b,c,d],F0+9.4,F0+10,{f:'xXzZy'});
 box('gf','emit',X(1372),F0+9.45,Z(862),X(1844),F0+9.5,Z(866));box('gf','emit',X(1372),F0+9.45,Z(1354),X(1844),F0+9.5,Z(1358));

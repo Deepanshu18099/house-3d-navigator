@@ -31,5 +31,7 @@ async def main():
       lg=await pg.evaluate("window.__log||[]")
       for l in lg: print(l)
     for l in logs[30:60]: print(l)
+    for l in logs: 
+      if "PAGEERROR" in l: print(l)
     await b.close()
 asyncio.run(main())
