@@ -1,0 +1,11 @@
+[["street","__nav.place(-34,-22,0,10,12)"],
+["drone","__nav.setMode('drone')",2500],
+["cutgf","__nav.setCut('gf')",2500],
+["cutff","__nav.setCut('ff')",2500],
+["lounge","__nav.setMode('walk');var p=__nav.PRESETS[4];__nav.place(p[1],p[2],p[3],p[4],p[5])"],
+["library","var p=__nav.PRESETS[5];__nav.place(p[1],p[2],p[3],p[4],p[5])"],
+["kitchen","var p=__nav.PRESETS[6];__nav.place(p[1],p[2],p[3],p[4],p[5])"],
+["master","var p=__nav.PRESETS[9];__nav.place(p[1],p[2],p[3],p[4],p[5])"],
+["uplounge","var p=__nav.PRESETS[13];__nav.place(p[1],p[2],p[3],p[4],p[5])"],
+["terrace","var p=__nav.PRESETS[16];__nav.place(p[1],p[2],p[3],p[4],p[5])"],
+["verandah","var p=__nav.PRESETS[2];__nav.place(p[1],p[2],p[3],p[4],p[5])"]]

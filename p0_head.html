@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>House 3D navigator</title>
+<meta name="claude:search" content="A walkable 3D model of a two-storey house built from its ground-floor plan. Start at the street gate, walk through the verandah and every room, and climb the U-shaped stair to the first-floor bedrooms and terrace. It has game-style controls with 360° look, a clickable floor-plan minimap, the dimensions of each room, and a drone view with cut-aways of each floor. Also known as a virtual home tour, architectural walkthrough or 3D floor plan viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pn:light-dark(rgba(249,245,238,.94),rgba(27,28,30,.92));--ink:light-dark(#211f1c,#efe8dc);--mut:light-dark(#6a635a,#b3ab9e);--ac:#8a5130;--ac2:light-dark(#efe2d1,#3b2c22);--ln:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.13))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#cddbe6;color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);backdrop-filter:blur(8px)}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#e9e2d6;z-index:30;color:#2a2622}
+#load b{display:block;font-size:30px;line-height:1.05;margin-bottom:8px}
+#start{position:fixed;inset:0;display:none;place-items:center;z-index:20;background:rgba(20,18,16,.35);padding:16px}
+#start .pn{max-width:560px;padding:26px 28px}
+#start h1{margin:0 0 6px;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:800}
+#start p{margin:0 0 14px;color:var(--mut)}
+#start ul{margin:0 0 18px;padding-left:18px}
+#start li{margin:3px 0}
+.big{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:800;font-size:16px;min-height:44px}
+kbd{font:600 12px Manrope,sans-serif;border:1px solid var(--ln);border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:var(--ac2)}
+</style>
+<canvas id="c" tabindex="0"></canvas>
+<div id="load"><div><b>House 3D navigator</b><span id="loadtxt">Loading the 3D engine…</span></div></div>
+<div id="start"><div class="pn">
+<h1>Walk the house</h1>
+<p>Built from your ground-floor drawing (45'-6" wide) and styled after your exterior render. You start on the street outside the gate.</p>
+<ul>
+<li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk, <kbd>Shift</kbd> run, <kbd>Space</kbd> jump, <kbd>←</kbd><kbd>→</kbd> turn</li>
+<li>Drag the view to look all around (360°). On a phone, the left pad walks and a drag looks.</li>
+<li>Doors and gates open as you walk up to them. Walk up the stairs to reach the first floor. Jump over low walls, planters and railings, or onto them.</li>
+<li>Click the minimap to jump anywhere. Drone view orbits the house and can cut away each floor.</li>
+</ul>
+<button class="big" id="go">Start at the gate</button>
+</div></div>
+<style>
+#card{position:fixed;left:12px;top:12px;width:min(330px,calc(100vw - 24px));padding:12px 14px;z-index:5}
+#card .lv{display:inline-block;font-size:12px;font-weight:600;background:var(--ac2);color:var(--ac);border-radius:20px;padding:2px 10px}
+#card h2{margin:6px 0 2px;font-size:22px;line-height:1.1}
+#rsize{margin:0;font-weight:600}
+#rarea{margin:0 0 4px;color:var(--mut);font-size:13px}
+#rinfo{margin:6px 0 0;padding-left:16px;font-size:13.5px}
+#rinfo li{margin:2px 0}
+#card.min #rinfo,#card.min #rarea{display:none}
+#mapbox{position:fixed;right:12px;top:12px;padding:8px;z-index:5;width:250px}
+#map{display:block;width:100%;height:auto;border-radius:8px;cursor:crosshair;background:light-dark(#f3eee6,#222326)}
+.seg{display:flex;gap:4px;margin-bottom:6px}
+.seg button{flex:1;border:1px solid var(--ln);background:transparent;border-radius:8px;padding:5px 4px;font-size:13px;font-weight:600;min-height:32px}
+.seg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#modes{margin-top:6px}
+#cut{display:none}
+#goto{position:fixed;left:12px;right:12px;bottom:12px;display:flex;gap:6px;overflow-x:auto;padding:6px;z-index:5;scrollbar-width:thin}
+#goto button{flex:none;border:1px solid var(--ln);background:var(--pn);border-radius:20px;padding:7px 13px;font-weight:600;font-size:13px;min-height:36px;white-space:nowrap}
+#goto button:hover{border-color:var(--ac)}
+#goto .h{flex:none;align-self:center;font-size:12px;color:var(--mut);padding:0 4px;font-weight:600}
+#hint{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);font-size:12.5px;padding:5px 12px;border-radius:20px;z-index:4;white-space:nowrap;pointer-events:none}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.35);z-index:3;pointer-events:none}
+#joy{position:fixed;left:22px;bottom:78px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.55);display:none;z-index:6;touch-action:none}
+#knob{position:absolute;left:38px;top:38px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.8)}
+#jump{position:fixed;right:22px;bottom:92px;width:76px;height:76px;border-radius:50%;display:none;place-items:center;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.65);color:#fff;font-weight:800;z-index:6;touch-action:none;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:2}
+#labels div{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:800;padding:2px 8px;border-radius:12px;background:rgba(249,245,238,.9);color:#2b2621;white-space:nowrap}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:6px 14px;border-radius:20px;z-index:8;opacity:0;transition:opacity .3s;pointer-events:none;font-weight:600}
+@media (max-width:700px){#mapbox{width:170px}.seg button{font-size:11.5px;padding:4px 2px}#card{width:min(250px,calc(100vw - 200px));padding:9px 11px}#card h2{font-size:18px}#hint{display:none}}
+</style>
+<div id="labels"></div>
+<section id="card" class="pn"><span class="lv" id="rlv">Outside</span><h2 id="rname">Street</h2><p id="rsize"></p><p id="rarea"></p><ul id="rinfo"></ul></section>
+<section id="mapbox" class="pn">
+<div class="seg" id="maptabs"><button data-l="s">Site</button><button data-l="0">Ground</button><button data-l="1">First</button></div>
+<canvas id="map" width="480" height="400" aria-label="Floor plan minimap. Click to jump there."></canvas>
+<div class="seg" id="modes"><button id="mWalk" class="on">Walk</button><button id="mDrone">Drone view</button></div>
+<div class="seg" id="cut"><button data-c="all" class="on">Whole</button><button data-c="ff">1st floor</button><button data-c="gf">Ground</button></div>
+</section>
+<nav id="goto" aria-label="Go to"></nav>
+<div id="hint" class="pn">WASD walk · Space jump · drag to look · Shift run · doors open as you approach</div>
+<div id="cross"></div>
+<div id="joy"><div id="knob"></div></div>
+<button id="jump" aria-label="Jump">Jump</button>
+<div id="toast" class="pn"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script>setTimeout(()=>{if(!window.__ready){const t=document.getElementById('loadtxt');if(t)t.textContent='Still loading the 3D engine from cdn.jsdelivr.net…';}},15000);</script>

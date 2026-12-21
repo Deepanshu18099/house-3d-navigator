@@ -1,0 +1,98 @@
+// ---------- furniture (simple, to scale)
+const PLANTS=[];const ANCH=[];
+const DARK=C('#3a3430'),WD=C('#ffffff');
+function sofa(g,y,r,face,col,a0=1,a1=1){const f=LF(FR(r),face),L=f.L,D=f.D,A0=a0?.45:0,A1=a1?.45:0;
+ lb(g,'wood',f,.15,L-.15,.15,D-.15,y,y+.3,{col:DARK});lb(g,'fabric',f,0,L,0,D,y+.3,y+1.1,{col:col.clone().multiplyScalar(.85),solid:1});
+ lb(g,'fabric',f,A0,L-A1,0,.75,y+1.1,y+2.75,{col});if(A0)lb(g,'fabric',f,0,A0,0,D,y+1.1,y+2.05,{col});if(A1)lb(g,'fabric',f,L-A1,L,0,D,y+1.1,y+2.05,{col});
+ const n=Math.max(1,Math.round((L-A0-A1)/2.4)),w=(L-A0-A1)/n;
+ for(let i=0;i<n;i++){lb(g,'fabric',f,A0+i*w+.03,A0+(i+1)*w-.03,.75,D-.04,y+1.1,y+1.5,{col:col.clone().lerp(WHITE,.15)});lb(g,'fabric',f,A0+i*w+.05,A0+(i+1)*w-.05,.7,1.2,y+1.5,y+2.6,{col:col.clone().lerp(WHITE,.08)});}}
+function table(g,y,r,h,top='wood'){const q=FR(r);box(g,top,q[0],y+h-.12,q[1],q[2],y+h,q[3],{solid:1});
+ for(const [a,b] of [[q[0],q[1]],[q[2]-.15,q[1]],[q[0],q[3]-.15],[q[2]-.15,q[3]-.15]])box(g,'metal',a,y,b,a+.15,y+h-.12,b+.15);}
+function bed(g,y,r,face,duvet,head){const f=LF(FR(r),face),L=f.L,D=f.D;
+ lb(g,'wood',f,0,L,.3,D,y+.25,y+1.15,{solid:1});lb(g,'fabric',f,.08,L-.08,.4,D-.08,y+1.15,y+1.85,{col:C('#f4f1ec')});
+ lb(g,'fabric',f,-.02,L+.02,2.1,D+.03,y+1.6,y+1.98,{col:duvet});
+ const pw=Math.min(2.4,(L-.6)/2);lb(g,'fabric',f,.25,.25+pw,.5,1.7,y+1.85,y+2.35,{col:C('#fbfaf7')});lb(g,'fabric',f,L-.25-pw,L-.25,.5,1.7,y+1.85,y+2.35,{col:C('#fbfaf7')});
+ lb(g,'fabric',f,-.03,L+.03,D-1.6,D-.7,y+1.98,y+2.03,{col:C('#8a5a3c')});lb(g,'fabric',f,-.3,L+.3,0,.3,y,y+4.3,{col:head,solid:1});}
+function side(g,y,r){const q=FR(r);box(g,'wood',q[0],y,q[1],q[2],y+1.8,q[3],{solid:1});const cx=(q[0]+q[2])/2,cz=(q[1]+q[3])/2;
+ box(g,'metal',cx-.06,y+1.8,cz-.06,cx+.06,y+2.6,cz+.06);box(g,'emit',cx-.32,y+2.6,cz-.32,cx+.32,y+3.2,cz+.32,{col:C('#fff4e0')});}
+function wardrobe(g,y,r,face,col,h=9){const f=LF(FR(r),face),L=f.L,D=f.D;lb(g,'lac',f,0,L,0,D-.06,y,y+h,{col:C('#e9e3d8'),solid:1});
+ const n=Math.max(1,Math.round(L/1.6)),w=L/n;for(let i=0;i<n;i++){lb(g,'lac',f,i*w+.02,(i+1)*w-.02,D-.06,D,y+.3,y+7.4,{col});lb(g,'lac',f,i*w+.02,(i+1)*w-.02,D-.06,D,y+7.45,y+h-.05,{col});
+  const hu=i%2?i*w+.22:(i+1)*w-.22;lb(g,'metal',f,hu-.03,hu+.03,D,D+.07,y+3.2,y+5);}}
+function tv(g,y,r,face,w=4.4){const f=LF(FR(r),face);const m=f.L/2;lb(g,'screen',f,m-w/2,m+w/2,0,.18,y+3.1,y+3.1+w*.5625);}
+function art(lv,x,z,face,w,h,yc,i){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:ARTS[i%3],roughness:.8}));
+ m.position.set(x,LVY[lv]+yc,z);m.rotation.y={S:0,N:Math.PI,E:Math.PI/2,W:-Math.PI/2}[face];GROUPS[gOf(lv)].add(m);}
+function rug(g,y,r,col){const q=FR(r);box(g,'rug',q[0],y,q[1],q[2],y+.04,q[3],{col,f:'xXzZY'});}
+function wc(g,y,r,face){const f=LF(FR(r),face),L=f.L,D=f.D;lb(g,'ceramic',f,0,L,0,.45,y,y+3.4,{solid:1});lb(g,'ceramic',f,.15,L-.15,.45,D,y+.9,y+1.45,{solid:1});lb(g,'chrome',f,L/2-.2,L/2+.2,.45,.48,y+3,y+3.25);}
+function vanity(g,y,r,face){const f=LF(FR(r),face),L=f.L,D=f.D;lb(g,'wood',f,0,L,0,D,y+1.2,y+2.7,{solid:1});lb(g,'ceramic',f,0,L,0,D+.05,y+2.7,y+2.85);
+ lb(g,'chrome',f,L/2-.05,L/2+.05,.1,.5,y+2.85,y+3.4);lb(g,'mirror',f,.1,L-.1,0,.04,y+3.6,y+5);}
+function screenG(g,y,x1,z1,x2,z2){box(g,'glass',x1,y,z1,x2,y+6.6,z2);box(g,'chrome',x1,y+6.6,z1,x2,y+6.7,z2);SOLIDS.push({x1:Math.min(x1,x2)-.05,x2:Math.max(x1,x2)+.05,z1:Math.min(z1,z2)-.05,z2:Math.max(z1,z2)+.05,y1:y,y2:y+6.6});}
+function head(g,y,x,z){box(g,'chrome',x-.3,y+6.8,z-.3,x+.3,y+6.86,z+.3);}
+function chair(g,y,r,face,col){const f=LF(FR(r),face),L=f.L,D=f.D;lb(g,'wood',f,.1,L-.1,.1,D-.1,y,y+1.2,{col:DARK,solid:1});lb(g,'fabric',f,0,L,0,D,y+1.2,y+1.6,{col});lb(g,'fabric',f,0,L,0,.4,y+1.6,y+3,{col});}
+function plant(g,x,y,z,s=1){box(g,'grey',x-.5*s,y,z-.5*s,x+.5*s,y+1.2*s,z+.5*s,{solid:1});for(let i=0;i<6;i++){const a=R()*6.3,rr=R()*.55*s;PLANTS.push([g,x+Math.cos(a)*rr,y+(1.6+R()*2.4)*s,z+Math.sin(a)*rr,(.45+R()*.35)*s,0]);}}
+function shelfUnit(g,y,r,face,h){const f=LF(FR(r),face),L=f.L,D=f.D,wh=C('#ece7de');lb(g,'lac',f,0,L,0,.06,y,y+h,{col:wh,solid:1});lb(g,'lac',f,0,.06,0,D,y,y+h,{col:wh});lb(g,'lac',f,L-.06,L,0,D,y,y+h,{col:wh});
+ for(let yy=y;yy<y+h-.5;yy+=1.2){lb(g,'oak',f,0,L,0,D,yy,yy+.06);let u=.15;while(u<L-.2){const bw=.07+R()*.1;if(R()<.12){u+=.3;continue;}lb(g,'books',f,u,u+bw,.2,.85,yy+.06,yy+.6+R()*.4,{col:BOOKC[(R()*BOOKC.length)|0]});u+=bw+.01;}}}
+
+// ---------- ground floor
+{const g='gf',y=F0;
+ // lounge
+ box(g,'woodP',SX0,y,Z(994),SX0+.06,y+9,Z(1439));
+ bp(g,'wood',[1289,1000,1366,1280],y+.8,y+2,{solid:1});tv(g,y,[1289,1000,1335,1280],'E');
+ sofa(g,y,[1790,1045,1927,1439],'W',C('#cbbfae'),1,0);sofa(g,y,[1500,1310,1790,1439],'N',C('#cbbfae'),1,0);
+ box(g,'fabric',X(1790),y+1.1,Z(1439)-.75,SX3-.75,y+2.75,Z(1439),{col:C('#cbbfae')});
+ table(g,y,[1630,1080,1720,1250],1.35);side(g,y,[1440,1344,1496,1396]);rug(g,y,[1420,1030,1780,1330],C('#e2d8c8'));
+ plant(g,X(1330),y,Z(1400),1.1);art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
+ // atrium: pendant cluster under the skylight
+ {const pm2=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffdcaa,emissiveIntensity:2});
+  for(let i=0;i<7;i++){const a=i*0.9,x=X(1607)+Math.cos(a)*1.4*(i%3?1:.3),z=Z(565)+Math.sin(a)*1.4*(i%3?1:.3),yy=F0+9.5+i*1.25;
+   const s=new THREE.Mesh(new THREE.SphereGeometry(.42,20,14),pm2);s.position.set(x,yy,z);GROUPS.ff.add(s);
+   const cord=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,ROOF-.5-yy),hMat);cord.position.set(x,(ROOF-.5+yy)/2,z);GROUPS.ff.add(cord);}}
+ // kitchen: L counter, uppers, hob, chimney, sink, fridge
+ const KX=X(845),KZ=Z(225),cab=C('#4f5759'),up=C('#e8e2d6');
+ box(g,'lac',KX,y,KZ,X(1255),y+2.75,KZ+2,{col:cab,solid:1});box(g,'lac',KX,y,KZ+2,KX+2,y+2.75,Z(790),{col:cab,solid:1});
+ box(g,'counter',KX,y+2.75,KZ,X(1255),y+2.92,KZ+2.05);box(g,'counter',KX,y+2.75,KZ+2,KX+2.05,y+2.92,Z(790));
+ box(g,'tileW',KX,y+2.92,KZ,X(1142),y+4.6,KZ+.04,{col:C('#c9d3c6')});box(g,'tileW',KX,y+2.92,KZ,KX+.04,y+4.6,Z(790),{col:C('#c9d3c6')});
+ box(g,'lac',KX+2,y+4.6,KZ,X(1138),y+7.2,KZ+1.15,{col:up});box(g,'lac',KX,y+4.6,KZ+2,KX+1.15,y+7.2,Z(344),{col:up});box(g,'lac',KX,y+4.6,Z(444),KX+1.15,y+7.2,Z(495),{col:up});box(g,'lac',KX,y+4.6,Z(640),KX+1.15,y+7.2,Z(790),{col:up});
+ box(g,'screen',KX+.3,y+2.92,Z(350),KX+1.75,y+2.96,Z(438));box(g,'steel',KX,y+5.7,Z(344),KX+1.7,y+6.3,Z(444));box(g,'steel',KX,y+6.3,Z(370),KX+.9,y+10,Z(418));
+ box(g,'steel',KX+.35,y+2.6,Z(655),KX+1.7,y+2.94,Z(760));box(g,'chrome',KX+.12,y+2.92,Z(700),KX+.25,y+3.9,Z(712));
+ bp(g,'steel',[1090,725,1170,796],y,y+6.2,{solid:1});
+ // foyer & passage
+ bp(g,'wood',[930,812,1180,858],y+.6,y+2.8,{solid:1});box(g,'mirror',X(990),y+3.4,Z(812),X(1120),y+6.4,Z(812)+.04);art(0,X(1255)-.04,Z(1094),'W',2.4,3,5,2);
+ // puja
+ bp(g,'white',[828,1040,868,1165],y,y+2.6,{solid:1});box(g,'wood',X(828),y+2.6,Z(1035),X(828)+.15,y+7,Z(1170));box(g,'emit',X(828)+.15,y+3.4,Z(1085),X(828)+.25,y+4.6,Z(1120),{col:C('#ffcf8a')});
+ // drawing room
+ sofa(g,y,[645,1370,760,1610],'E',C('#8e9a8a'));table(g,y,[820,1460,920,1600],1.3);
+ bed(g,y,[1020,1530,1160,1815],'N',C('#c9b79c'),C('#7a5a42'));side(g,y,[935,1755,1005,1815]);
+ bp(g,'wood',[830,1228,1060,1262],y+.8,y+1.8,{solid:1});tv(g,y,[830,1228,1060,1236],'S');
+ wardrobe(g,y,[1255,1586,1345,1819],'W',C('#b79a7c'));rug(g,y,[700,1380,1000,1700],C('#d8c6ae'));art(0,X(1255)-.04,Z(1330),'W',3,2.2,5.6,1);
+ // washrooms
+ wc(g,y,[1505,1715,1565,1819],'N');vanity(g,y,[1375,1770,1470,1819],'N');screenG(g,y,X(1480),Z(1456),X(1480)+.04,Z(1600));head(g,y,X(1544),Z(1500));
+ wc(g,y,[1865,1715,1925,1819],'N');vanity(g,y,[1745,1770,1840,1819],'N');screenG(g,y,X(1780),Z(1456),X(1780)+.04,Z(1600));head(g,y,X(1700),Z(1520));
+}
+// lobby + bedroom wing (identical on both floors)
+function wing(lv){const g=gOf(lv),y=LVY[lv];
+ bed(g,y,[2220,228,2496,544],'S',C('#d9d2c5'),C('#8a6e58'));side(g,y,[2150,240,2215,300]);side(g,y,[2500,240,2565,300]);
+ wardrobe(g,y,[2370,784,2644,879],'N',C('#cdb79c'));table(g,y,[1965,320,2045,520],2.5);rug(g,y,[2160,380,2560,700],C('#cfc3b1'));
+ wardrobe(g,y,[2160,1006,2353,1096],'N',C('#cdb79c'));box(g,'mirror',X(2160),y+1,Z(830),X(2160)+.04,y+7,Z(990));
+ wc(g,y,[2205,1170,2255,1274],'N');vanity(g,y,[2290,1215,2368,1274],'N');screenG(g,y,X(2470),Z(1100),X(2470)+.04,Z(1274));head(g,y,X(2580),Z(1190));
+ bed(g,y,[2200,1312,2476,1620],'S',C('#a9b5a0'),C('#6d7b72'));side(g,y,[2130,1312,2195,1375]);side(g,y,[2480,1312,2545,1375]);
+ wardrobe(g,y,[2552,1507,2644,1819],'W',C('#cdb79c'));table(g,y,[1975,1745,2160,1819],2.5);chair(g,y,[2030,1680,2100,1740],'S',C('#6d7b72'));rug(g,y,[2150,1450,2520,1760],C('#d6d0c2'));
+ art(lv,X(2140)-.04,Z(1040),'W',2,2.6,5,lv+1);}
+wing(0);wing(1);
+// first floor: bedroom washroom, open terrace, balcony
+{const g='ff',y=F1;
+ wc(g,y,[1865,1715,1925,1819],'N');vanity(g,y,[1745,1770,1840,1819],'N');screenG(g,y,X(1780),Z(1456),X(1780)+.04,Z(1600));head(g,y,X(1700),Z(1520));
+ // terrace pergola sit-out
+ const gc='gfc';for(const [a,b] of [[880,840],[1220,840],[880,1170],[1220,1170]])bp(gc,'grey',[a,b,a+18,b+18],F1,F1+8.6,{solid:1});
+ bp(gc,'grey',[870,830,1240,850],F1+8.6,F1+9.2);bp(gc,'grey',[870,1170,1240,1190],F1+8.6,F1+9.2);for(let a=880;a<1240;a+=30)bp(gc,'wood',[a,830,a+10,1190],F1+9.2,F1+9.6);
+ sofa(gc,F1,[900,880,1000,1130],'E',C('#e2dccf'));table(gc,F1,[1060,950,1140,1060],1.4);chair(gc,F1,[1170,950,1230,1060],'W',C('#e2dccf'));
+ for(const [x,z] of [[700,1300],[700,1500],[700,1700],[1100,1780],[900,1780],[500,500],[500,800],[960,90],[1150,90],[1300,1800],[1580,1800],[1300,830]])plant(gc,X(x),F1,Z(z),1);
+ chair(g,F1,[2200,70,2280,150],'S',C('#3f6f6a'));chair(g,F1,[2360,70,2440,150],'S',C('#3f6f6a'));
+}
+// ceiling light panels + room light anchors
+for(const r of ROOMS){const q=r.R[0],cx=(q[0]+q[2])/2,cz=(q[1]+q[3])/2;
+ if(r.out||r.id==='void'){if(r.id!=='void')ANCH.push([cx,LVY[r.lv]+8,cz]);continue;}
+ if(r.id!=='atrium'){const cy=LVY[r.lv]+10-.03;box(gOf(r.lv),'emit',cx-.6,cy,cz-.6,cx+.6,cy+.03,cz+.6,{f:'y'});}
+ ANCH.push([cx,LVY[r.lv]+8.2,cz]);}
+// lounge cove (simple false-ceiling band)
+for(const [a,b,c,d] of [[1289,780,1927,860],[1289,1360,1927,1439],[1289,860,1370,1360],[1846,860,1927,1360]])bp('gf','ceil',[a,b,c,d],F0+9.4,F0+10,{f:'xXzZy'});
+box('gf','emit',X(1372),F0+9.45,Z(862),X(1844),F0+9.5,Z(866));box('gf','emit',X(1372),F0+9.45,Z(1354),X(1844),F0+9.5,Z(1358));
