@@ -3,6 +3,8 @@
 const LUX=1/300, LAT=22*Math.PI/180;
 const LT={lab:false,hour:10,month:11,sky:'clear',watt:15,ev:0,auto:true,exp:1};
 const LM={12:1200,15:1500,18:1800,36:3600};
+const PRB={on:true,rt:null,last:new THREE.Vector3(1e9,0,0),dirty:true,t:0};
+
 const TARGET={kitchen:[300,500],wash1:[150,300],wash2:[150,300],mwash:[150,300],ffwash:[150,300],vest:[100,150],dress:[200,300],master:[100,200],bed2:[100,200],drawing:[150,300],lounge:[150,300],atrium:[150,300],lobby:[100,150],passage:[100,150],foyer:[100,150],puja:[150,300],verandah:[30,75],terrace:[20,50]};
 const LR=ROOMS.filter(r=>!['void','balcony'].includes(r.id));
 const tgt=r=>TARGET[r.id.replace('ff_','')]||[100,200];
@@ -59,38 +61,40 @@ function curRoom(){const l=lvOf(P.feet);if(mode!=='walk')return null;if(l==='st'
 function applyNormal(){for(const r of LR){if(r.pm)r.pm.emissiveIntensity=r.on?2.2:0;if(r.dot)r.dot.emissiveIntensity=r.on?1.5:0;}
  const at=LR.find(r=>r.id==='atrium');PEND.emissiveIntensity=at.on?2:0;atL.intensity=at.on?90:0;}
 function setLab(on){LT.lab=on;$('labOn').checked=on;LABL.forEach(l=>l.visible=on);HEMI.intensity=on?0:.55;
- if(!on){renderer.toneMappingExposure=1;scene.environmentIntensity=.55;for(const k of ['mirror','chrome','steel'])MAT[k].envMapIntensity=.55;sun.intensity=2.9;sun.position.set(CTR.x-62,90,CTR.z-48);SKY.material.color.setScalar(1);scene.fog.color.copy(baseFog);applyNormal();}
- dirty=true;renderer.shadowMap.needsUpdate=true;updUI();}
+ if(!on){renderer.toneMappingExposure=1;scene.environmentIntensity=PRB.on&&PRB.rt?.8:.55;for(const k of ['mirror','chrome','steel'])MAT[k].envMapIntensity=.55;sun.intensity=2.9;sun.position.set(CTR.x-62,90,CTR.z-48);SKY.material.color.setScalar(1);scene.fog.color.copy(baseFog);applyNormal();}
+ dirty=true;PRB.dirty=true;renderer.shadowMap.needsUpdate=true;updUI();}
 function labTick(dt,slow){
+ if(slow)probeTick();
  if(slow){const l=lvOf(P.feet);if(l!==lastLv){lastLv=l;updUI();}if(!LT.lab&&!$('lab').hidden)updReadout(curRoom());}
  if(!LT.lab){return;}
  if(!SUN)sunCalc();
  const r=curRoom(),inside=r&&!r.out;
  if(slow){// lights: nearest rooms (same floor first) carrying lamps and/or daylight
   const cp=camera.position,lvC=lvOf(P.feet);
-  const cand=LR.map(q=>({q,lx:roomLux(q),d:q.lpos.distanceToSquared(cp)+((lvC===q.lv||lvC==='st')?0:900)})).filter(c=>c.lx>3).sort((a,b)=>a.d-b.d).slice(0,LABN);
+  const cand=LR.map(q=>({q,lx:PRB.on?lampLux(q):roomLux(q),d:q.lpos.distanceToSquared(cp)+((lvC===q.lv||lvC==='st')?0:900)})).filter(c=>c.lx>3).sort((a,b)=>a.d-b.d).slice(0,LABN);
   const key=cand.map(c=>c.q.id).join(',');
   LABL.forEach((l,i)=>{const c=cand[i];if(!c){l.intensity=0;return;}const h=c.q.lpos.y-LVY[c.q.lv];l.position.copy(c.q.lpos);
-   l.intensity=1.3*c.lx*LUX*h*h;const share=lampLux(c.q)/Math.max(1,c.lx);l.color.copy(COOL).lerp(WARM,share);});
+   const lx=PRB.on?lampLux(c.q):c.lx;l.intensity=1.3*lx*LUX*h*h;const share=lampLux(c.q)/Math.max(1,c.lx);l.color.copy(COOL).lerp(WARM,share);});
   if(key!==assigned){assigned=key;dirty=true;}
-  for(const q of LR){const L=q.np?(q.kind==='down'?900:LM[LT.watt])/(Math.PI*(q.kind==='down'?.045:.134))/95:0;if(q.pm)q.pm.emissiveIntensity=q.on?Math.min(60,L):0;if(q.dot)q.dot.emissiveIntensity=q.on?1.5:0;}
-  PEND.emissiveIntensity=LR.find(q=>q.id==='atrium').on?15:0;atL.intensity=0;
+  for(const q of LR){const L=q.np?(q.kind==='down'?900:LM[LT.watt])/(Math.PI*(q.kind==='down'?.045:.134))*LUX:0;if(q.pm)q.pm.emissiveIntensity=q.on?Math.min(60,L):0;if(q.dot)q.dot.emissiveIntensity=q.on?1.5:0;}
+  PEND.emissiveIntensity=LR.find(q=>q.id==='atrium').on?6:0;atL.intensity=0;
   sun.intensity=SUN.Esun*LUX;sun.position.copy(CTR).addScaledVector(SUN.dir,150);
-  const skyL=Math.max(.02,SUN.Esky/Math.PI/95*2.5);SKY.material.color.setScalar(skyL);scene.fog.color.copy(baseFog).multiplyScalar(Math.min(1,skyL*.4));
+  const skyL=Math.max(.0004,SUN.Esky*LUX/Math.PI*2);SKY.material.color.setScalar(skyL);scene.fog.color.copy(baseFog).multiplyScalar(Math.min(1,skyL*.4));
   if(dirty&&performance.now()-lastShadow>450){renderer.shadowMap.needsUpdate=true;lastShadow=performance.now();dirty=false;}
   updReadout(r);}
- // eye adaptation
- const key=inside?Math.max(15,roomLux(r)+.1*sunFlux(r)):Math.max(3,SUN.Esky+.35*SUN.Esun*Math.max(0,Math.sin(SUN.el))+(r?lampLux(r):0));
- const target=(LT.auto?300/key*.9:1)*2**LT.ev;LT.exp=Math.exp(Math.log(LT.exp)+(Math.log(target)-Math.log(LT.exp))*Math.min(1,dt*2));
- renderer.toneMappingExposure=LT.exp;scene.environmentIntensity=inside?roomLux(r)*LUX*.18:SUN.Esky*LUX*.55;
- for(const k of ['mirror','chrome','steel'])MAT[k].envMapIntensity=inside?Math.max(.05,roomLux(r)*LUX*.8):SUN.Esky*LUX*.55;}
+ // eye adaptation: metered from the rendered frame (log-average luminance)
+ if(slow)LT.meter=meter();
+ const target=(LT.auto?.16/Math.max(1e-5,LT.meter||.2):1)*2**LT.ev;LT.exp=Math.exp(Math.log(LT.exp)+(Math.log(Math.min(80,Math.max(.0004,target)))-Math.log(LT.exp))*Math.min(1,dt*2));
+ renderer.toneMappingExposure=LT.exp;
+ if(PRB.on&&PRB.rt){scene.environmentIntensity=1;}else{scene.environmentIntensity=inside?roomLux(r)*LUX*.18:SUN.Esky*LUX*.55;
+ for(const k of ['mirror','chrome','steel'])MAT[k].envMapIntensity=inside?Math.max(.05,roomLux(r)*LUX*.8):SUN.Esky*LUX*.55;}}
 // ---------- lab panel UI
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 $('tMon').innerHTML=MON.map((m,i)=>`<option value="${i}"${i===LT.month?' selected':''}>${m}</option>`).join('');
 const fmtT=h=>`${String(Math.floor(h)).padStart(2,'0')}:${String(Math.round((h%1)*60)).padStart(2,'0')}`;
 const comp=a=>['N','NE','E','SE','S','SW','W','NW'][Math.round(a/(Math.PI/4))%8];
 const nf=v=>Math.round(v).toLocaleString('en-IN');
-function updSun(){sunCalc();dirty=true;$('tVal').textContent=fmtT(LT.hour);
+function updSun(){sunCalc();dirty=true;PRB.dirty=true;$('tVal').textContent=fmtT(LT.hour);
  $('sunTxt').textContent=SUN.el>0?`Sun ${Math.round(SUN.el*180/Math.PI)}° up, from ${comp(SUN.A)} · direct ${nf(SUN.Esun)} lx · sky ${nf(SUN.Esky)} lx`:`Sun below the horizon · sky ${nf(SUN.Esky)} lx`;}
 function updReadout(r){const el=$('roomLx');el.replaceChildren();
  if(!r){el.textContent='Outdoors: the exposure adapts to the daylight.';return;}
@@ -104,17 +108,17 @@ function updUI(){const list=$('swList'),lv=lvOf(P.feet),order=lv===1?[1,0]:[0,1]
   for(const r of LR.filter(q=>q.lv===L)){const b=document.createElement('button');b.className='swb'+(r.on?' on':'');b.type='button';
    const n=document.createElement('span');n.textContent=r.n;const a=document.createElement('span');a.textContent=r.np?`${r.np} ${r.kind==='down'?'downlights':'panels'}`:'pendants';
    b.append(n,a);b.onclick=()=>toggle(r);list.appendChild(b);}}}
-function toggle(r,force){r.on=force??!r.on;if(!LT.lab)applyNormal();dirty=true;updUI();toast(`${r.n}: lights ${r.on?'on':'off'}`);}
+function toggle(r,force){r.on=force??!r.on;PRB.dirty=true;if(!LT.lab)applyNormal();dirty=true;updUI();toast(`${r.n}: lights ${r.on?'on':'off'}`);}
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const r=curRoom();if(r)toggle(r);else toast('No room lights here');});
 $('labOn').onchange=e=>setLab(e.target.checked);
 $('tHour').oninput=e=>{LT.hour=+e.target.value;updSun();};
 $('tMon').onchange=e=>{LT.month=+e.target.value;updSun();};
 $('tSky').onchange=e=>{LT.sky=e.target.value;updSun();};
-$('pW').onchange=e=>{LT.watt=+e.target.value;dirty=true;};
+$('pW').onchange=e=>{LT.watt=+e.target.value;dirty=true;PRB.dirty=true;};
 $('exMode').onchange=e=>{LT.auto=e.target.value==='auto';};
 $('ev').oninput=e=>{LT.ev=+e.target.value;$('evVal').textContent=(LT.ev>0?'+':'')+LT.ev;};
-$('allOn').onclick=()=>{LR.forEach(r=>r.on=true);if(!LT.lab)applyNormal();dirty=true;updUI();};
-$('allOff').onclick=()=>{LR.forEach(r=>r.on=false);if(!LT.lab)applyNormal();dirty=true;updUI();};
+$('allOn').onclick=()=>{LR.forEach(r=>r.on=true);PRB.dirty=true;if(!LT.lab)applyNormal();dirty=true;updUI();};
+$('allOff').onclick=()=>{LR.forEach(r=>r.on=false);PRB.dirty=true;if(!LT.lab)applyNormal();dirty=true;updUI();};
 updSun();updUI();
 
 // ---------- tape measure (M): mark a point under the crosshair, then a second one; a third press clears
@@ -132,3 +136,25 @@ addEventListener('keydown',e=>{if(e.code!=='KeyM'||/INPUT|SELECT|TEXTAREA/.test(
  const p=aim();if(!p){toast('Aim at a surface');return;}
  if(!TM.a){TM.a=p;tapeDraw();toast('First point marked: aim at the second and press M');}else{TM.b=p;tapeDraw();tapeShow(TM.a,TM.b,true);}});
 setInterval(()=>{if(TM.a&&!TM.b&&mode==='walk'){const p=aim();if(p)tapeShow(TM.a,p,false);}},200);
+
+// ---------- reflection + bounce probe: a small 360° capture of the real surroundings becomes the environment,
+// so glossy floors, tiles, lacquer and wood reflect the room, and every surface gets light bounced off the others.
+const ROOMENV=scene.environment,cubeRT=new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType}),cubeCam=new THREE.CubeCamera(.3,3000,cubeRT),pmP=new THREE.PMREMGenerator(renderer);
+function probePos(){const r=curRoom();if(r&&!r.out)return new THREE.Vector3(r.lpos.x,LVY[r.lv]+5,r.lpos.z);return camera.position.clone();}
+function capture(){const pos=probePos();cubeCam.position.copy(pos);TM.g.visible=false;
+ const keep=LR.filter(q=>q.pm).map(q=>[q.pm,q.pm.emissiveIntensity]);keep.push([PEND,PEND.emissiveIntensity],[MAT.emit,MAT.emit.emissiveIntensity]);keep.forEach(([m])=>m.emissiveIntensity=0);
+ const sk=SKY.material.color.r;if(LT.lab)SKY.material.color.setScalar(sk/2);
+ for(let i=0;i<2;i++){cubeCam.update(renderer,scene);const rt=pmP.fromCubemap(cubeRT.texture);if(PRB.rt)PRB.rt.dispose();PRB.rt=rt;scene.environment=rt.texture;}  // two passes = two bounces
+ keep.forEach(([m,v])=>m.emissiveIntensity=v);SKY.material.color.setScalar(sk);
+ TM.g.visible=true;PRB.last.copy(pos);PRB.t=performance.now();PRB.dirty=false;
+ for(const k of ['mirror','chrome','steel'])MAT[k].envMap=null;if(!LT.lab)scene.environmentIntensity=.8;}
+function probeTick(){if(!PRB.on)return;const pos=probePos(),moved=pos.distanceTo(PRB.last)>(curRoom()?.5:6);
+ if((moved||PRB.dirty)&&performance.now()-PRB.t>600)capture();}
+function setProbe(on){PRB.on=on;$('prbOn').checked=on;if(on){PRB.dirty=true;return;}
+ scene.environment=ROOMENV;for(const k of ['mirror','chrome','steel']){MAT[k].envMap=ROOMENV;MAT[k].envMapIntensity=.55;}if(!LT.lab)scene.environmentIntensity=.55;}
+$('prbOn').onchange=e=>setProbe(e.target.checked);
+
+// light meter: a tiny linear render from the camera
+const meterRT=new THREE.WebGLRenderTarget(48,27,{type:THREE.FloatType}),meterBuf=new Float32Array(48*27*4);
+function meter(){try{renderer.setRenderTarget(meterRT);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.readRenderTargetPixels(meterRT,0,0,48,27,meterBuf);}catch(e){renderer.setRenderTarget(null);return LT.meter||.2;}
+ let s=0;for(let i=0;i<meterBuf.length;i+=4)s+=Math.log(.2126*meterBuf[i]+.7152*meterBuf[i+1]+.0722*meterBuf[i+2]+1e-4);return Math.exp(s/(meterBuf.length/4));}
