@@ -146,7 +146,7 @@ function levelExtras(lv){
   arrow(D([312,1023]),D([448,1023]),.5,C2.ink);line(D([312,1023]),D([440,1023]),C2.ink,.03);
   for(const r of PORCH)rect(r,C2.col,C2.colE,.035);}
  else{const c=FR([1255,780,1927,1439]),cr=roomAt(1,(c[0]+c[2])/2,(c[1]+c[3])/2);if(cr&&cr.out){rect(c,null,C2.open,.03,[.45,.25]);text(`CHAJJA ABOVE (${fi(c[2]-c[0])} X ${fi(c[3]-c[1])})`,(c[0]+c[2])/2,c[1]+.7,.55,C2.open);}
-  const s=FR([1450,385,1765,745]);rect(s,null,C2.proj,.025,[.45,.25]);text('SKYLIGHT ABOVE',(s[0]+s[2])/2,s[3]-.6,.48,C2.proj);}}
+  if(typeof NO_SKYLIGHT==='undefined'){const s=FR([1450,385,1765,745]);rect(s,null,C2.proj,.025,[.45,.25]);text('SKYLIGHT ABOVE',(s[0]+s[2])/2,s[3]-.6,.48,C2.proj);}}}
 function house(lv,o){levelExtras(lv);
  if(o.furn){for(const f of FURN)if(f.lv===lv)furn(f,lv);for(const f of EXTRA)if(f.lv===lv)extra(f);}
  stairs(lv);walls(lv);openings(lv);roomLabels(lv,o.small);if(o.dims){roomDims(lv);chains(lv);}}

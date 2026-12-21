@@ -38,7 +38,7 @@ for(const o of OPEN){const [a,b]=sideRooms(o);
  const r=negOut?b:a,cover=(negOut?a:b)?.id==='verandah'?.5:1,s=negOut?-1:1;if(!r||!LR.includes(r))continue;
  r.win.push({A:(o.B-o.A)*(o.head-o.sill)*cover*(o.wood?.75:1),nx:o.hz?0:s,nz:o.hz?s:0,d:o.wood});}
 {const at=LR.find(r=>r.id==='atrium');for(const [a,b] of [[1462,1573],[1642,1756]])at.win.push({A:(X(b)-X(a))*13.5,nx:0,nz:-1});}
-// sun position for latitude 22°N. Compass: north = +Z (bottom of the drawing), east = -X
+// sun position for Haryana (29°N). Compass: north = +Z (bottom of the drawing), east = -X
 let SUN=null;
 function sunCalc(){const N=LT.month*30.44+15,dec=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+N)/365),B=2*Math.PI*(N-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),
  solar=LT.hour+(4*(LON-82.5)+eot)/60,H=(solar-12)*15*Math.PI/180;
