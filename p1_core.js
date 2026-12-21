@@ -64,12 +64,12 @@ const MAT={},MS={},NOSH=new Set(['glass','emit','jaali']);
 function mat(k,p,s=[4,4]){MAT[k]=new THREE.MeshStandardMaterial({vertexColors:true,...p});MS[k]=s;}
 mat('clad',{map:tClad,roughness:.85},[8,6]);mat('paint',{color:0xeee8de,roughness:.93});mat('ceil',{color:0xf7f4ef,roughness:.95});
 mat('grey',{map:tGrey,roughness:.9});mat('white',{color:0xf1efea,roughness:.8});
-mat('wood',{map:tWood,roughness:.55});mat('woodP',{map:tWoodP,roughness:.6});mat('oak',{map:tOak,roughness:.5});
-mat('gran',{map:tGran,roughness:.35},[3,3]);mat('granG',{map:tGranG,roughness:.6},[2,2]);mat('marble',{map:tMarble,roughness:.25});
-mat('woodF',{map:tWoodF,roughness:.5});mat('tileF',{map:tTileF,roughness:.7},[2,2]);mat('tileW',{map:tTileW,roughness:.35});mat('tileK',{map:tTileK,roughness:.4});mat('terr',{map:tTerr,roughness:.8});
+mat('wood',{map:tWood,roughness:.42});mat('woodP',{map:tWoodP,roughness:.46});mat('oak',{map:tOak,roughness:.38});
+mat('gran',{map:tGran,roughness:.35},[3,3]);mat('granG',{map:tGranG,roughness:.6},[2,2]);mat('marble',{map:tMarble,roughness:.13});
+mat('woodF',{map:tWoodF,roughness:.34});mat('tileF',{map:tTileF,roughness:.7},[2,2]);mat('tileW',{map:tTileW,roughness:.2});mat('tileK',{map:tTileK,roughness:.24});mat('terr',{map:tTerr,roughness:.8});
 mat('paver',{map:tPaver,roughness:.9},[6,6]);mat('grass',{map:tGrass,roughness:1},[10,10]);mat('road',{map:tRoad,roughness:.95},[12,12]);
 mat('stone',{map:tStone,roughness:.9},[6,6]);mat('fabric',{map:tFab,roughness:.95},[2,2]);mat('rug',{map:tRug,roughness:1},[8,8]);mat('curtain',{map:tCurt,roughness:.95},[1.4,9]);
-mat('books',{color:0xffffff,roughness:.8});mat('lac',{color:0xffffff,roughness:.35});
+mat('books',{color:0xffffff,roughness:.8});mat('lac',{color:0xffffff,roughness:.24});
 mat('metal',{color:0x1d1e20,roughness:.45,metalness:.6});mat('chrome',{color:0xdddddd,roughness:.15,metalness:1});mat('steel',{color:0xbfc2c4,roughness:.35,metalness:.85});
 mat('mirror',{color:0xffffff,roughness:.03,metalness:1});mat('ceramic',{color:0xfbfbf9,roughness:.15});mat('screen',{color:0x0b0c0e,roughness:.12,metalness:.3});
 mat('counter',{map:tGran,roughness:.15},[3,3]);mat('emit',{color:0xffffff,emissive:0xffe2b8,emissiveIntensity:2.2});
