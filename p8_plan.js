@@ -50,7 +50,7 @@ function label(lines,cx,cz,maxW,fs0,col,rot,sub){let L=lines;const width=(ls,fs)
 // ---------- fixed fixtures that are not built through the furniture helpers
 const fr=(lv,k,r,o={})=>({lv,k,r:FR(r),...o});
 const EXTRA=[fr(0,'counter',[845,225,1255,316]),fr(0,'counter',[845,316,936,790]),fr(0,'hob',[859,350,925,438]),fr(0,'sink',[861,655,922,760]),
- fr(0,'box',[1090,725,1170,796],{t:'FRIDGE'}),fr(0,'box',[1289,1000,1366,1280],{t:'T.V. CABINET'}),fr(0,'box',[830,1228,1060,1262],{t:'T.V. UNIT'}),fr(0,'box',[828,1040,868,1165],{t:'MANDIR'}),
+ fr(0,'box',[1090,725,1170,796],{t:'FRIDGE'}),fr(0,'box',[830,1228,1060,1262],{t:'T.V. UNIT'}),fr(0,'box',[828,1040,868,1165],{t:'MANDIR'}),
  fr(0,'planter',[452,560,500,845]),fr(0,'planter',[520,379,800,410]),
  ...[0,1].map(lv=>({lv,k:'dtable',r:[X(2185),Z(1096)-1.5,X(2330),Z(1096)]})),
  ...[[880,840],[1220,840],[880,1170],[1220,1170]].map(([a,b])=>fr(1,'pcol',[a,b,a+18,b+18])),fr(1,'pergola',[870,830,1240,1190])];
@@ -59,6 +59,7 @@ function local(f){const F=LF(f.r,f.face||'S');return {F,L:F.L,Dp:F.D,R:(u1,u2,v1
 function furn(f,lv){const t=f.k;
  if(t==='rail'){if(f.y0-LVY[lv]>.5)return;const a=f.hz?[f.a1,f.c]:[f.c,f.a1],b=f.hz?[f.a2,f.c]:[f.c,f.a2];line(a,b,C2.ink,.1);line(a,b,'#fff',.03);return;}
  if(t==='parapet')return;
+ if(t==='box'){extra(f);return;}
  if(t==='void'||t==='above'){const r=rr(f.r),c=[(r[0]+r[2])/2,(r[1]+r[3])/2];rect(r,null,C2.open,.03,[.4,.22]);
   if(t==='void'){line([r[0],r[1]],[r[2],r[3]],C2.open,.02,[.4,.22]);line([r[0],r[3]],[r[2],r[1]],C2.open,.02,[.4,.22]);}
   label([f.t||(t==='void'?'OPEN TO BELOW':'DOUBLE HEIGHT ABOVE')],c[0],c[1],(r[2]-r[0])*.9,.5,C2.open,0);return;}
