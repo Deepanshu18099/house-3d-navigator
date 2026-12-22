@@ -89,14 +89,14 @@ art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
    const cord=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,ROOF-.5-yy),hMat);cord.position.set(x,(ROOF-.5+yy)/2,z);GROUPS.ff.add(cord);}}
  // kitchen: L counter, uppers, hob, chimney, sink, fridge
  const KX=X(845),KZ=Z(225),cab=C('#4f5759'),up=C('#e8e2d6');
- box(g,'lac',KX,y,KZ,X(1255),y+2.75,KZ+2,{col:cab,solid:1});box(g,'lac',KX,y,KZ+2,KX+2,y+2.75,Z(790),{col:cab,solid:1});
- box(g,'counter',KX,y+2.75,KZ,X(1255),y+2.92,KZ+2.05);box(g,'counter',KX,y+2.75,KZ+2,KX+2.05,y+2.92,Z(790));
- // glass-doors: sink in the south-west corner under a small window; east wall: cabinet, hob + chimney, cabinet, then the window at the north end
- box(g,'tileW',KX,y+2.92,KZ,X(1100),y+4.6,KZ+.04,{col:C('#c9d3c6')});box(g,'tileW',X(1224),y+2.92,KZ,X(1255),y+4.6,KZ+.04,{col:C('#c9d3c6')});box(g,'tileW',KX,y+2.92,KZ,KX+.04,y+4.6,Z(575),{col:C('#c9d3c6')});
- box(g,'lac',KX+2,y+4.6,KZ,X(1095),y+7.2,KZ+1.15,{col:up});box(g,'lac',KX,y+4.6,KZ+2,KX+1.15,y+7.2,Z(392),{col:up});box(g,'lac',KX,y+4.6,Z(498),KX+1.15,y+7.2,Z(575),{col:up});
- box(g,'screen',KX+.3,y+2.92,Z(401),KX+1.75,y+2.96,Z(489));box(g,'steel',KX,y+5.7,Z(395),KX+1.7,y+6.3,Z(495));box(g,'steel',KX,y+6.3,Z(421),KX+.9,y+10,Z(469));
- box(g,'steel',X(1110),y+2.6,KZ+.35,X(1215),y+2.94,KZ+1.7);box(g,'chrome',X(1159),y+2.92,KZ+.22,X(1165),y+3.9,KZ+.34);box(g,'chrome',X(1159),y+3.78,KZ+.22,X(1165),y+3.88,KZ+.8);
- bp(g,'steel',[1090,725,1170,796],y,y+6.2,{solid:1});
+ box(g,'lac',KX,y,KZ,X(1255),y+2.75,KZ+2,{col:cab,solid:1});box(g,'lac',KX,y,KZ+2,KX+2,y+2.75,Z(700),{col:cab,solid:1});
+ box(g,'counter',KX,y+2.75,KZ,X(1255),y+2.92,KZ+2.05);box(g,'counter',KX,y+2.75,KZ+2,KX+2.05,y+2.92,Z(700));
+ // glass-doors: fridge in the north-east corner, sink beside it under the east window, hob + chimney on the south wall beside the small window, cabinets everywhere else
+ box(g,'tileW',KX,y+2.92,KZ,X(1100),y+4.6,KZ+.04,{col:C('#c9d3c6')});box(g,'tileW',X(1224),y+2.92,KZ,X(1255),y+4.6,KZ+.04,{col:C('#c9d3c6')});box(g,'tileW',KX,y+2.92,KZ,KX+.04,y+4.6,Z(500),{col:C('#c9d3c6')});
+ box(g,'lac',KX,y+4.6,KZ,X(978),y+7.2,KZ+1.15,{col:up});box(g,'lac',KX,y+4.6,KZ+2,KX+1.15,y+7.2,Z(500),{col:up});box(g,'lac',KX,y+6.45,Z(700),KX+2,y+7.2,Z(790),{col:up});
+ box(g,'screen',X(990),y+2.92,KZ+.3,X(1080),y+2.96,KZ+1.75);box(g,'steel',X(985),y+5.7,KZ,X(1085),y+6.3,KZ+1.7);box(g,'steel',X(1011),y+6.3,KZ,X(1059),y+10,KZ+.9);
+ box(g,'steel',KX+.35,y+2.6,Z(548),KX+1.7,y+2.94,Z(653));box(g,'chrome',KX+.22,y+2.92,Z(597),KX+.34,y+3.9,Z(603));box(g,'chrome',KX+.22,y+3.78,Z(597),KX+.8,y+3.88,Z(603));
+ bp(g,'steel',[845,700,935,790],y,y+6.2,{solid:1});
  // foyer & passage
  // puja
  bp(g,'white',[828,1040,868,1165],y,y+2.6,{solid:1});box(g,'wood',X(828),y+2.6,Z(1035),X(828)+.15,y+7,Z(1170));box(g,'emit',X(828)+.15,y+3.4,Z(1085),X(828)+.25,y+4.6,Z(1120),{col:C('#ffcf8a')});
