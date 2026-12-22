@@ -99,7 +99,7 @@ function parapetC(g,r,y0,h,rh,c0,c1){FURN.push({lv:FL(y0),r:FR(r),k:'parapet'});
 bp('roof','grey',[1892,1404,1927,1439],F1,ROOF-.5,{solid:1});bp('roof','grey',[1927,1308,1937,1449],ROOF-1.3,ROOF+.9);bp('roof','white',[1927,1308,1937,1449],ROOF-1.6,ROOF-1.3);
 // chajja: roof canopy over the open first-floor area, same footprint as the hall below
 bp('roof','white',[1255,780,1927,1439],ROOF-.5,ROOF,{f:'xXzZYy',fk:{Y:'terr',y:'woodP'}});
-for(const r of [[1245,770,1255,1449],[1245,1439,1608,1449]]){bp('roof','grey',r,ROOF-1.3,ROOF+.9);bp('roof','white',r,ROOF-1.6,ROOF-1.3);}
+for(const r of [[1245,770,1255,1449],[1245,1439,1927,1449]]){bp('roof','grey',r,ROOF-1.3,ROOF+.9);bp('roof','white',r,ROOF-1.6,ROOF-1.3);}
 bp('roof','grey',[1255,1404,1290,1439],F1,ROOF-.5,{solid:1});
 
 // glass-doors: master balcony: solid side walls and 3'-0" solid corners on the front, railing between (as in the design image)
