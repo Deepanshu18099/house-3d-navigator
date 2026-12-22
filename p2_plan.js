@@ -1,13 +1,13 @@
 // ---------- rooms (plan pixel rects) — smallest first for lookup
 const ROOMS=[
- {id:'puja',lv:0,r:[[828,1011,1079,1193]],n:'Puja',sz:`4'-0" × 5'-6"`,d:[`3'-0" opening from the passage`,'Marble mandir with a lit niche']},
+ {id:'puja',lv:0,r:[[828,1011,1033,1193]],n:'Puja',sz:`4'-0" × 4'-6"`,d:[`3'-0" opening from the passage`,'Marble mandir with a lit niche']},
  {id:'vest',lv:0,r:[[1289,1456,1345,1569]],n:'Washroom lobby',sz:'',fl:'tileF',d:[`2'-6" door from the lounge (south-east corner of the hall)`,'Leads to the common washroom']},
  {id:'wash1',lv:0,r:[[1364,1456,1608,1819]],n:'Common washroom',sz:`5'-4½" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`Entered from the lounge through a 2'-6" door and a small lobby`,`2'-0" ventilator (north)`,'WC, vanity basin, shower']},
  {id:'wash2',lv:0,r:[[1629,1456,1944,1819]],n:'Washroom (bedroom)',sz:`7'-0" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the bedroom`,`2'-0" ventilator (north)`,'WC, vanity basin, shower']},
  {id:'mwash',lv:0,r:[[2370,895,2644,1274],[2160,1113,2370,1274]],n:'Master washroom',sz:`8'-4½" × 6'-0" + 4'-7½" × 3'-6"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the dress`,`2'-0" ventilator (west)`,'Shower with glass screen; WC and basin in the alcove']},
  {id:'dress',lv:0,r:[[2160,784,2353,1096]],n:'Dress',sz:`4'-3" × 6'-10½"`,fl:'woodF',d:['Open to the master bedroom','Dressing table with lit mirror, drawers and stool on the north wall, in place of the wardrobe',`2'-6" door to the washroom, right beside the dressing table`]},
  {id:'lobby',lv:0,r:[[1961,812,2140,1274]],n:'Lobby',sz:`4'-0" wide`,d:[`5'-0" opening from the lounge`,`3'-6" doors to the master bedroom and bedroom`]},
- {id:'passage',lv:0,r:[[1096,994,1255,1193]],n:'Passage',sz:`3'-6" wide`,d:['From the foyer to the drawing room',`3'-6" door to the drawing room, puja on the side`]},
+ {id:'passage',lv:0,r:[[1050,994,1255,1193]],n:'Passage',sz:`4'-6" wide`,d:['From the foyer to the drawing room',`3'-6" door to the drawing room, puja on the side`]},
  {id:'foyer',lv:0,r:[[845,812,1255,994]],n:'Foyer',sz:`9'-0" × 4'-0"`,d:[`4'-0" main double door from the verandah`,`4'-0" opening into the lounge`,'Leads to the puja and drawing room','Kept clear (no console)']},
  {id:'kitchen',lv:0,r:[[845,225,1255,796]],n:'Kitchen',sz:`12'-6" × 9'-0"`,fl:'tileK',d:[`L-shaped 2'-0" counter with hob, chimney and sink`,`3'-0" window (east) and 2'-6" window (south)`,`6'-1½" open link to the stair hall`]},
  {id:'drawing',lv:0,r:[[641,1228,1255,1819],[1255,1586,1345,1819]],n:'Drawing / guest room',sz:`13'-0" × 13'-6"`,curt:1,d:[`Single guest bed 3'-0" × 6'-3" with side table`,`5'-6" window (east), 5'-6" window (north)`,`3'-6" doors from the verandah and passage`,`Wardrobe 2'-0" × 5'-1½" in the north-east corner`,'3-seater sofa, centre table, TV unit']},
@@ -75,8 +75,8 @@ const W0=[
  [[1255,225,1289,812],[{a:499,b:780,t:'o'}]],
  [[1255,812,1289,994],[{a:812,b:994,t:'o',arch:1}]],
  [[1255,994,1289,1439]],
- [[828,994,1096,1011]],
- [[1079,1148,1096,1193]],
+ [[828,994,1050,1011]],   // glass-doors: puja shortened to 4'-6", passage 1 ft wider
+ [[1033,1148,1050,1193]],
  [[1097,1193,1255,1228],[{a:1097,b:1255,t:'d',h:'b',sw:1}]],
  [[1255,1439,1289,1569]],   // washroom-from-hall: no door from the guest room
  [[1255,1569,1352,1586]],
