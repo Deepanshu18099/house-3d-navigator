@@ -88,14 +88,28 @@ function rail(g,hz,a1,a2,c,y0,h,solid=1){const a0=Math.min(a1,a2),L=Math.abs(a2-
 // parapets (grey with white coping) + railing
 function parapet(g,r,y0,h,rh){FURN.push({lv:y0>=ROOF-1?2:FL(y0),r:FR(r),k:'parapet'});bp(g,'grey',r,y0,y0+h,{solid:1});bp(g,'white',[r[0]-4,r[1]-4,r[2]+4,r[3]+4],y0+h,y0+h+.2);
  const hz=r[2]-r[0]>r[3]-r[1];if(rh)hz?rail(g,1,X(r[0]),X(r[2]),Z((r[1]+r[3])/2),y0+h+.2,rh):rail(g,0,Z(r[1]),Z(r[3]),X((r[0]+r[2])/2),y0+h+.2,rh);}
-[[811,50,1255,72],[811,50,833,365],[440,365,811,387],[440,365,462,1235],[440,1213,608,1235],[608,1235,630,1853],[608,1831,1255,1853],[1255,1831,1608,1853]].forEach(r=>parapet('gfc',r,F1,1,2.3));
+// glass-doors: solid wall at the corners of the terrace railings (as in the design image): at each corner, and where a railing meets a wall,
+// the parapet rises to the railing's height for 3'-0" along each side (grey in two bands, white coping); the railing only runs between these blocks
+const CB=3*S;   // corner block length (px)
+function cornerBlock(g,r,y0,top){bp(g,'grey',r,y0,top-.2,{solid:1});bp(g,'white',[r[0]-4,r[1]-4,r[2]+4,r[3]+4],top-.2,top);}
+function parapetC(g,r,y0,h,rh,c0,c1){FURN.push({lv:FL(y0),r:FR(r),k:'parapet'});const hz=r[2]-r[0]>r[3]-r[1],A=hz?r[0]:r[1],B=hz?r[2]:r[3],top=y0+h+.2+rh;
+ let a=c0?A+CB:A,b=c1?B-CB:B;if(b-a<CB){a=B;b=B;}   // too short for a useful run of railing: all solid
+ const seg=(p,q)=>hz?[p,r[1],q,r[3]]:[r[0],p,r[2],q];
+ bp(g,'grey',r,y0,y0+h,{solid:1});bp(g,'white',[r[0]-4,r[1]-4,r[2]+4,r[3]+4],y0+h,y0+h+.2);
+ if(a>A)cornerBlock(g,seg(A,a),y0+h+.2,top);if(b<B)cornerBlock(g,seg(b,B),y0+h+.2,top);
+ if(b>a)hz?rail(g,1,X(a),X(b),Z((r[1]+r[3])/2),y0+h+.2,rh):rail(g,0,Z(a),Z(b),X((r[0]+r[2])/2),y0+h+.2,rh);}
+// [rect, block at start, block at end]
+[[[811,50,1255,72],1,1],[[811,50,833,365],1,1],[[440,365,811,387],1,1],[[440,365,462,1235],1,1],[[440,1213,608,1235],1,1],[[608,1235,630,1853],1,1],[[608,1831,1255,1853],1,0],[[1255,1831,1608,1853],0,1]].forEach(([r,c0,c1])=>parapetC('gfc',r,F1,1,2.3,c0,c1));
 [[1255,192,2678,215],[2655,192,2678,1853],[1608,1830,2678,1853],[1608,1439,1631,1853],[1255,192,1278,780]].forEach(r=>parapet('roof',r,ROOF,2.3,0));
 // chajja: roof canopy over the open first-floor area, same footprint as the hall below
 bp('roof','white',[1255,780,1927,1439],ROOF-.5,ROOF,{f:'xXzZYy',fk:{Y:'terr',y:'woodP'}});
 for(const r of [[1245,770,1255,1449],[1245,1439,1608,1449]]){bp('roof','grey',r,ROOF-1.3,ROOF+.9);bp('roof','white',r,ROOF-1.6,ROOF-1.3);}
 bp('roof','grey',[1255,1404,1290,1439],F1,ROOF-.5,{solid:1});
 
-rail('ff',1,X(1961),X(2644),Z(42),F1,3.5);rail('ff',0,Z(30),Z(192),X(1975),F1,3.5);rail('ff',0,Z(30),Z(192),X(2630),F1,3.5);
+// glass-doors: master balcony: solid side walls and 3'-0" solid corners on the front, railing between (as in the design image)
+cornerBlock('ff',[1961,30,1961+CB,54],F1,F1+3.5);cornerBlock('ff',[2644-CB,30,2644,54],F1,F1+3.5);
+cornerBlock('ff',[1964,54,1987,192],F1,F1+3.5);cornerBlock('ff',[2619,54,2642,192],F1,F1+3.5);
+rail('ff',1,X(1961+CB),X(2644-CB),Z(42),F1,3.5);
 
 // ---------- staircase (U-shape, 21 risers of 6") with storage + bookshelves underneath
 const SX0=X(1289),SX1=X(1450),SX2=X(1765),SX3=X(1927),SZ0=Z(225),SZ1=Z(385),SZ2=Z(500),SZE=Z(745);
