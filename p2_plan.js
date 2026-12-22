@@ -48,6 +48,7 @@ function wallBox(g,lv,x1,y1,z1,x2,y2,z2,end){ // vertical faces get the finish o
  const cx=(x1+x2)/2,cz=(z1+z2)/2,e=.6;
  const fk={X:faceMat(lv,x2+e,cz),x:faceMat(lv,x1-e,cz),Z:faceMat(lv,cx,z2+e),z:faceMat(lv,cx,z1-e),Y:'paint',y:'paint'};
  if(end==='x'){fk.X=fk.x='paint';}else if(end==='z'){fk.Z=fk.z='paint';}
+ if(Math.abs(y2-(lv?ROOF:F1))<.01)y2-=.02;   // stop a hair under the slab above, so the wall top does not flicker through the terrace floor
  box(g,'paint',x1,y1,z1,x2,y2,z2,{fk,solid:1});}
 function wall(lv,r,ops=[]){const [a1,b1,a2,b2]=r,x1=X(a1),x2=X(a2),z1=Z(b1),z2=Z(b2),y0=LVY[lv],y1=y0+FH,g=gOf(lv),hz=(a2-a1)>=(b2-b1);
  const segs=[];let cur=hz?a1:b1;const end=hz?a2:b2;
