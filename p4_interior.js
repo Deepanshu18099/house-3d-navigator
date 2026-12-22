@@ -33,11 +33,56 @@ function plant(g,x,y,z,s=1){FURN.push({lv:FL(y),c:[x,z],s,k:'plant'});box(g,'gre
 function shelfUnit(g,y,r,face,h){FURN.push({lv:FL(y),r:FR(r),k:'shelf',face});const f=LF(FR(r),face),L=f.L,D=f.D,wh=C('#ece7de');lb(g,'lac',f,0,L,0,.06,y,y+h,{col:wh,solid:1});lb(g,'lac',f,0,.06,0,D,y,y+h,{col:wh});lb(g,'lac',f,L-.06,L,0,D,y,y+h,{col:wh});
  for(let yy=y;yy<y+h-.5;yy+=1.2){lb(g,'oak',f,0,L,0,D,yy,yy+.06);let u=.15;while(u<L-.2){const bw=.07+R()*.1;if(R()<.12){u+=.3;continue;}lb(g,'books',f,u,u+bw,.2,.85,yy+.06,yy+.6+R()*.4,{col:BOOKC[(R()*BOOKC.length)|0]});u+=bw+.01;}}}
 
+// ---------- glass-doors: wooden TV partition in the lounge
+const tBrick=tex(256,128,(g,w,h)=>{g.fillStyle='#ccc7bd';g.fillRect(0,0,w,h);
+ for(let r=0;r<4;r++)for(let i=-1;i<2;i++){const x0=i*128+(r%2?64:0),sh=242+(R()*10|0);g.fillStyle=`rgb(${sh},${sh-1},${sh-4})`;g.fillRect(x0+2,r*32+2,124,28);}
+ noise(g,w,h,1400,['#ffffff','#e2ddd3','#cfc9bd'],.12,.35,1,2);});
+mat('brickW',{map:tBrick,roughness:.78},[1.33,1]);
+mat('oakL',{map:woodTex('#dcc4a2','#c2a47e','#ecdfc6',0),roughness:.4},[3,3]);   // pale natural oak, like the reference
+function ball(g,k,cx,cy,cz,r,col=WHITE,n=10,m=6){const P=(i,j)=>{const f=-Math.PI/2+Math.PI*i/m,t=2*Math.PI*j/n;return [cx+r*Math.cos(f)*Math.cos(t),cy+r*Math.sin(f),cz+r*Math.cos(f)*Math.sin(t)];};
+ for(let i=0;i<m;i++)for(let j=0;j<n;j++){const p0=P(i,j),p1=P(i,j+1),p2=P(i+1,j+1),p3=P(i+1,j);if(i===m-1)quad(g,k,p1,p0,p3,p2,col);else quad(g,k,p3,p2,p1,p0,col);}}
+// solid round arch across a niche (faces at xf and xb, opening centred on zc, w wide, springing at ys, radius w/2, flat top at yt)
+function archX(g,k,xf,xb,zc,w,ys,yt,col=WHITE,N=12){const r=w/2,b=u=>ys+Math.sqrt(Math.max(0,r*r-u*u));
+ for(let i=0;i<N;i++){const u0=-r+w*i/N,u1=-r+w*(i+1)/N,za=zc+u0,zb=zc+u1,b0=b(u0),b1=b(u1);
+  quad(g,k,[xf,b1,zb],[xf,b0,za],[xf,yt,za],[xf,yt,zb],col);quad(g,k,[xb,b0,za],[xb,b1,zb],[xb,yt,zb],[xb,yt,za],col);
+  quad(g,k,[xb,b0,za],[xf,b0,za],[xf,b1,zb],[xb,b1,zb],col);}}
+function tvWall(g,y){const F=SX0+.06,lightOak=C('#ffffff'),darkW=C('#5a3d2a');
+ // backing panel: light brick-tile face in an oak frame; the part beyond the wall end stands free (oak back towards the passage)
+ box(g,'oakL',SX0-.42,y,Z(1060),F,y+8,Z(1350),{fk:{X:'brickW'},col:lightOak,solid:1});
+ box(g,'oakL',F,y+7.84,Z(1060),F+.04,y+8,Z(1350),{col:lightOak});box(g,'oakL',F,y,Z(1060),F+.04,y+7.84,Z(1060)+.14,{col:lightOak});box(g,'oakL',F,y,Z(1350)-.14,F+.04,y+7.84,Z(1350),{col:lightOak});
+ for(const p of [1072,1086,1316,1330])box(g,'oakL',F,y,Z(p),F+.05,y+7.84,Z(p)+.1,{col:lightOak});   // pairs of slim oak battens either side of the TV
+ tv(g,y,[1289,1100,1335,1300],'E');   // 55" TV centred on the wall end: half on the wall, half on the extension
+ // floating shelf with a warm LED strip under it
+ box(g,'oakL',F,y+6.45,Z(1125),F+.75,y+6.57,Z(1275),{col:lightOak});box(g,'emit',F+.08,y+6.43,Z(1130),F+.65,y+6.45,Z(1270),{col:C('#ffd9a0')});
+ // low console on tapered legs: drawers either side, slatted centre door
+ const cx1=F,cx2=F+1.3,z1=Z(1110),z2=Z(1290),L=z2-z1,y1=y+.5,y2=y+1.85;
+ box(g,'oakL',cx1,y1,z1,cx2,y2,z2,{col:lightOak,solid:1});
+ const a=z1+L*.33,b=z2-L*.33;box(g,'wood',cx2,y1+.12,a+.03,cx2+.01,y2-.12,b-.03,{col:darkW});
+ for(let zz=a+.08;zz<b-.06;zz+=.13)box(g,'oakL',cx2,y1+.12,zz,cx2+.03,y2-.12,zz+.06,{col:lightOak});
+ for(const [p,q] of [[z1,a],[b,z2]]){box(g,'wood',cx2,(y1+y2)/2-.01,p+.04,cx2+.008,(y1+y2)/2+.01,q-.04,{col:darkW});
+  for(const yy of [y1+(y2-y1)*.25,y1+(y2-y1)*.75])box(g,'oakL',cx2,yy-.04,(p+q)/2-.04,cx2+.06,yy+.04,(p+q)/2+.04,{col:C('#b98d5e')});}
+ for(const [lx,lz] of [[cx1+.2,z1+.25],[cx2-.2,z1+.25],[cx1+.2,z2-.25],[cx2-.2,z2-.25]])
+  hexa(g,'wood',[[lx-.035,y,lz-.035],[lx+.035,y,lz-.035],[lx+.035,y,lz+.035],[lx-.035,y,lz+.035],[lx-.06,y1,lz-.06],[lx+.06,y1,lz-.06],[lx+.06,y1,lz+.06],[lx-.06,y1,lz+.06]],darkW);
+ // open display column at the free end (see-through): arched niche, spindles with wooden balls, a shelf for décor, closed base
+ const xb=SX0-.7,xf=SX0+.3,za=Z(1012),zb=Z(1060),t=.07,zc=(za+zb)/2,w=zb-za-2*t,xm=(xf+xb)/2;
+ box(g,'oakL',xb,y,za,xf,y+8,za+t,{col:lightOak});box(g,'oakL',xb,y,zb-t,xf,y+8,zb,{col:lightOak});
+ box(g,'oakL',xb,y,za+t,xf,y+1.3,zb-t,{col:lightOak});SOLIDS.push({x1:xb,x2:xf,z1:za,z2:zb,y1:y,y2:y+8});
+ box(g,'wood',xf,y+.15,za+t+.06,xf+.01,y+1.15,zb-t-.06,{col:darkW,f:'X'});
+ for(const sy of [1.3,3.2,4.6,6.2,7.92])box(g,'oakL',xb,y+sy,za+t,xf,y+sy+.08,zb-t,{col:lightOak});
+ archX(g,'oakL',xf,xb,zc,w,y+7.92-w/2-.06,y+7.92,lightOak);
+ for(const [y0,y3] of [[1.38,3.2],[4.68,6.2]]){const hh=y3-y0;[-1,0,1].forEach((k,i)=>{const zz=zc+k*w/4;box(g,'oakL',xm-.025,y+y0,zz-.025,xm+.025,y+y3,zz+.025,{col:lightOak});
+  for(const f of (i===1?[.5]:[.3,.72]))ball(g,'oakL',xm,y+y0+hh*f,zz,.085,C('#c89a68'));});}
+ box(g,'lac',xm-.1,y+3.28,zc+.08,xm+.1,y+3.8,zc+.28,{col:C('#f3efe7')});ball(g,'oakL',xm,y+3.48,zc-.17,.13,C('#c99a6a'),12,6);   // vase and a round wooden ornament
+ box(g,'lac',xm-.16,y+6.28,zc-.16,xm+.16,y+6.62,zc+.16,{col:C('#f6f3ee')});   // small potted plant in the arched niche
+ for(let i=0;i<6;i++){const an=i*1.05,rr=.06+R()*.08;PLANTS.push([g,xm+Math.cos(an)*rr,y+6.75+R()*.35,zc+Math.sin(an)*rr,.12+R()*.08,0]);}
+ FURN.push({lv:0,k:'box',r:[SX0-.42,Z(1060),F,Z(1193)]},{lv:0,k:'box',r:[xb,za,xf,zb]},{lv:0,k:'box',r:[cx1,z1,cx2,z2],t:'T.V. UNIT'});}
+
 // ---------- ground floor
 {const g='gf',y=F0;
  // lounge
- box(g,'woodP',SX0,y,Z(994),SX0+.06,y+9,Z(1439));
- tv(g,y,[1289,1000,1335,1280],'E');FURN.push({lv:0,k:'box',r:FR([1289,1050,1302,1230])});   // glass-doors: wall-mounted TV, no cabinet, so the washroom door corner stays clear
+ // glass-doors: the passage part of this wall is gone; the TV sits on a wooden partition that runs on from the end of the drawing-room wall
+ // (half the TV on the wall, half on the wooden extension), with an open display column at its free end, a floating shelf and a low console
+ tvWall(g,y);
  sofa(g,y,[1790,1045,1927,1439],'W',C('#cbbfae'),1,0);sofa(g,y,[1500,1310,1790,1439],'N',C('#cbbfae'),1,0);
  box(g,'fabric',X(1790),y+1.1,Z(1439)-.75,SX3-.75,y+2.75,Z(1439),{col:C('#cbbfae')});
  table(g,y,[1630,1080,1720,1250],1.35);rug(g,y,[1420,1030,1780,1330],C('#e2d8c8'));
@@ -57,7 +102,6 @@ art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
  box(g,'steel',KX+.35,y+2.6,Z(655),KX+1.7,y+2.94,Z(760));box(g,'chrome',KX+.12,y+2.92,Z(700),KX+.25,y+3.9,Z(712));
  bp(g,'steel',[1090,725,1170,796],y,y+6.2,{solid:1});
  // foyer & passage
- art(0,X(1255)-.04,Z(1094),'W',2.4,3,5,2);
  // puja
  bp(g,'white',[828,1040,868,1165],y,y+2.6,{solid:1});box(g,'wood',X(828),y+2.6,Z(1035),X(828)+.15,y+7,Z(1170));box(g,'emit',X(828)+.15,y+3.4,Z(1085),X(828)+.25,y+4.6,Z(1120),{col:C('#ffcf8a')});
  // drawing room
