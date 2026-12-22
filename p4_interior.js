@@ -37,10 +37,10 @@ function shelfUnit(g,y,r,face,h){FURN.push({lv:FL(y),r:FR(r),k:'shelf',face});co
 {const g='gf',y=F0;
  // lounge
  box(g,'woodP',SX0,y,Z(994),SX0+.06,y+9,Z(1439));
- bp(g,'wood',[1289,1000,1366,1280],y+.8,y+2,{solid:1});FURN.push({lv:0,k:'box',r:FR([1289,1000,1366,1280]),t:'T.V. CABINET'});tv(g,y,[1289,1000,1335,1280],'E');
+ tv(g,y,[1289,1000,1335,1280],'E');FURN.push({lv:0,k:'box',r:FR([1289,1050,1302,1230])});   // glass-doors: wall-mounted TV, no cabinet, so the washroom door corner stays clear
  sofa(g,y,[1790,1045,1927,1439],'W',C('#cbbfae'),1,0);sofa(g,y,[1500,1310,1790,1439],'N',C('#cbbfae'),1,0);
  box(g,'fabric',X(1790),y+1.1,Z(1439)-.75,SX3-.75,y+2.75,Z(1439),{col:C('#cbbfae')});
- table(g,y,[1630,1080,1720,1250],1.35);side(g,y,[1440,1344,1496,1396]);rug(g,y,[1420,1030,1780,1330],C('#e2d8c8'));
+ table(g,y,[1630,1080,1720,1250],1.35);rug(g,y,[1420,1030,1780,1330],C('#e2d8c8'));
 art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
  // atrium: pendant cluster under the skylight
  {const pm2=PEND;
