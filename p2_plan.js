@@ -8,7 +8,7 @@ const ROOMS=[
  {id:'lobby',lv:0,r:[[1961,812,2140,1274]],n:'Lobby',sz:`4'-0" wide`,d:[`5'-0" opening from the lounge`,`3'-6" doors to the master bedroom and bedroom`]},
  {id:'passage',lv:0,r:[[1050,994,1255,1193]],n:'Passage',sz:`4'-6" wide`,d:['From the foyer to the drawing room','Open to the lounge behind the wooden TV partition',`3'-6" door to the drawing room, puja on the side`]},
  {id:'foyer',lv:0,r:[[845,812,1255,994]],n:'Foyer',sz:`9'-0" × 4'-0"`,d:[`4'-0" main double door from the verandah`,'Opens straight into the lounge: full height, no chaukhat','Leads to the puja and drawing room','Kept clear (no console)']},
- {id:'kitchen',lv:0,r:[[845,225,1255,796]],n:'Kitchen',sz:`12'-6" × 9'-0"`,fl:'tileK',d:[`L-shaped 2'-0" counter with hob, chimney and sink`,`3'-0" window (east) and 2'-6" window (south)`,`6'-1½" open link to the stair hall`]},
+ {id:'kitchen',lv:0,r:[[845,225,1255,796]],n:'Kitchen',sz:`12'-6" × 9'-0"`,fl:'tileK',d:[`L-shaped 2'-0" counter`,'Sink in the south-west corner under a 2\'-6" window','East wall: upper cabinet, hob with chimney, upper cabinet, then the window',`4'-2" window (east, at the north end), 2'-6" window over the sink (south)`,`6'-1½" open link to the stair hall`]},
  {id:'drawing',lv:0,r:[[641,1228,1255,1819]],n:'Drawing / guest room',sz:`13'-0" × 13'-6"`,curt:1,d:[`Single guest bed 3'-0" × 6'-3" against the west wall, side table (no lamp)`,`5'-6" window (east), 5'-6" window (north)`,`3'-6" doors from the verandah and passage`,`Wardrobe 2'-0" × 5'-1½" in the north-east corner`,'Straight west wall (the old alcove now belongs to the washroom)','Sofa under the north window facing the TV unit, centre table, armchair by the verandah door']},
  {id:'atrium',lv:0,r:[[1289,225,1927,780]],n:'Stair hall (double height)',sz:`14'-0" × 12'-1½"`,d:[`U-shaped stair, 3'-6" flights, 21 risers of 6"`,'Solid roof (no skylight); the two tall south windows have roller curtains that come down from the top','Two tall 2\'-6" windows on the south wall (road side)','Built-in walnut unit under the stairs: louvered wardrobe, drawers, washer bay, open shelves, sloped cupboards']},
  {id:'lounge',lv:0,r:[[1289,780,1927,1439]],n:'Lounge',sz:`14'-6" × 14'-0"`,d:[`Jangla in the middle of the ceiling: a 5'-0" × 5'-0" opening with 5 iron rods (one direction), to the terrace above`,'Marked Dining/Lounge on the drawing','TV wall in wood from the display column to the washroom-door corner; the TV is centred on it, partly on the wooden extension, with a floating shelf and low console','L-shaped sofa, coffee table','Open to the foyer and passage up to the ceiling (wall removed, no chaukhat)',`5'-0" arch to the lobby`,`2'-6" door to the common washroom in the corner by the TV wall`]},
@@ -60,7 +60,7 @@ function wall(lv,r,ops=[]){const [a1,b1,a2,b2]=r,x1=X(a1),x2=X(a2),z1=Z(b1),z2=Z
   if(y0+head<y1)mk(y0+head,y1);
   OPEN.push({lv,hz,s,A,B,c:hz?(z1+z2)/2:(x1+x2)/2,t1:hz?z1:x1,t2:hz?z2:x2,y0,sill,head});}}
 const W0=[
- [[811,192,1255,225],[{a:1142,b:1255,t:'w'}]],
+ [[811,192,1255,225],[{a:1105,b:1219,t:'w'}]],   // glass-doors: 2'-6" kitchen window over the sink in the south-west corner
  [[1255,192,1961,225],[{a:1462,b:1573,t:'tall',sill:7.5,head:99},{a:1642,b:1756,t:'tall',sill:7.5,head:99}]],
  [[1961,192,2678,225],[{a:1961,b:2096,t:'w'}]],
  [[2644,225,2678,1819],[{a:318,b:544,t:'w'},{a:1132,b:1221,t:'v'},{a:1308,b:1489,t:'w'}]],
@@ -69,7 +69,7 @@ const W0=[
  [[608,1193,1097,1228],[{a:641,b:800,t:'d',h:'a',sw:1}]],
  [[805,994,828,1193]],
  [[811,780,845,994],[{a:812,b:994,t:'md'}]],
- [[811,225,845,780],[{a:499,b:635,t:'w'}]],
+ [[811,225,845,780],[{a:580,b:770,t:'w'}]],   // glass-doors: east kitchen window moved to the north end (where the sink was), so the hob wall is cabinet, chimney, cabinet
  [[845,796,1255,812]],
  [[1255,225,1289,812],[{a:499,b:780,t:'o'}]],
  [[1255,812,1289,1193],[{a:812,b:994,t:'o',head:10,np:1},{a:994,b:1193,t:'o',head:10,np:1}]],   // glass-doors: foyer and passage open straight into the lounge, no chaukhat, up to the ceiling
