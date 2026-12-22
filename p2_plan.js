@@ -91,7 +91,9 @@ const W0=[
  [[1961,1274,2644,1308],[{a:1961,b:2121,t:'d',h:'a',sw:1}]],
 ];
 const SHARED=W0.slice(-10); // lobby/bedroom wing internal walls repeat upstairs
-const SHARED1=SHARED.map(w=>w[0][0]===1927&&w[0][1]===812?[[1927,812,1961,1045],[{a:850,b:1010,t:'d',h:'a',sw:1}]]:w);
+// no wall between the first-floor bedroom lobby and the area over the lounge (kept only beside the bedroom, from 1274 down)
+const SHARED1=SHARED.filter(w=>!(w[0][0]===1927&&w[0][1]===812)).map(w=>w[0][0]===1927&&w[0][1]===1045?[[1927,1274,1961,1456]]:w);
+{const r=ROOMS.find(q=>q.id==='ff_lobby');if(r)r.d=['Open to the first-floor terrace area over the lounge (under the chajja): no wall between them',`3'-6" doors to the master bedroom and bedroom`];}
 const W1=[
  [[1255,192,1961,225],[{a:1462,b:1573,t:'tall',sill:0,head:9},{a:1642,b:1756,t:'tall',sill:0,head:9}]],
  [[1961,192,2678,225],[{a:1961,b:2096,t:'fd'}]],

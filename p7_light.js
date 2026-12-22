@@ -53,6 +53,7 @@ function ownDay(r){if(r.out)return 0;let sky=0,sunIn=0;for(const w of r.win){sky
  return (sky*.7*65*SUN.Esky/100+sunIn*.7*SUN.Esun*.45)/(r.Atot*.75);}
 {const a=LR.find(q=>q.id==='atrium'),b=LR.find(q=>q.id==='lounge');if(a&&b&&!a.link.some(l=>l.q===b)){a.link.push({q:b});b.link.push({q:a});}}   // stair hall and lounge are one open space
 {const b=LR.find(q=>q.id==='lounge');if(b)b.win.push({A:25*.5,nx:0,nz:0});}   // the jangla brings sky light (shaded by the chajja) into the lounge
+{const b=LR.find(q=>q.id==='ff_lobby');if(b)b.win.push({A:(1274-812)/S*8*.5,nx:-1,nz:0});}   // the lobby's open side faces the covered terrace
 const dayLux=r=>ownDay(r)+.3*r.link.reduce((a,l)=>a+ownDay(l.q),0);
 const roomLux=r=>lampLux(r)+dayLux(r);
 const sunWins=r=>r.win.filter(w=>SUN.el>0&&w.nx*SUN.dir.x+w.nz*SUN.dir.z>0).length;
