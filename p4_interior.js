@@ -14,8 +14,8 @@ function bed(g,y,r,face,duvet,head){FURN.push({lv:FL(y),r:FR(r),k:'bed',face});c
  lb(g,'fabric',f,-.02,L+.02,2.1,D+.03,y+1.6,y+1.98,{col:duvet});
  const pw=Math.min(2.4,(L-.6)/2);lb(g,'fabric',f,.25,.25+pw,.5,1.7,y+1.85,y+2.35,{col:C('#fbfaf7')});lb(g,'fabric',f,L-.25-pw,L-.25,.5,1.7,y+1.85,y+2.35,{col:C('#fbfaf7')});
  lb(g,'fabric',f,-.03,L+.03,D-1.6,D-.7,y+1.98,y+2.03,{col:C('#8a5a3c')});lb(g,'fabric',f,-.3,L+.3,0,.3,y,y+4.3,{col:head,solid:1});}
-function side(g,y,r){const q=FR(r);FURN.push({lv:FL(y),r:q,k:'side'});box(g,'wood',q[0],y,q[1],q[2],y+1.8,q[3],{solid:1});const cx=(q[0]+q[2])/2,cz=(q[1]+q[3])/2;
- box(g,'metal',cx-.06,y+1.8,cz-.06,cx+.06,y+2.6,cz+.06);box(g,'emit',cx-.32,y+2.6,cz-.32,cx+.32,y+3.2,cz+.32,{col:C('#fff4e0')});}
+function side(g,y,r,lamp=1){const q=FR(r);FURN.push({lv:FL(y),r:q,k:'side'});box(g,'wood',q[0],y,q[1],q[2],y+1.8,q[3],{solid:1});const cx=(q[0]+q[2])/2,cz=(q[1]+q[3])/2;
+ if(lamp){box(g,'metal',cx-.06,y+1.8,cz-.06,cx+.06,y+2.6,cz+.06);box(g,'emit',cx-.32,y+2.6,cz-.32,cx+.32,y+3.2,cz+.32,{col:C('#fff4e0')});}}
 function wardrobe(g,y,r,face,col,h=9){FURN.push({lv:FL(y),r:FR(r),k:'wr',face});const f=LF(FR(r),face),L=f.L,D=f.D;lb(g,'lac',f,0,L,0,D-.06,y,y+h,{col:C('#e9e3d8'),solid:1});
  const n=Math.max(1,Math.round(L/1.6)),w=L/n;for(let i=0;i<n;i++){lb(g,'lac',f,i*w+.02,(i+1)*w-.02,D-.06,D,y+.3,y+7.4,{col});lb(g,'lac',f,i*w+.02,(i+1)*w-.02,D-.06,D,y+7.45,y+h-.05,{col});
   const hu=i%2?i*w+.22:(i+1)*w-.22;lb(g,'metal',f,hu-.03,hu+.03,D,D+.07,y+3.2,y+5);}}
@@ -61,10 +61,11 @@ art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
  // puja
  bp(g,'white',[828,1040,868,1165],y,y+2.6,{solid:1});box(g,'wood',X(828),y+2.6,Z(1035),X(828)+.15,y+7,Z(1170));box(g,'emit',X(828)+.15,y+3.4,Z(1085),X(828)+.25,y+4.6,Z(1120),{col:C('#ffcf8a')});
  // drawing room
- sofa(g,y,[645,1330,760,1570],'E',C('#8e9a8a'));table(g,y,[820,1460,920,1600],1.3);
- bed(g,y,[1020,1530,1160,1815],'N',C('#c9b79c'),C('#7a5a42'));side(g,y,[935,1755,1005,1815]);
+ // glass-doors: sofa under the north window facing the TV, armchair by the verandah door, bed against the west wall, side table without a lamp
+ sofa(g,y,[755,1700,995,1815],'N',C('#8e9a8a'));table(g,y,[815,1560,940,1650],1.3);chair(g,y,[648,1400,748,1500],'E',C('#8e9a8a'));
+ bed(g,y,[1100,1530,1240,1815],'N',C('#c9b79c'),C('#7a5a42'));side(g,y,[1025,1755,1083,1815],0);
  bp(g,'wood',[830,1228,1060,1262],y+.8,y+1.8,{solid:1});tv(g,y,[830,1228,1060,1236],'S');
- wardrobe(g,y,[641,1586,732,1819],'E',C('#b79a7c'));rug(g,y,[700,1380,1000,1700],C('#d8c6ae'));art(0,X(1255)-.04,Z(1330),'W',3,2.2,5.6,1);
+ wardrobe(g,y,[641,1586,732,1819],'E',C('#b79a7c'));rug(g,y,[740,1480,1010,1790],C('#d8c6ae'));art(0,X(1255)-.04,Z(1330),'W',3,2.2,5.6,1);
  // washrooms
  wc(g,y,[1505,1715,1565,1819],'N');vanity(g,y,[1375,1770,1470,1819],'N');screenG(g,y,X(1480),Z(1456),X(1480)+.04,Z(1600));head(g,y,X(1544),Z(1500));
  wc(g,y,[1865,1715,1925,1819],'N');vanity(g,y,[1745,1770,1840,1819],'N');screenG(g,y,X(1780),Z(1456),X(1780)+.04,Z(1600));head(g,y,X(1700),Z(1520));
