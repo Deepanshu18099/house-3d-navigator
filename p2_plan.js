@@ -18,9 +18,9 @@ const ROOMS=[
  // first floor
  {id:'balcony',lv:1,r:[[1961,30,2644,192]],n:'Balcony',sz:`15'-0" × 3'-6"`,fl:'oak',wm:'clad',out:1,d:['Cantilever off the master bedroom','Grey frame and black railing, as in the exterior render']},
  {id:'void',lv:1,r:[[1289,225,1927,745]],n:'Stair cabin',sz:'',d:['Covered stairwell over the double-height stair hall',`3'-0" door out to the open first-floor terrace`,'Solid roof above (no skylight)']},
- {id:'terrace',lv:1,r:[[1255,780,1927,1439],[1255,1439,1944,1853],[811,50,1255,1193],[608,1193,1255,1853],[440,365,811,1235]],n:'Open terrace',sz:'',fl:'terr',wm:'clad',out:1,d:['Also open over the bedroom washroom (no washroom on the first floor)',`Jangla in the terrace floor over the lounge: 5'-0" × 5'-0", walk-on, 5 iron rods, under the chajja`,'First floor over the hall and hall washroom is left open (no hall, no washroom)',`Chajja (roof canopy) over the hall-size part, 14'-0" × 14'-6"`,'Joins the roof terrace over the kitchen, foyer, puja, drawing room and verandah','Doors from the stair cabin and to the bedroom lobby','Parapet with black railing']},
+ {id:'terrace',lv:1,r:[[1255,780,1927,1439],[1255,1439,1927,1853],[1927,1274,1961,1308],[1927,1308,2678,1853],[811,50,1255,1193],[608,1193,1255,1853],[440,365,811,1235]],n:'Open terrace',sz:'',fl:'terr',wm:'clad',out:1,d:['First floor is the master suite only: open terrace over the ground-floor bedroom and its washroom',`Jangla in the terrace floor over the lounge: 5'-0" × 5'-0", walk-on, 5 iron rods, under the chajja`,'First floor over the hall and hall washroom is left open (no hall, no washroom)',`Chajja (roof canopy) over the hall-size part, 14'-0" × 14'-6"`,'Joins the roof terrace over the kitchen, foyer, puja, drawing room and verandah','Doors from the stair cabin and to the bedroom lobby','Parapet with black railing']},
 ];
-for(const id of ['mwash','dress','lobby','bed2','master']){   // no first-floor washroom for the secondary bedroom
+for(const id of ['mwash','dress','lobby','master']){   // first floor: master suite only (no secondary bedroom or its washroom)
 const r=ROOMS.find(q=>q.id===id);ROOMS.splice(ROOMS.findIndex(q=>q.id==='terrace'),0,{...r,id:'ff_'+id,lv:1,d:['Same layout as the ground floor',...r.d]});}
 ROOMS.forEach(r=>{r.R=r.r.map(FR);r.area=Math.round(r.R.reduce((a,q)=>a+(q[2]-q[0])*(q[3]-q[1]),0));r.wm=r.wm||'paint';});
 function roomAt(lv,x,z){for(const r of ROOMS){if(r.lv!==lv)continue;for(const q of r.R)if(x>=q[0]&&x<=q[2]&&z>=q[1]&&z<=q[3])return r;}return null;}
@@ -93,14 +93,13 @@ const W0=[
 ];
 const SHARED=W0.slice(-10); // lobby/bedroom wing internal walls repeat upstairs
 // no wall between the first-floor bedroom lobby and the area over the lounge (kept only beside the bedroom, from 1274 down)
-const SHARED1=SHARED.filter(w=>!(w[0][0]===1927&&w[0][1]===812)).map(w=>w[0][0]===1927&&w[0][1]===1045?[[1927,1274,1961,1456]]:w[0][0]===1944&&w[0][1]===1456?[[1944,1456,1961,1819]]:w);   // the bedroom's washroom door becomes solid wall upstairs
-{const r=ROOMS.find(q=>q.id==='ff_bed2');if(r)r.d=['Same layout as the ground floor, but no attached washroom: its space is open terrace',`4'-0" window (west), 3'-0" window (north)`,`Wardrobe 2'-0" × 6'-10½"`,'Study desk'];}
-{const r=ROOMS.find(q=>q.id==='ff_lobby');if(r)r.d=['Open to the first-floor terrace area over the lounge (under the chajja): no wall between them',`3'-6" doors to the master bedroom and bedroom`];}
+const SHARED1=SHARED.filter(w=>!((w[0][0]===1927&&(w[0][1]===812||w[0][1]===1045))||(w[0][0]===1944&&w[0][1]===1456)));   // upstairs: no walls of the secondary bedroom or its washroom; the lobby's door to it now opens onto the terrace
+{const r=ROOMS.find(q=>q.id==='ff_lobby');if(r)r.d=['Open to the first-floor terrace area over the lounge (under the chajja): no wall between them',`3'-6" door to the master bedroom`,`3'-6" door out to the north terrace, where the first-floor bedroom was`];}
 const W1=[
  [[1255,192,1961,225],[{a:1462,b:1573,t:'tall',sill:0,head:9},{a:1642,b:1756,t:'tall',sill:0,head:9}]],
  [[1961,192,2678,225],[{a:1961,b:2096,t:'fd'}]],
- W0[3],
- [[1944,1819,2678,1853],[{a:1961,b:2096,t:'w'}]],   // the first-floor washroom over the bedroom washroom is removed: open terrace there
+ [[2644,225,2678,1308],[{a:318,b:544,t:'w'},{a:1132,b:1221,t:'v'}]],   // west wall upstairs ends at the master suite
+// no first-floor bedroom or washroom: open terrace over them, so no north wall upstairs
  [[1255,225,1289,780]],
  [[1289,745,1927,780],[{a:1775,b:1917,t:'d',h:'b',sw:1}]],
  ...SHARED1,

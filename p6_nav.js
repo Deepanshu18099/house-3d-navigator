@@ -24,7 +24,7 @@ const PRESETS=[
  ['Lounge (sofa corner)',X(1765),Z(1285),F0,X(1300),Z(560)],['Under-stair library',X(1480),Z(660),F0,X(1765),Z(520)],['Kitchen',X(1170),Z(600),F0,X(900),Z(300)],
  ['Puja & passage',X(1175),Z(1120),F0,X(850),Z(1100)],['Guest room',X(760),Z(1300),F0,X(1120),Z(1700)],['Master bedroom',X(2050),Z(700),F0,X(2400),Z(300)],
  ['Master washroom',X(2540),Z(960),F0,X(2230),Z(1230)],['Bedroom',X(2060),Z(1420),F0,X(2500),Z(1700)],['Stairs',X(1370),Z(640),F0,X(1370),Z(300)],
- ['First-floor open terrace',X(1520),Z(1250),F1,X(1846),Z(800)],['First-floor master',X(2050),Z(700),F1,X(2400),Z(300)],['First-floor bedroom',X(2060),Z(1420),F1,X(2500),Z(1700)],
+ ['First-floor open terrace',X(1520),Z(1250),F1,X(1846),Z(800)],['First-floor master',X(2050),Z(700),F1,X(2400),Z(300)],['First-floor north terrace',X(2060),Z(1420),F1,X(2500),Z(1700)],
  ['Terrace',X(1150),Z(1500),F1,X(700),Z(700)],['Balcony',X(2050),Z(120),F1,X(2500),-12]];
 // ---------- input
 const keys={};addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;keys[e.code]=1;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();});addEventListener('keyup',e=>{keys[e.code]=0;});
