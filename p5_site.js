@@ -59,7 +59,7 @@ const ME=[9.5,22.1], E2=[-11.4,-4.0];                    // main entry (east wal
   box(g,'woodP',x1,0,-.3,wa,ROOF+2.5,0);box(g,'woodP',wb,0,-.3,x2,ROOF+2.5,0);box(g,'woodP',wa,0,-.3,wb,F0+7.3,0);box(g,'woodP',wa,F1+9.2,-.3,wb,ROOF+2.5,0);}
  box(g,'grey',X(1236),0,-.18,X(1300),ROOF+2.6,0);box(g,'grey',X(2600),0,-.18,X(2678)+.18,ROOF+2.6,0);
  for(const a of [1927,2644])box(g,'grey',X(a),F1-1.3,Z(22),X(a+34),ROOF+2.5,0,{solid:1});box(g,'white',X(1927),F1-1.3,Z(22),X(2678),F1,Z(36));
- box(g,'white',X(1255),F1-.7,-.14,X(1440),F1+.3,0);box(g,'white',X(1778),F1-.7,-.14,X(2678)+.14,F1+.3,0);   // floor band stops at the wood-clad stair windows, which run unbroken through both floorsbox(g,'white',X(2678),F1-.7,0,X(2678)+.14,F1+.3,Z(1853));box(g,'white',X(1608),F1-.7,Z(1853),X(2678)+.14,F1+.3,Z(1853)+.14);
+ box(g,'white',X(1255),F1-.7,-.14,X(1440),F1+.3,0);box(g,'white',X(1778),F1-.7,-.14,X(2678)+.14,F1+.3,0);box(g,'white',X(2678),F1-.7,0,X(2678)+.14,F1+.3,Z(1853));box(g,'white',X(1608),F1-.7,Z(1853),X(2678)+.14,F1+.3,Z(1853)+.14);   // floor band stops at the wood-clad stair windows, which run unbroken through both floors
  // verandah fascia, columns, planters, porch lights
  for(const r of [[436,361,811,370],[436,361,445,1239],[436,1230,608,1239]]){bp(gc,'grey',r,F1-1.6,F1+1,{});bp(gc,'white',r,F1-1.9,F1-1.6);}
  bp(gc,'white',[811,46,1255,54],F1-1.1,F1+.2);bp(gc,'white',[807,46,815,192],F1-1.1,F1+.2);
