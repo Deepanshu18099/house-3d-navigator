@@ -1,6 +1,6 @@
 // ---------- rooms (plan pixel rects) — smallest first for lookup
 const ROOMS=[
- {id:'puja',lv:0,r:[[828,1011,1033,1193]],n:'Puja',sz:`4'-0" × 4'-6"`,d:[`3'-0" opening from the passage`,'Marble mandir with a lit niche']},
+ {id:'puja',lv:0,r:[[828,1011,1033,1193]],n:'Puja',sz:`4'-0" × 4'-6"`,d:[`Open to the passage along its full 4'-0" side (no wall stub)`,'Marble mandir with a lit niche']},
  {id:'vest',lv:0,r:[[1289,1456,1345,1569]],n:'Washroom lobby',sz:'',fl:'tileF',d:[`2'-6" door from the lounge (south-east corner of the hall)`,'Leads to the common washroom']},
  {id:'wash1',lv:0,r:[[1364,1456,1608,1819]],n:'Common washroom',sz:`5'-4½" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`Entered from the lounge through a 2'-6" door and a small lobby`,`2'-0" ventilator (north)`,'WC, vanity basin, shower']},
  {id:'wash2',lv:0,r:[[1629,1456,1944,1819]],n:'Washroom (bedroom)',sz:`7'-0" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the bedroom`,`2'-0" ventilator (north)`,'WC, vanity basin, shower']},
@@ -76,7 +76,6 @@ const W0=[
  [[1255,812,1289,994],[{a:812,b:994,t:'o',arch:1}]],
  [[1255,994,1289,1439]],
  [[828,994,1050,1011]],   // glass-doors: puja shortened to 4'-6", passage 1 ft wider
- [[1033,1148,1050,1193]],
  [[1097,1193,1255,1228],[{a:1097,b:1255,t:'d',h:'b',sw:1}]],
  [[1255,1439,1289,1569]],   // washroom-from-hall: no door from the guest room
  [[1255,1569,1352,1586]],
