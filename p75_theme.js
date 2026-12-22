@@ -1,0 +1,25 @@
+// ---------- wall colour switch (controls): recolours every painted wall live, on every branch
+const THEMES={
+ plain:{n:'Plain',rooms:{base:'eee8de'},acc:{}},
+ terracotta:{n:'Terracotta & sand',rooms:{base:'efe4d2',lounge:'e6d3b6',foyer:'eadbc2',passage:'eadbc2',puja:'efc36a',drawing:'e8cdb4',kitchen:'f1e3c6',master:'e2bfa3',bed2:'ead2a2',lobby:'eadbc2',dress:'e6d3b6',atrium:'e6d3b6',ffhall:'e9d8bd',void:'e9d8bd'},
+  acc:{lounge:'c26b4a',drawing:'a85a3c',master:'9c4f36',bed2:'c4913b',ffhall:'b8613f'}},
+ sage:{n:'Sage & linen',rooms:{base:'ece7dc',lounge:'d5dccb',foyer:'e6e5d8',passage:'e6e5d8',puja:'eedcab',drawing:'cfd8c4',kitchen:'e4ebdc',master:'ccd5c3',bed2:'d8ddcb',lobby:'e6e5d8',dress:'dfe3d4',atrium:'dfe3d4',ffhall:'dfe3d4',void:'dfe3d4'},
+  acc:{lounge:'7d9070',drawing:'8a9c7c',master:'66775a',bed2:'9aab8c',ffhall:'8a9c7c'}},
+ indigo:{n:'Indigo & ivory',rooms:{base:'f1eee7',lounge:'e2ddd3',foyer:'e9e6de',passage:'e9e6de',puja:'efcf8e',drawing:'c9d6df',kitchen:'dfe8e7',master:'b7c7d4',bed2:'cddcda',lobby:'e9e6de',dress:'e2e4e3',atrium:'e2ddd3',ffhall:'e4e6e6',void:'e4e6e6'},
+  acc:{lounge:'4c6a8c',drawing:'3f6f78',master:'34495e',bed2:'5f8a8b',ffhall:'4c6a8c'}}};
+let THEME_ID='plain';
+function applyTheme(id){const t=THEMES[id]||THEMES.plain;THEME_ID=THEMES[id]?id:'plain';
+ for(const [slot,m] of PAINT){const acc=slot.startsWith('acc:'),k=acc?slot.slice(4):slot;m.color.set('#'+((acc&&t.acc[k])||t.rooms[k]||t.rooms.base));}
+ try{localStorage.setItem('house-walls',THEME_ID);}catch(e){}
+ if(typeof PRB!=='undefined')PRB.dirty=true;
+ document.querySelectorAll('#wallRow button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===THEME_ID));const o=$('wallVal');if(o)o.textContent=THEMES[THEME_ID].n;}
+{const row=document.createElement('div');row.id='wallRow';
+ row.innerHTML='<div class="wl"><span>Wall colours</span><output id="wallVal">Plain</output></div><div class="ws">'+Object.entries(THEMES).map(([id,t])=>{const a='#'+t.rooms.base,b='#'+(t.acc.lounge||t.rooms.base);
+  return `<button data-t="${id}" aria-label="${t.n}" title="${t.n}" style="--a:${a};--b:${b}"></button>`;}).join('')+'</div>';
+ $('map').after(row);
+ const css=document.createElement('style');css.textContent='#wallRow{margin-top:6px}#wallRow .wl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600}#wallRow output{font-weight:500;opacity:.8}'
+  +'#wallRow .ws{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}#wallRow button{height:24px;border-radius:7px;border:1px solid var(--ln);cursor:pointer;padding:0;background:linear-gradient(135deg,var(--a) 0 55%,var(--b) 55% 100%)}'
+  +'#wallRow button[aria-pressed="true"]{outline:2px solid var(--ac,#8a5532);outline-offset:1px}';document.head.appendChild(css);
+ row.querySelectorAll('button').forEach(b=>b.onclick=()=>applyTheme(b.dataset.t));
+ let saved='plain';try{saved=localStorage.getItem('house-walls')||'plain';}catch(e){}applyTheme(saved);}
+window.__walls=applyTheme;
