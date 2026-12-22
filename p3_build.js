@@ -58,7 +58,7 @@ for(const r of ROOMS){if(!r.fl||r.fl==='terr')continue;const y=LVY[r.lv]+(r.id==
  for(const q of r.R)quad(gOf(r.lv),r.fl+'_o',[q[0],y,q[3]],[q[2],y,q[3]],[q[2],y,q[1]],[q[0],y,q[1]],WHITE);}
 const SL={f:'xXzZYy',fk:{Y:'marble',y:'ceil'}};
 const TS={f:'xXzZYy',fk:{Y:'terr',y:'ceil'},walk:1};
-bp('gfc','white',[1927,745,2678,1853],F1-.5,F1,{...SL,walk:1});bp('gfc','white',[1608,1439,1927,1853],F1-.5,F1,TS);   // open terrace where the first-floor washroom wasbp('gfc','white',[1927,192,2678,745],F1-.5,F1,{...SL,walk:1});
+bp('gfc','white',[1927,745,2678,1853],F1-.5,F1,{...SL,walk:1});bp('gfc','white',[1608,1439,1927,1853],F1-.5,F1,TS);bp('gfc','white',[1927,192,2678,745],F1-.5,F1,{...SL,walk:1});   // open terrace where the first-floor washroom was
 // jangla - a 5'-0" square opening in the first-floor terrace floor over the lounge (under the chajja), covered by a walk-on iron grille: light and air to the lounge below
 const JG=[1494,996,1722,1224];   // 5'-0" square, centred over the lounge
 for(const r of [[1255,745,1927,JG[1]],[1255,JG[3],1927,1439],[1255,JG[1],JG[0],JG[3]],[JG[2],JG[1],1927,JG[3]]])bp('gfc','white',r,F1-.5,F1,TS);
