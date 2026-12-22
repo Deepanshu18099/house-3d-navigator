@@ -50,3 +50,25 @@ function applyChk(id){const c=CHK[id]||CHK.black;CHK_ID=CHK[id]?id:'black';const
  row.querySelectorAll('button').forEach(b=>b.onclick=()=>applyChk(b.dataset.c));
  let saved='black';try{saved=localStorage.getItem('house-chaukhat')||'black';}catch(e){}applyChk(saved);}
 window.__chk=applyChk;
+
+// ---------- panels for every screen size: the lighting panel can always be closed and never covers the controls;
+// small screens get a fold-away options drawer, a compact room card and touch buttons for the keyboard actions
+const smallScreen=()=>innerWidth<=700||innerHeight<=500;
+function placeLab(){const L=$('lab');if(L.hidden)return;if(smallScreen()){L.style.top=L.style.right=L.style.maxHeight='';return;}
+ const mb=$('mapbox').getBoundingClientRect(),room=innerHeight-mb.bottom-80;
+ if(room>=360){L.style.top=(mb.bottom+8)+'px';L.style.right='12px';L.style.maxHeight=(room-8)+'px';}
+ else{L.style.top='12px';L.style.right=(innerWidth-mb.left+12)+'px';L.style.maxHeight=(innerHeight-100)+'px';}}
+function openLab(on){$('lab').hidden=!on;$('mLab').classList.toggle('on',on);$('mLab').setAttribute('aria-expanded',String(on));document.body.classList.toggle('labopen',on);placeLab();}
+$('mLab').onclick=()=>openLab($('lab').hidden);$('labX').onclick=()=>openLab(false);
+addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('lab').hidden)openLab(false);});
+addEventListener('resize',placeLab);if(window.ResizeObserver)new ResizeObserver(placeLab).observe($('mapbox'));
+{const det=document.createElement('details');det.id='opts';det.innerHTML='<summary>Colours &amp; options</summary>';
+ for(const id of ['wallRow','chkRow','curRow']){const el=$(id);if(el)det.appendChild(el);}
+ $('map').after(det);det.open=!smallScreen();det.addEventListener('toggle',placeLab);}
+{const c=$('card');if(smallScreen())c.classList.add('mini');c.addEventListener('click',()=>{if(smallScreen())c.classList.toggle('mini');});}
+if(matchMedia('(pointer:coarse)').matches){const tb=document.createElement('div');tb.id='tbar';
+ const key=(code,type)=>dispatchEvent(new KeyboardEvent(type,{code,key:code.slice(3).toLowerCase(),bubbles:true}));
+ const add=(label,code)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-label',label);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();key(code,'keydown');setTimeout(()=>key(code,'keyup'),80);});tb.appendChild(b);};
+ add('Lights','KeyE');if(DOORS.some(d=>d.manual))add('Door','KeyF');document.body.appendChild(tb);
+ setInterval(()=>{tb.style.display=$('jump').style.display==='none'?'none':'flex';},400);}
