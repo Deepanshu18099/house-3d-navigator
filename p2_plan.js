@@ -39,10 +39,11 @@ const SITE=[
 
 // ---------- walls
 const OPEN=[];
-const THM=THEME&&{rooms:THEME.rooms||{},acc:(THEME.accent||[]).map(([lv,r,h])=>[lv,FR(r),h])};
+// feature walls (darker shade in a colour theme): behind the lounge sofa, the beds, the drawing-room bed wall, the first-floor hall's north wall
+const ACCENT=[[0,[1880,780,1927,1439],'lounge'],[0,[641,1780,1345,1819],'drawing'],[0,[1961,225,2644,265],'master'],[1,[1961,225,2644,265],'master'],
+ [0,[1961,1308,2644,1348],'bed2'],[1,[1961,1308,2644,1348],'bed2'],[1,[1289,1400,1927,1439],'ffhall']].map(([lv,r,s])=>[lv,FR(r),s]);
 function faceMat(lv,x,z){const r=roomAt(lv,x,z);if(!r)return 'clad';
- if(THM&&r.wm==='paint'){for(const a of THM.acc)if(a[0]===lv&&x>=a[1][0]&&x<=a[1][2]&&z>=a[1][1]&&z<=a[1][3])return paintKey(a[2]);
-  const h=THM.rooms[r.id]||THM.rooms[r.id.replace('ff_','')]||THM.rooms.base;if(h)return paintKey(h);}
+ if(r.wm==='paint'){for(const a of ACCENT)if(a[0]===lv&&x>=a[1][0]&&x<=a[1][2]&&z>=a[1][1]&&z<=a[1][3])return slotKey('acc:'+a[2]);return slotKey(r.id.replace('ff_',''));}
  return r.wm;}
 function wallBox(g,lv,x1,y1,z1,x2,y2,z2,end){ // vertical faces get the finish of the room they face
  const cx=(x1+x2)/2,cz=(z1+z2)/2,e=.6;
