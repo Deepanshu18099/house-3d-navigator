@@ -72,3 +72,12 @@ if(matchMedia('(pointer:coarse)').matches){const tb=document.createElement('div'
   b.addEventListener('pointerdown',e=>{e.preventDefault();key(code,'keydown');setTimeout(()=>key(code,'keyup'),80);});tb.appendChild(b);};
  add('Lights','KeyE');if(DOORS.some(d=>d.manual))add('Door','KeyF');document.body.appendChild(tb);
  setInterval(()=>{tb.style.display=$('jump').style.display==='none'?'none':'flex';},400);}
+
+// ---------- hide / show the toolbar (button on the control box, or H)
+{const mb=$('mapbox'),inner=document.createElement('div');inner.className='inner';while(mb.firstChild)inner.appendChild(mb.firstChild);mb.appendChild(inner);
+ const hide=document.createElement('button');hide.id='hudHide';hide.textContent='–';hide.title='Hide the toolbar (H)';hide.setAttribute('aria-label','Hide the toolbar');mb.appendChild(hide);
+ const show=document.createElement('button');show.id='hudShow';show.className='pn';show.textContent='☰ Show toolbar';show.setAttribute('aria-label','Show the toolbar');document.body.appendChild(show);
+ const set=off=>{document.body.classList.toggle('nohud',off);if(!off)placeLab();};
+ hide.onclick=()=>set(true);show.onclick=()=>set(false);
+ addEventListener('keydown',e=>{if(e.code==='KeyH'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))set(!document.body.classList.contains('nohud'));});
+ window.__hud=set;}
