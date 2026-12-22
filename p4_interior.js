@@ -125,7 +125,7 @@ function womanFloor(g,hx,floor,hz,F,col){const K=figKit(g,hx,hz,F),seat=floor+.0
  // glass-doors: the passage part of this wall is gone; the TV sits on a wooden partition that runs on from the end of the drawing-room wall
  // (half the TV on the wall, half on the wooden extension), with an open display column at its free end, a floating shelf and a low console
  tvWall(g,y);
- sofa(g,y,[1790,1045,1927,1439],'W',C('#cbbfae'),1,0);womanSofa(g,X(1927)-1.1,y+1.5,Z(1165),'-x',y,(1927-1790)/S-1.1,C('#a8616c'));   // glass-doors: 5'-6" woman sitting on the sofa, facing the TVsofa(g,y,[1500,1310,1790,1439],'N',C('#cbbfae'),1,0);
+ sofa(g,y,[1790,1045,1927,1439],'W',C('#cbbfae'),1,0);womanSofa(g,X(1927)-1.1,y+1.5,Z(1165),'-x',y,(1927-1790)/S-1.1,C('#a8616c'));sofa(g,y,[1500,1310,1790,1439],'N',C('#cbbfae'),1,0);   // glass-doors: 5'-6" woman sitting on the sofa, facing the TV
  box(g,'fabric',X(1790),y+1.1,Z(1439)-.75,SX3-.75,y+2.75,Z(1439),{col:C('#cbbfae')});
  table(g,y,[1630,1080,1720,1250],1.35);rug(g,y,[1420,1030,1780,1330],C('#e2d8c8'));
 art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
@@ -141,7 +141,7 @@ art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
  // glass-doors: fridge in the north-east corner, sink beside it under the east window, hob + chimney on the south wall beside the small window, cabinets everywhere else
  box(g,'tileW',KX,y+2.92,KZ,X(1100),y+4.6,KZ+.04,{col:C('#c9d3c6')});box(g,'tileW',X(1224),y+2.92,KZ,X(1255),y+4.6,KZ+.04,{col:C('#c9d3c6')});box(g,'tileW',KX,y+2.92,KZ,KX+.04,y+4.6,Z(500),{col:C('#c9d3c6')});
  box(g,'lac',KX,y+4.6,KZ,X(978),y+7.2,KZ+1.15,{col:up});box(g,'lac',KX,y+4.6,KZ+2,KX+1.15,y+7.2,Z(500),{col:up});box(g,'lac',KX,y+6.1,Z(700),KX+2.35,y+7.2,Z(790),{col:up});
- box(g,'screen',X(990),y+2.92,KZ+.3,X(1080),y+2.96,KZ+1.75);womanStand(g,X(1035),y,KZ+2.6,'-z',C('#5f8a87'));   // glass-doors: 5'-6" woman at the hob, for scalebox(g,'steel',X(985),y+5.7,KZ,X(1085),y+6.3,KZ+1.7);box(g,'steel',X(1011),y+6.3,KZ,X(1059),y+10,KZ+.9);
+ box(g,'screen',X(990),y+2.92,KZ+.3,X(1080),y+2.96,KZ+1.75);womanStand(g,X(1035),y,KZ+2.6,'-z',C('#5f8a87'));box(g,'steel',X(985),y+5.7,KZ,X(1085),y+6.3,KZ+1.7);box(g,'steel',X(1011),y+6.3,KZ,X(1059),y+10,KZ+.9);   // glass-doors: 5'-6" woman at the hob, for scale
  box(g,'steel',KX+.35,y+2.6,Z(548),KX+1.7,y+2.94,Z(653));box(g,'chrome',KX+.22,y+2.92,Z(597),KX+.34,y+3.9,Z(603));box(g,'chrome',KX+.22,y+3.78,Z(597),KX+.8,y+3.88,Z(603));
  {const fx=X(854),fX=X(960),z1=Z(700),z2=Z(790);   // glass-doors: double-door fridge (~340 L): 2'-0" wide, 2'-4" deep, 5'-9" tall, freezer on top, air gap at the back
   box(g,'steel',fx,y,z1,fX,y+5.75,z2,{solid:1});box(g,'metal',fX,y+3.86,z1+.03,fX+.01,y+3.92,z2-.03);box(g,'metal',fX,y,z1+.05,fX+.01,y+.25,z2-.05);
