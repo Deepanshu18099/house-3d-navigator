@@ -90,6 +90,18 @@ kbd{font:600 12px Manrope,sans-serif;border:1px solid var(--ln);border-bottom-wi
 #tape{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);padding:7px 14px;border-radius:20px;z-index:8;font-weight:700;white-space:nowrap}
 #toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:6px 14px;border-radius:20px;z-index:8;opacity:0;transition:opacity .3s;pointer-events:none;font-weight:600}
 @media (max-width:700px){#mapbox{width:170px}.seg button{font-size:11.5px;padding:4px 2px}#card{width:min(250px,calc(100vw - 200px));padding:9px 11px}#card h2{font-size:18px}#hint{display:none}}
+/* lighting panel: close button; placed by script on desktop, a sheet on small screens */
+#lab .lsp{flex:1}#lab .lx{border:1px solid var(--ln);background:transparent;color:inherit;border-radius:8px;width:30px;height:30px;font-size:20px;line-height:1;cursor:pointer;flex:none}
+#lab .lx:hover{border-color:var(--ac)}
+#opts summary{cursor:pointer;font-size:12.5px;font-weight:700;margin-top:6px;list-style-position:inside}
+#mapbox{max-height:calc(100vh - 24px);overflow:auto}
+#tbar{position:fixed;right:22px;bottom:182px;display:none;flex-direction:column;gap:10px;z-index:6}
+#tbar button{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.65);color:#fff;font-weight:800;font-size:13px;touch-action:none;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+#card.mini #rinfo,#card.mini #rarea{display:none}#card.mini h2::after{content:' ▸';font-size:.7em;opacity:.55}
+@media (max-width:700px),(max-height:500px){#lab{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:58vh;z-index:9;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+ body.labopen #joy,body.labopen #jump,body.labopen #tbar{display:none!important}}
+@media (max-height:500px){#mapbox{top:8px;right:8px;width:200px;max-height:calc(100vh - 16px)}#card{top:8px;left:8px;width:min(280px,calc(100vw - 240px));padding:8px 11px}#card h2{font-size:17px}
+ #lab{left:8px;right:auto;top:8px;bottom:8px;width:min(340px,48vw);max-height:none}body.labopen #card{display:none}#joy{bottom:64px}#jump{bottom:70px}#tbar{bottom:154px}}
 </style>
 <div id="labels"></div>
 <section id="card" class="pn"><span class="lv" id="rlv">Outside</span><h2 id="rname">Street</h2><p id="rsize"></p><p id="rarea"></p><ul id="rinfo"></ul></section>
@@ -100,7 +112,7 @@ kbd{font:600 12px Manrope,sans-serif;border:1px solid var(--ln);border-bottom-wi
 <div class="seg" id="cut"><button data-c="all" class="on">Whole</button><button data-c="ff">1st floor</button><button data-c="gf">Ground</button></div>
 </section>
 <section id="lab" class="pn" hidden>
-<div class="lrow"><b>Lighting lab</b><label class="chk"><input type="checkbox" id="labOn"> Realistic</label></div>
+<div class="lrow"><b>Lighting lab</b><span class="lsp"></span><label class="chk"><input type="checkbox" id="labOn"> Realistic</label><button id="labX" class="lx" aria-label="Close the lighting panel" title="Close (Esc)">×</button></div>
 <label class="chk"><input type="checkbox" id="prbOn" checked> Reflections &amp; bounce light (room probe)</label>
 <label class="lfield">Time <output id="tVal">10:00</output><input type="range" id="tHour" min="5" max="22" step="0.25" value="10"></label>
 <div class="lrow2"><label class="lfield">Month<select id="tMon"></select></label><label class="lfield">Sky<select id="tSky"><option value="clear">Clear</option><option value="hazy">Hazy</option><option value="overcast">Overcast</option></select></label></div>

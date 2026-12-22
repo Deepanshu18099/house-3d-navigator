@@ -224,7 +224,8 @@ const css=document.createElement('style');css.textContent=`
 #plan2d .sp{flex:1}
 #plC{flex:1;width:100%;min-height:0;display:block;cursor:grab;touch-action:none}
 #plC.drag{cursor:grabbing}
-#plHelp{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:12.5px;padding:4px 12px;border-radius:20px;pointer-events:none}
+#plHelp{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:12.5px;padding:4px 12px;border-radius:20px;pointer-events:none;max-width:calc(100vw - 24px);text-align:center}
+@media (max-width:700px),(max-height:500px){#plan2d header{gap:6px;padding:6px 8px}#plan2d header>b{display:none}#plan2d header .lb{padding:5px 9px;font-size:13px}#plan2d header .seg button{padding:4px 8px;font-size:12.5px}#plan2d header label{font-size:12.5px}}
 #plPrint{display:none}
 @media print{body>*{display:none!important}body>#plPrint{display:block!important}#plPrint img{width:100%;height:auto}@page{margin:8mm}}`;
 document.head.appendChild(css);
@@ -232,7 +233,7 @@ const ov=document.createElement('div');ov.id='plan2d';ov.hidden=true;ov.setAttri
 ov.innerHTML=`<header><b>2D plans</b><div class="seg" id="plTabs"><button data-s="0">Ground floor</button><button data-s="1">First floor</button><button data-s="s">Site</button></div>
 <label><input type="checkbox" id="plF" checked> Furniture</label><label><input type="checkbox" id="plD" checked> Dimensions</label><span class="sp"></span>
 <button class="lb" id="plFit">Fit</button><button class="lb" id="plPng">Download PNG</button><button class="lb" id="plPrintB">Print / PDF</button><button class="lb" id="plX">Close</button></header>
-<canvas id="plC" aria-label="2D plan drawing"></canvas><div id="plHelp" class="pn">Scroll to zoom · drag to move · double-click to fit · P or Esc to close</div>`;
+<canvas id="plC" aria-label="2D plan drawing"></canvas><div id="plHelp" class="pn">${matchMedia('(pointer:coarse)').matches?'Pinch to zoom · drag to move · double-tap to fit':'Scroll to zoom · drag to move · double-click to fit · P or Esc to close'}</div>`;
 document.body.appendChild(ov);
 const pp=document.createElement('div');pp.id='plPrint';document.body.appendChild(pp);
 const btn=document.createElement('button');btn.id='planBtn';btn.className='lb';btn.textContent='2D plans (P)';$('map').after(btn);
@@ -252,9 +253,15 @@ $('plPrintB').onclick=()=>{pp.innerHTML='';const im=new Image();im.alt=TITLE[cur
 addEventListener('resize',()=>{if(!ov.hidden){view=null;req();}});
 cv.addEventListener('wheel',e=>{e.preventDefault();if(!view)return;const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,f=Math.exp(-e.deltaY*.0015);
  const nk=Math.min(400,Math.max(2,view.k*f)),q=nk/view.k;view={k:nk,ox:mx-(mx-view.ox)*q,oy:my-(my-view.oy)*q};req();},{passive:false});
-let pd=null;cv.addEventListener('pointerdown',e=>{pd={x:e.clientX,y:e.clientY,ox:view.ox,oy:view.oy};cv.setPointerCapture(e.pointerId);cv.classList.add('drag');});
-cv.addEventListener('pointermove',e=>{if(!pd)return;view={...view,ox:pd.ox+e.clientX-pd.x,oy:pd.oy+e.clientY-pd.y};req();});
-const up=()=>{pd=null;cv.classList.remove('drag');};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+// drag to move with one finger or the mouse; pinch with two fingers to zoom
+let pd=null;const pts=new Map();let pinch=null;
+const mid=()=>{const p=[...pts.values()],r=cv.getBoundingClientRect();return {x:(p[0].x+p[1].x)/2-r.left,y:(p[0].y+p[1].y)/2-r.top,d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)};};
+cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.setPointerCapture(e.pointerId);cv.classList.add('drag');
+ if(pts.size===2){pd=null;pinch={...mid(),k:view.k,ox:view.ox,oy:view.oy};}else if(pts.size===1)pd={x:e.clientX,y:e.clientY,ox:view.ox,oy:view.oy};});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&pts.size===2){const m=mid(),nk=Math.min(400,Math.max(2,pinch.k*m.d/pinch.d)),q=nk/pinch.k;view={k:nk,ox:m.x-(pinch.x-pinch.ox)*q,oy:m.y-(pinch.y-pinch.oy)*q};req();}
+ else if(pd){view={...view,ox:pd.ox+e.clientX-pd.x,oy:pd.oy+e.clientY-pd.y};req();}});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size){pd=null;cv.classList.remove('drag');}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('dblclick',()=>{view=null;req();});
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  if(!ov.hidden){if(e.code==='Escape'||e.code==='KeyP')close();else if(e.code==='Digit1')show(0);else if(e.code==='Digit2')show(1);else if(e.code==='Digit3')show('s');e.stopPropagation();return;}

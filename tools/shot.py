@@ -5,7 +5,8 @@ shots=json.loads(sys.argv[1]) if len(sys.argv)>1 else []
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',headless=True,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    pg=await b.new_page(viewport={'width':int(__import__('os').environ.get('VW','1280')),'height':int(__import__('os').environ.get('VH','760'))})
+    _e=__import__('os').environ;_m=_e.get('MOBILE')=='1'
+    pg=await b.new_page(viewport={'width':int(_e.get('VW','1280')),'height':int(_e.get('VH','760'))},has_touch=_m,is_mobile=_m,device_scale_factor=2 if _m else 1)
     logs=[]
     pg.on('console',lambda m: logs.append(m.type+': '+m.text))
     pg.on('pageerror',lambda e: logs.append('PAGEERROR: '+str(e)))
