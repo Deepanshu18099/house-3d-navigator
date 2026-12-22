@@ -1,0 +1,38 @@
+# Builds every design branch into one site (branch tree + one page per branch) and publishes it to the gh-pages branch.
+# Runs on a push to any branch, so the site always shows every branch's latest version.
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches-ignore: [gh-pages]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Local branch for every design branch
+        run: |
+          cur=$(git branch --show-current)
+          for r in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin); do
+            b=${r#origin/}
+            case "$b" in HEAD|origin|gh-pages|"$cur") continue;; esac
+            git branch -f "$b" "$r"
+          done
+          git branch | cat
+      - name: Build every branch
+        run: python3 release.py
+      - name: Publish dist/ to gh-pages
+        run: |
+          cd dist
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Site built from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
