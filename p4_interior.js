@@ -179,7 +179,7 @@ function wing(lv){const g=gOf(lv),y=LVY[lv];
 wing(0);wing(1);
 // first floor: bedroom washroom, open terrace, balcony
 {const g='ff',y=F1;
- wc(g,y,[1865,1715,1925,1819],'N');vanity(g,y,[1745,1770,1840,1819],'N');screenG(g,y,X(1780),Z(1456),X(1780)+.04,Z(1600));head(g,y,X(1700),Z(1520));
+ // no first-floor washroom for the secondary bedroom on this branch
  // terrace plants (no pergola sit-out on this branch)
  const gc='gfc';
  for(const [x,z] of [[700,1300],[700,1500],[700,1700],[1100,1780],[900,1780],[500,500],[500,800],[960,90],[1150,90],[1300,1800],[1580,1800],[1300,830]])plant(gc,X(x),F1,Z(z),1);

@@ -37,8 +37,9 @@ for(const o of OPEN){const t=o.s.t,[ra,rb]=sideRooms(o);const extNeg=!ra||ra.out
   if(extNeg)frameRing(o,fT1-.12,fT1,.42,'gran');if(extPos)frameRing(o,fT2,fT2+.12,.42,'gran');
   const inside=extNeg?rb:ra,iT=extNeg?fT2:fT1,s=extNeg?1:-1;
   if(inside){along(o,o.A-.1,o.B+.1,iT,iT+s*.18,y1-.08,y1,'white');
-   if(inside.curt){const cy=o.y0;for(const [p,q] of [[o.A-1.3,o.A+.2],[o.B-.2,o.B+1.3]])along(o,p,q,iT+s*.25,iT+s*.45,cy+.15,cy+9.3,'curtain',C('#d9cdb8'));
-    along(o,o.A-1.5,o.B+1.5,iT+s*.3,iT+s*.36,cy+9.35,cy+9.45,'metal');}}}
+   if(inside.curt){const cy=o.y0,q0=inside.R[0],lo=o.hz?q0[0]:q0[1],hi=o.hz?q0[2]:q0[3];   // curtains stay inside their room
+    for(let [p,q] of [[o.A-1.3,o.A+.2],[o.B-.2,o.B+1.3]]){p=Math.max(p,lo+.05);q=Math.min(q,hi-.05);if(q>p)along(o,p,q,iT+s*.25,iT+s*.45,cy+.15,cy+9.3,'curtain',C('#d9cdb8'));}
+    along(o,Math.max(o.A-1.5,lo+.05),Math.min(o.B+1.5,hi-.05),iT+s*.3,iT+s*.36,cy+9.35,cy+9.45,'metal');}}}
  else if(t==='d'){const len=o.B-o.A-.1,dir=o.s.h==='a'?1:-1,hinge=o.s.h==='a'?o.A+.05:o.B-.05;addDoor(o,hinge,len,dir,o.s.sw);
   chaukhat(o);}
  else if(t==='md'||t==='fd'){const half=(o.B-o.A)/2-.05,glass=t==='fd',sw=glass?1:1;addDoor(o,o.A+.05,half,1,sw,glass);addDoor(o,o.B-.05,half,-1,sw,glass);
@@ -57,7 +58,7 @@ for(const r of ROOMS){if(!r.fl||r.fl==='terr')continue;const y=LVY[r.lv]+(r.id==
  for(const q of r.R)quad(gOf(r.lv),r.fl+'_o',[q[0],y,q[3]],[q[2],y,q[3]],[q[2],y,q[1]],[q[0],y,q[1]],WHITE);}
 const SL={f:'xXzZYy',fk:{Y:'marble',y:'ceil'}};
 const TS={f:'xXzZYy',fk:{Y:'terr',y:'ceil'},walk:1};
-bp('gfc','white',[1927,745,2678,1853],F1-.5,F1,{...SL,walk:1});bp('gfc','white',[1608,1439,1927,1853],F1-.5,F1,{...SL,walk:1});bp('gfc','white',[1927,192,2678,745],F1-.5,F1,{...SL,walk:1});
+bp('gfc','white',[1927,745,2678,1853],F1-.5,F1,{...SL,walk:1});bp('gfc','white',[1608,1439,1927,1853],F1-.5,F1,TS);   // open terrace where the first-floor washroom wasbp('gfc','white',[1927,192,2678,745],F1-.5,F1,{...SL,walk:1});
 // jangla - a 5'-0" square opening in the first-floor terrace floor over the lounge (under the chajja), covered by a walk-on iron grille: light and air to the lounge below
 const JG=[1494,996,1722,1224];   // 5'-0" square, centred over the lounge
 for(const r of [[1255,745,1927,JG[1]],[1255,JG[3],1927,1439],[1255,JG[1],JG[0],JG[3]],[JG[2],JG[1],1927,JG[3]]])bp('gfc','white',r,F1-.5,F1,TS);
@@ -70,7 +71,7 @@ bp('gfc','white',[1255,1439,1608,1853],F1-.5,F1,TS);
 bp('gfc','white',[811,192,1255,812],F1-.5,F1,TS);bp('gfc','white',[805,812,1255,1193],F1-.5,F1,TS);bp('gfc','white',[608,1193,1255,1853],F1-.5,F1,TS);
 bp('gfc','white',[811,50,1255,192],F1-.5,F1,{...TS,fk:{Y:'terr',y:'woodP'}});bp('gfc','white',[440,365,811,1235],F1-.5,F1,{...TS,fk:{Y:'terr',y:'woodP'}});
 bp('gfc','white',[1927,30,2678,192],F1-.5,F1,{f:'xXzZYy',fk:{Y:'oak',y:'woodP'},walk:1});
-for(const r of [[1255,192,2678,385],[1255,385,1450,780],[1450,745,1927,780],[1765,385,2678,745],[1927,745,2678,1853],[1608,1439,1927,1853]])bp('roof','white',r,ROOF-.5,ROOF,{f:'xXzZYy',fk:{Y:'terr',y:'ceil'}});
+for(const r of [[1255,192,2678,385],[1255,385,1450,780],[1450,745,1927,780],[1765,385,2678,745],[1927,745,2678,1853]])bp('roof','white',r,ROOF-.5,ROOF,{f:'xXzZYy',fk:{Y:'terr',y:'ceil'}});
 // glass-doors: no skylight - the roof over the stairwell is solid
 const NO_SKYLIGHT=true;bp('roof','white',[1450,385,1765,745],ROOF-.5,ROOF,{f:'xXzZYy',fk:{Y:'terr',y:'ceil'}});
 // railing: axis-aligned line, black bars
@@ -92,8 +93,8 @@ function parapetC(g,r,y0,h,rh,c0,c1){FURN.push({lv:FL(y0),r:FR(r),k:'parapet'});
  if(a>A)cornerBlock(g,seg(A,a),y0+h+.2,top);if(b<B)cornerBlock(g,seg(b,B),y0+h+.2,top);
  if(b>a)hz?rail(g,1,X(a),X(b),Z((r[1]+r[3])/2),y0+h+.2,rh):rail(g,0,Z(a),Z(b),X((r[0]+r[2])/2),y0+h+.2,rh);}
 // [rect, block at start, block at end]
-[[[811,50,1255,72],1,1],[[811,50,833,365],1,1],[[440,365,811,387],1,1],[[440,365,462,1235],1,1],[[440,1213,608,1235],1,1],[[608,1235,630,1853],1,1],[[608,1831,1255,1853],1,0],[[1255,1831,1608,1853],0,1]].forEach(([r,c0,c1])=>parapetC('gfc',r,F1,1,2.3,c0,c1));
-[[1255,192,2678,215],[2655,192,2678,1853],[1608,1830,2678,1853],[1608,1439,1631,1853],[1255,192,1278,780]].forEach(r=>parapet('roof',r,ROOF,2.3,0));
+[[[811,50,1255,72],1,1],[[811,50,833,365],1,1],[[440,365,811,387],1,1],[[440,365,462,1235],1,1],[[440,1213,608,1235],1,1],[[608,1235,630,1853],1,1],[[608,1831,1255,1853],1,0],[[1255,1831,1944,1853],0,1]].forEach(([r,c0,c1])=>parapetC('gfc',r,F1,1,2.3,c0,c1));
+[[1255,192,2678,215],[2655,192,2678,1853],[1944,1830,2678,1853],[1927,1439,1950,1853],[1255,192,1278,780]].forEach(r=>parapet('roof',r,ROOF,2.3,0));
 // chajja: roof canopy over the open first-floor area, same footprint as the hall below
 bp('roof','white',[1255,780,1927,1439],ROOF-.5,ROOF,{f:'xXzZYy',fk:{Y:'terr',y:'woodP'}});
 for(const r of [[1245,770,1255,1449],[1245,1439,1608,1449]]){bp('roof','grey',r,ROOF-1.3,ROOF+.9);bp('roof','white',r,ROOF-1.6,ROOF-1.3);}
