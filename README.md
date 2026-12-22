@@ -4,6 +4,10 @@ A walkable 3D model of a two-storey house in Haryana (45'-6" × 36'-6" plot-faci
 
 Design variants live as **git branches**. One page (`dist/index.html`) shows a branch tree at the top and loads any branch.
 
+## Live site
+
+Every push to any branch rebuilds the whole site with GitHub Actions (`.github/workflows/pages.yml`) and publishes it to the `gh-pages` branch, served by GitHub Pages at https://deepanshu18099.github.io/house-3d-navigator/.
+
 ## Run it
 
 ```bash

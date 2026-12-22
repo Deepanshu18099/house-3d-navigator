@@ -13,6 +13,8 @@ shutil.rmtree(DIST, ignore_errors=True)
 os.makedirs(os.path.join(DIST, 'branches'))
 meta = []
 for b in git('for-each-ref', '--format=%(refname:short)', 'refs/heads').split():
+    if b == 'gh-pages' or not git('ls-tree', '--name-only', b, 'branch.json'):
+        continue   # the published site, or any branch that is not a design variant
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', b):
         raise SystemExit(f'branch name {b!r}: use lowercase letters, digits and hyphens')
     tmp = tempfile.mkdtemp()
