@@ -71,8 +71,10 @@ art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
 }
 // lobby + bedroom wing (identical on both floors)
 function wing(lv){const g=gOf(lv),y=LVY[lv];
- bed(g,y,[2220,228,2496,544],'S',C('#d9d2c5'),C('#8a6e58'));side(g,y,[2150,240,2215,300]);side(g,y,[2500,240,2565,300]);
- wardrobe(g,y,[2370,784,2644,879],'N',C('#cdb79c'));table(g,y,[1965,320,2045,520],2.5);rug(g,y,[2160,380,2560,700],C('#cfc3b1'));
+ // glass-doors: master bed head-to-west, TV on the east wall in front of it
+ bed(g,y,[2328,300,2644,576],'W',C('#d9d2c5'),C('#8a6e58'));side(g,y,[2582,228,2640,282]);side(g,y,[2582,594,2640,640]);
+ wardrobe(g,y,[2370,784,2644,879],'N',C('#cdb79c'));bp(g,'wood',[1961,330,2026,560],y+.6,y+1.7,{solid:1});tv(g,y,[1961,330,2007,560],'E');FURN.push({lv,k:'box',r:FR([1961,330,2026,560]),t:'T.V. UNIT'});
+ rug(g,y,[2180,300,2560,580],C('#cfc3b1'));
  // dressing area on the north wall of the dress (in place of its wardrobe), beside the washroom door
  {const zw=Z(1096),xa=X(2185),xb=X(2330);box(g,'wood',xa,y+2.3,zw-1.5,xb,y+2.45,zw,{solid:1});
   box(g,'wood',xa,y+.35,zw-1.5,xa+.95,y+2.3,zw,{solid:1});box(g,'wood',xb-.95,y+.35,zw-1.5,xb,y+2.3,zw,{solid:1});

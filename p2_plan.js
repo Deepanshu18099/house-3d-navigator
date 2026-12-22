@@ -12,7 +12,7 @@ const ROOMS=[
  {id:'drawing',lv:0,r:[[641,1228,1255,1819]],n:'Drawing / guest room',sz:`13'-0" × 13'-6"`,curt:1,d:[`Single guest bed 3'-0" × 6'-3" with side table`,`5'-6" window (east), 5'-6" window (north)`,`3'-6" doors from the verandah and passage`,`Wardrobe 2'-0" × 5'-1½" in the north-east corner`,'Straight west wall (the old alcove now belongs to the washroom)','3-seater sofa, centre table, TV unit']},
  {id:'atrium',lv:0,r:[[1289,225,1927,780]],n:'Stair hall (double height)',sz:`14'-0" × 12'-1½"`,d:['Branch mirror-stairs: the U-stair is reversed','Starts at the lounge line on the west side with the long flight (21 risers of 6")','Arrives over the short flight on the kitchen (east) side, onto a first-floor gallery that opens into the first-floor hall','Kitchen opening stays fully open','Solid roof (no skylight); the two tall south windows have roller curtains that come down from the top','Under-stair unit: tall louvered wardrobe, drawers, washer bay, open shelves, sloped cupboards']},
  {id:'lounge',lv:0,r:[[1289,780,1927,1439]],n:'Lounge',sz:`14'-6" × 14'-0"`,d:[`Jangla in the middle of the ceiling: a 5'-0" × 5'-0" opening with iron rods, to the first-floor hall`,'Marked Dining/Lounge on the drawing','Wall-mounted TV (no cabinet or side table, to keep the washroom door clear), L-shaped sofa, coffee table',`4'-0" opening to the foyer, 5'-0" to the lobby`,`3'-0" door to the common washroom in the corner by the TV wall`]},
- {id:'master',lv:0,r:[[1961,225,2644,784]],n:'Master bedroom',sz:`12'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`7'-6" window (west), 3'-10" window (south)`,`Wardrobe 6'-0" × 2'-0"`,'Open to the dress and washroom']},
+ {id:'master',lv:0,r:[[1961,225,2644,784]],n:'Master bedroom',sz:`12'-3" × 15'-0"`,fl:'woodF',curt:1,d:['Bed faces east: head on the west wall, TV on the east wall in front of it',`3'-0" window (west) beside the wardrobe, 3'-10" window (south)`,`Wardrobe 6'-0" × 2'-0"`,'Open to the dress and washroom']},
  {id:'bed2',lv:0,r:[[1961,1308,2644,1819]],n:'Bedroom',sz:`11'-3" × 15'-0"`,fl:'woodF',curt:1,d:[`4'-0" window (west), 6'-3" window (north, over the desk)`,`Wardrobe 2'-0" × 6'-10½"`,'Attached washroom, study desk']},
  {id:'verandah',lv:0,r:[[452,379,811,1193],[452,1193,608,1223]],n:'Verandah',sz:`18'-0" × 8'-0"`,fl:'granG',wm:'clad',out:1,d:['Entry steps on the east side, from the main entry way','Porch roof on three columns',`4'-0" main double door, 3'-6" door to the drawing room`]},
  // first floor
@@ -65,7 +65,8 @@ const W0=[
  [[811,192,1255,225],[{a:1005,b:1230,t:'w'}]],   // glass-doors: wider kitchen window
  [[1255,192,1961,225],[{a:1462,b:1573,t:'tall',sill:7.5,head:99},{a:1642,b:1756,t:'tall',sill:7.5,head:99}]],
  [[1961,192,2678,225],[{a:1965,b:2140,t:'w'}]],
- [[2644,225,2678,1819],[{a:280,b:620,t:'w'},{a:1110,b:1245,t:'v'},{a:1308,b:1489,t:'w'}]],
+ [[2644,225,2678,1819],[{a:645,b:780,t:'w'},   // glass-doors: master west window 3'-0", moved beside the wardrobe so the bed can sit head-to-west
+  {a:1110,b:1245,t:'v'},{a:1308,b:1489,t:'w'}]],
  [[608,1819,2678,1853],[{a:750,b:1000,t:'w'},{a:1397,b:1486,t:'v'},{a:1768,b:1858,t:'v'},{a:1975,b:2260,t:'w'}]],
  [[608,1228,641,1819],[{a:1320,b:1570,t:'w'}]],   // shortened for the wardrobe in the north-east corner
  [[608,1193,1097,1228],[{a:641,b:800,t:'d',h:'a',sw:1}]],
