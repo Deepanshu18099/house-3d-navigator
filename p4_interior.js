@@ -41,7 +41,7 @@ function shelfUnit(g,y,r,face,h){FURN.push({lv:FL(y),r:FR(r),k:'shelf',face});co
  sofa(g,y,[1790,1045,1927,1439],'W',C('#cbbfae'),1,0);sofa(g,y,[1500,1310,1790,1439],'N',C('#cbbfae'),1,0);
  box(g,'fabric',X(1790),y+1.1,Z(1439)-.75,SX3-.75,y+2.75,Z(1439),{col:C('#cbbfae')});
  table(g,y,[1630,1080,1720,1250],1.35);side(g,y,[1440,1344,1496,1396]);rug(g,y,[1420,1030,1780,1330],C('#e2d8c8'));
- plant(g,X(1330),y,Z(1400),1.1);art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
+art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
  // atrium: pendant cluster under the skylight
  {const pm2=PEND;
   for(let i=0;i<7;i++){const a=i*0.9,x=X(1607)+Math.cos(a)*1.4*(i%3?1:.3),z=Z(565)+Math.sin(a)*1.4*(i%3?1:.3),yy=F0+9.5+i*1.25;

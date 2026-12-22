@@ -66,7 +66,7 @@ function drawMap(){const v=mapView(),{l,b,sc,ox,oy}=v,tx=x=>ox+(x-b[0])*sc,tz=z=
  const rooms=l==='s'?ROOMS.filter(r=>r.lv===0):ROOMS.filter(r=>r.lv===l);
  for(const r of rooms){MX.fillStyle=/wash/.test(r.id)?RC.wash:/bed|master|dress/.test(r.id)?RC.bed:r.out?RC.out:RC.def;if(dark)MX.globalAlpha=.25;for(const q of r.R)MX.fillRect(tx(q[0]),tz(q[1]),(q[2]-q[0])*sc,(q[3]-q[1])*sc);MX.globalAlpha=1;}
  if(l!=='s'){MX.fillStyle=dark?'#ccc':'#3a3632';MX.font=`600 ${Math.max(10,sc*.8)}px Manrope,sans-serif`;MX.textAlign='center';
-  for(const r of rooms){if(r.id==='vest'||r.id==='void')continue;const q=r.R[0];MX.fillText(r.n.replace(' (bedroom)','').replace('Common ','').replace('Stair hall (double height)','Stairs'),tx((q[0]+q[2])/2),tz((q[1]+q[3])/2)+4);}}
+  for(const r of rooms){if(r.id==='void')continue;const q=r.R[0];MX.fillText(r.n.replace(' (bedroom)','').replace('Common ','').replace('Stair hall (double height)','Stairs'),tx((q[0]+q[2])/2),tz((q[1]+q[3])/2)+4);}}
  for(const w of (l==='s'?[...WALL2D.s,...WALL2D[0]]:WALL2D[l])){MX.fillStyle=w.k==='s'?(dark?'#7aa':'#6d98a6'):(dark?'#ddd':'#2b2724');const q=w.r;MX.fillRect(tx(q[0]),tz(q[1]),Math.max(1,(q[2]-q[0])*sc),Math.max(1,(q[3]-q[1])*sc));}
  if(l===0||l==='s'){MX.strokeStyle='#8a5130';MX.lineWidth=1;for(const s of ST){MX.strokeRect(tx(s.x1),tz(s.z1),(s.x2-s.x1)*sc,(s.z2-s.z1)*sc);}}
  MX.save();MX.translate(MC.width-22,MC.height-30);MX.fillStyle=dark?'#ddd':'#2b2724';MX.beginPath();MX.moveTo(0,14);MX.lineTo(-7,-4);MX.lineTo(7,-4);MX.fill();MX.font='800 13px Manrope,sans-serif';MX.textAlign='center';MX.fillText('N',0,-10);MX.restore();
