@@ -164,3 +164,18 @@ $('prbOn').onchange=e=>setProbe(e.target.checked);
 const meterRT=new THREE.WebGLRenderTarget(48,27,{type:THREE.FloatType}),meterBuf=new Float32Array(48*27*4);
 function meter(){try{renderer.setRenderTarget(meterRT);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.readRenderTargetPixels(meterRT,0,0,48,27,meterBuf);}catch(e){renderer.setRenderTarget(null);return LT.meter||.2;}
  let s=0;for(let i=0;i<meterBuf.length;i+=4)s+=Math.log(.2126*meterBuf[i]+.7152*meterBuf[i+1]+.0722*meterBuf[i+2]+1e-4);return Math.exp(s/(meterBuf.length/4));}
+// ---------- glass-doors: roller curtains on the two tall stair windows (front), lowered from the top
+{const CM=new THREE.MeshStandardMaterial({color:0xe6dccb,roughness:.92,side:THREE.DoubleSide}),RM=new THREE.MeshStandardMaterial({color:0x2a2b2e,metalness:.5,roughness:.4});
+ const zc=Z(208)+.22,head=F1+9,low=F0+7.52,top=head-.42,CUR=[];   // inside the window reveal, between the glass and the inner face of the wall
+ for(const [a,b] of [[1462,1573],[1642,1756]]){const x1=X(a)+.03,x2=X(b)-.03,cx=(x1+x2)/2;
+  const cas=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,.42,.26),RM);cas.position.set(cx,head-.21,zc);cas.castShadow=true;GROUPS.ff.add(cas);
+  const g=new THREE.BoxGeometry(x2-x1,1,.03);g.translate(0,-.5,0);const m=new THREE.Mesh(g,CM);m.position.set(cx,top,zc);m.castShadow=true;m.receiveShadow=true;GROUPS.ff.add(m);
+  const bar=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,.1,.07),RM);bar.castShadow=true;GROUPS.ff.add(bar);CUR.push({m,bar,cx});}
+ const atW=LR.find(r=>r.id==='atrium').win.slice(-2);atW.forEach(w=>w.A0=w.A);
+ const setCur=v=>{const h=Math.max(.02,(top-low)*v);for(const c of CUR){c.m.scale.y=h;c.m.visible=v>0;c.bar.position.set(c.cx,top-h-.05,zc);c.bar.visible=v>0;}
+  atW.forEach(w=>w.A=w.A0*(1-.9*v));renderer.shadowMap.needsUpdate=true;PRB.dirty=true;dirty=true;};
+ const row=document.createElement('label');row.id='curRow';
+ row.innerHTML='Stair-window curtains <output id="curVal">Open</output><input type="range" id="curIn" min="0" max="100" step="5" value="0">';$('map').after(row);
+ const css=document.createElement('style');css.textContent='#curRow{display:grid;grid-template-columns:1fr auto;gap:2px 6px;margin-top:6px;font-size:12.5px;font-weight:600}#curRow input{grid-column:1/3;width:100%}';document.head.appendChild(css);
+ $('curIn').oninput=e=>{const v=+e.target.value/100;$('curVal').textContent=v?Math.round(v*100)+'% down':'Open';setCur(v);};setCur(0);
+ window.__curtains=v=>{$('curIn').value=v*100;$('curIn').oninput({target:$('curIn')});};}

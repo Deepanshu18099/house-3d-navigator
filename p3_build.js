@@ -63,8 +63,8 @@ bp('gfc','white',[811,192,1255,812],F1-.5,F1,TS);bp('gfc','white',[805,812,1255,
 bp('gfc','white',[811,50,1255,192],F1-.5,F1,{...TS,fk:{Y:'terr',y:'woodP'}});bp('gfc','white',[440,365,811,1235],F1-.5,F1,{...TS,fk:{Y:'terr',y:'woodP'}});
 bp('gfc','white',[1927,30,2678,192],F1-.5,F1,{f:'xXzZYy',fk:{Y:'oak',y:'woodP'},walk:1});
 for(const r of [[1255,192,2678,385],[1255,385,1450,780],[1450,745,1927,780],[1765,385,2678,745],[1927,745,2678,1853],[1608,1439,1927,1853]])bp('roof','white',r,ROOF-.5,ROOF,{f:'xXzZYy',fk:{Y:'terr',y:'ceil'}});
-bp('roof','glass',[1450,385,1765,745],ROOF-.1,ROOF-.05);
-for(const r of [[1450,380,1765,392],[1450,738,1765,750],[1450,385,1458,745],[1757,385,1765,745],[1600,385,1610,745]])bp('roof','metal',r,ROOF-.15,ROOF+.15);
+// glass-doors: no skylight - the roof over the stairwell is solid
+const NO_SKYLIGHT=true;bp('roof','white',[1450,385,1765,745],ROOF-.5,ROOF,{f:'xXzZYy',fk:{Y:'terr',y:'ceil'}});
 // railing: axis-aligned line, black bars
 function rail(g,hz,a1,a2,c,y0,h,solid=1){const a0=Math.min(a1,a2),L=Math.abs(a2-a1);FURN.push({lv:FL(y0),k:'rail',hz,a1:a0,a2:a0+L,c,y0});
  const B=(a,b,y1,y2,w)=>hz?box(g,'metal',a,y1,c-w,b,y2,c+w):box(g,'metal',c-w,y1,a,c+w,y2,b);
