@@ -45,12 +45,12 @@ function tvWall(g,y){const F=SX0+.06,lightOak=C('#ffffff'),darkW=C('#5a3d2a');
  // backing panel: the same dark wood planks as the old TV wall, in a wood frame, running to the washroom-door corner; the part beyond the wall end stands free (wood back towards the passage)
  box(g,'wood',SX0-.42,y,Z(1094),F,y+8,Z(1433),{fk:{X:'woodP'},col:lightOak,solid:1});
  box(g,'wood',F,y+7.84,Z(1094),F+.04,y+8,Z(1433),{col:lightOak});box(g,'wood',F,y,Z(1094),F+.04,y+7.84,Z(1094)+.14,{col:lightOak});box(g,'wood',F,y,Z(1433)-.14,F+.04,y+7.84,Z(1433),{col:lightOak});
- for(const p of [1106,1120,1387.5,1401.5])box(g,'wood',F,y,Z(p),F+.05,y+7.84,Z(p)+.1,{col:lightOak});   // pairs of slim battens either side of the TV, mirrored
- tv(g,y,[1289,1156,1335,1356],'E');   // 55" TV, 9" towards the washroom: a small part on the wooden extension, the rest on the wall
+ for(const p of [1104,1116,1346,1358])box(g,'wood',F,y,Z(p),F+.05,y+7.84,Z(p)+.1,{col:lightOak});   // pairs of slim battens either side of the TV, mirrored
+ tv(g,y,[1289,1133.25,1335,1333.25],'E');   // 55" TV, 3" towards the washroom from the centre of the run: a small part on the wooden extension, the rest on the wall
  // floating shelf with a warm LED strip under it
- box(g,'wood',F,y+6.45,Z(1181),F+.75,y+6.57,Z(1331),{col:lightOak});box(g,'emit',F+.08,y+6.43,Z(1186),F+.65,y+6.45,Z(1326),{col:C('#ffd9a0')});
+ box(g,'wood',F,y+6.45,Z(1158),F+.75,y+6.57,Z(1308),{col:lightOak});box(g,'emit',F+.08,y+6.43,Z(1163),F+.65,y+6.45,Z(1303),{col:C('#ffd9a0')});
  // low console on tapered legs: drawers either side, slatted centre door
- const cx1=F,cx2=F+1.3,z1=Z(1166),z2=Z(1346),L=z2-z1,y1=y+.5,y2=y+1.85;
+ const cx1=F,cx2=F+1.3,z1=Z(1143.25),z2=Z(1323.25),L=z2-z1,y1=y+.5,y2=y+1.85;
  box(g,'wood',cx1,y1,z1,cx2,y2,z2,{col:lightOak,solid:1});
  const a=z1+L*.33,b=z2-L*.33;box(g,'wood',cx2,y1+.12,a+.03,cx2+.01,y2-.12,b-.03,{col:darkW});
  for(let zz=a+.08;zz<b-.06;zz+=.13)box(g,'wood',cx2,y1+.12,zz,cx2+.03,y2-.12,zz+.06,{col:lightOak});
