@@ -1,0 +1,2 @@
+(()=>{const D=__dbg,L=window.__log=[];const S=D.SUNf();L.push('sun el '+S.el.toFixed(2)+' Esun '+S.Esun.toFixed(0)+' Esky '+S.Esky.toFixed(0)+' dir '+[S.dir.x,S.dir.y,S.dir.z].map(v=>v.toFixed(2)));
+ for(const id of ['lounge','atrium','kitchen','master']){const r=D.LR.find(q=>q.id===id);L.push(id+' own '+D.ownDay(r).toFixed(0)+' day '+D.dayLux(r).toFixed(0)+' wins '+r.win.length+' links '+r.link.map(q=>q.id||q.q&&q.q.id).join('/'));}})()
