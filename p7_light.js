@@ -15,7 +15,7 @@ const tgt=r=>TARGET[r.id.replace('ff_','')]||[100,200];
 const panelMat=()=>new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xfff3e3,emissiveIntensity:2.2,roughness:.4});
 for(const r of LR){r.on=true;const g=GROUPS[r.id==='terrace'?'roof':r.out?'gfc':r.lv?'ff':'gf'];
  r.kind=r.id==='atrium'?'pend':r.id==='verandah'||r.id==='terrace'?'down':'panel';
- const q=r.id==='lounge'?FR([1370,860,1846,1360]):r.id==='terrace'?FR([1255,780,1927,1439]):r.R[0];
+ const q=r.id==='lounge'?FR([1370,820,1846,1400]):r.id==='terrace'?FR([1255,780,1927,1439]):r.R[0];
  r.np=r.kind==='pend'?0:r.kind==='down'?(r.id==='verandah'?4:5):Math.max(1,Math.round(r.area/36));
  r.ceil=r.id==='terrace'?ROOF-.5:r.id==='verandah'?F1-.5:LVY[r.lv]+10;
  r.lpos=new THREE.Vector3((q[0]+q[2])/2,r.kind==='pend'?F0+11:r.ceil-.6,(q[1]+q[3])/2);
@@ -52,6 +52,7 @@ const lampLux=r=>!r.on?0:r.kind==='pend'?7*600*.4/(r.area/10.764):r.np*(r.kind==
 function ownDay(r){if(r.out)return 0;let sky=0,sunIn=0;for(const w of r.win){sky+=w.A;const c=w.nx*SUN.dir.x+w.nz*SUN.dir.z;if(SUN.el>0&&c>0)sunIn+=w.A*c;}
  return (sky*.7*65*SUN.Esky/100+sunIn*.7*SUN.Esun*.45)/(r.Atot*.75);}
 {const a=LR.find(q=>q.id==='atrium'),b=LR.find(q=>q.id==='lounge');if(a&&b&&!a.link.some(l=>l.q===b)){a.link.push({q:b});b.link.push({q:a});}}   // stair hall and lounge are one open space
+{const b=LR.find(q=>q.id==='lounge');if(b)b.win.push({A:25*.5,nx:0,nz:0});}   // the jangla brings sky light (shaded by the chajja) into the lounge
 const dayLux=r=>ownDay(r)+.3*r.link.reduce((a,l)=>a+ownDay(l.q),0);
 const roomLux=r=>lampLux(r)+dayLux(r);
 const sunWins=r=>r.win.filter(w=>SUN.el>0&&w.nx*SUN.dir.x+w.nz*SUN.dir.z>0).length;
