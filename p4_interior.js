@@ -180,10 +180,8 @@ wing(0);wing(1);
 // first floor: bedroom washroom, open terrace, balcony
 {const g='ff',y=F1;
  wc(g,y,[1865,1715,1925,1819],'N');vanity(g,y,[1745,1770,1840,1819],'N');screenG(g,y,X(1780),Z(1456),X(1780)+.04,Z(1600));head(g,y,X(1700),Z(1520));
- // terrace pergola sit-out
- const gc='gfc';for(const [a,b] of [[880,840],[1220,840],[880,1170],[1220,1170]])bp(gc,'grey',[a,b,a+18,b+18],F1,F1+8.6,{solid:1});
- bp(gc,'grey',[870,830,1240,850],F1+8.6,F1+9.2);bp(gc,'grey',[870,1170,1240,1190],F1+8.6,F1+9.2);for(let a=880;a<1240;a+=30)bp(gc,'wood',[a,830,a+10,1190],F1+9.2,F1+9.6);
- sofa(gc,F1,[900,880,1000,1130],'E',C('#e2dccf'));table(gc,F1,[1060,950,1140,1060],1.4);chair(gc,F1,[1170,950,1230,1060],'W',C('#e2dccf'));
+ // terrace plants (no pergola sit-out on this branch)
+ const gc='gfc';
  for(const [x,z] of [[700,1300],[700,1500],[700,1700],[1100,1780],[900,1780],[500,500],[500,800],[960,90],[1150,90],[1300,1800],[1580,1800],[1300,830]])plant(gc,X(x),F1,Z(z),1);
  chair(g,F1,[2200,70,2280,150],'S',C('#3f6f6a'));chair(g,F1,[2360,70,2440,150],'S',C('#3f6f6a'));
 }

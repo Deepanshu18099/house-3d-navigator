@@ -52,8 +52,7 @@ const fr=(lv,k,r,o={})=>({lv,k,r:FR(r),...o});
 const EXTRA=[fr(0,'counter',[845,225,1255,316]),fr(0,'counter',[845,316,936,682]),fr(0,'counter',[1164,316,1255,490]),fr(0,'hob',[990,239,1080,305]),fr(0,'sink',[861,533,922,638]),
  fr(0,'box',[854,694,960,785],{t:'FRIDGE'}),fr(0,'box',[830,1228,1060,1262],{t:'T.V. UNIT'}),fr(0,'box',[828,1040,868,1165],{t:'MANDIR'}),
  fr(0,'planter',[452,560,500,845]),fr(0,'planter',[520,379,800,410]),
- ...[0,1].map(lv=>({lv,k:'dtable',r:[X(2185),Z(1096)-1.5,X(2330),Z(1096)]})),
- ...[[880,840],[1220,840],[880,1170],[1220,1170]].map(([a,b])=>fr(1,'pcol',[a,b,a+18,b+18])),fr(1,'pergola',[870,830,1240,1190])];
+ ...[0,1].map(lv=>({lv,k:'dtable',r:[X(2185),Z(1096)-1.5,X(2330),Z(1096)]}))];
 const PORCH=[[448,375,515,408],[448,520,481,554],[448,1194,515,1227]].map(FR);
 function local(f){const F=LF(f.r,f.face||'S');return {F,L:F.L,Dp:F.D,R:(u1,u2,v1,v2)=>rr(F.m(u1,u2,v1,v2)),P:(u,v)=>F.p(u,v),ew:f.face==='E'||f.face==='W'};}
 function furn(f,lv){const t=f.k;
