@@ -49,8 +49,8 @@ function label(lines,cx,cz,maxW,fs0,col,rot,sub){let L=lines;const width=(ls,fs)
 
 // ---------- fixed fixtures that are not built through the furniture helpers
 const fr=(lv,k,r,o={})=>({lv,k,r:FR(r),...o});
-const EXTRA=[fr(0,'counter',[845,225,1255,316]),fr(0,'counter',[845,316,936,790]),fr(0,'hob',[859,401,925,489]),fr(0,'sink',[1110,241,1215,302]),
- fr(0,'box',[1090,725,1170,796],{t:'FRIDGE'}),fr(0,'box',[830,1228,1060,1262],{t:'T.V. UNIT'}),fr(0,'box',[828,1040,868,1165],{t:'MANDIR'}),
+const EXTRA=[fr(0,'counter',[845,225,1255,316]),fr(0,'counter',[845,316,936,700]),fr(0,'hob',[990,239,1080,305]),fr(0,'sink',[861,548,922,653]),
+ fr(0,'box',[845,700,935,790],{t:'FRIDGE'}),fr(0,'box',[830,1228,1060,1262],{t:'T.V. UNIT'}),fr(0,'box',[828,1040,868,1165],{t:'MANDIR'}),
  fr(0,'planter',[452,560,500,845]),fr(0,'planter',[520,379,800,410]),
  ...[0,1].map(lv=>({lv,k:'dtable',r:[X(2185),Z(1096)-1.5,X(2330),Z(1096)]})),
  ...[[880,840],[1220,840],[880,1170],[1220,1170]].map(([a,b])=>fr(1,'pcol',[a,b,a+18,b+18])),fr(1,'pergola',[870,830,1240,1190])];
