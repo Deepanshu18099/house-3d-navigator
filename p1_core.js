@@ -77,6 +77,7 @@ mat('glass',{color:0xb7d0da,roughness:.05,metalness:.1,transparent:true,opacity:
 mat('jaali',{map:tJaali,alphaTest:.5,side:THREE.DoubleSide,roughness:.8,color:0x55585b},[2,2]);
 // painted walls get one material per room (and per feature wall), so the colour switch can recolour them live
 const PAINT=new Map();
+mat('chk',{map:tWood,roughness:.42},[2,2]);   // chaukhat (door frames): finish set by the switch in the controls
 function slotKey(s){const k='ps:'+s;if(!MAT[k]){mat(k,{color:0xeee8de,roughness:.93});PAINT.set(s,MAT[k]);}return k;}
 for(const k of ['marble','tileF','tileK','woodF','granG','terr','oak','rug','stone','paver','road','grass']){MAT[k+'_o']=MAT[k].clone();Object.assign(MAT[k+'_o'],{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});MS[k+'_o']=MS[k];}
 

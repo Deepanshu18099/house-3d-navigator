@@ -23,6 +23,9 @@ function along(o,a1,a2,t1,t2,y1,y2,k,col,g){g=g||gOf(o.lv);o.hz?box(g,k,a1,y1,t1
 function frameRing(o,t1,t2,w,k,g){const y1=o.y0+o.sill,y2=o.y0+o.head;
  along(o,o.A-w,o.A,t1,t2,o.sill?y1-w:y1,y2+w,k,0,g);along(o,o.B,o.B+w,t1,t2,o.sill?y1-w:y1,y2+w,k,0,g);along(o,o.A,o.B,t1,t2,y2,y2+w,k,0,g);if(o.sill)along(o,o.A,o.B,t1,t2,y1-w,y1,k,0,g);}
 const BLK=C('#1d1e20');
+// chaukhat: the same door frame on every door and arched opening - lining through the wall plus a 4" face frame on both sides
+function chaukhat(o,w=.33){const y0=o.y0,y2=o.y0+o.head;for(const [p,q] of [[o.t1-.07,o.t1],[o.t2,o.t2+.07]]){along(o,o.A-w,o.A,p,q,y0,y2+w,'chk');along(o,o.B,o.B+w,p,q,y0,y2+w,'chk');along(o,o.A-w,o.B+w,p,q,y2,y2+w,'chk');}
+ along(o,o.A,o.A+.045,o.t1,o.t2,y0,y2,'chk');along(o,o.B-.045,o.B,o.t1,o.t2,y0,y2,'chk');along(o,o.A,o.B,o.t1,o.t2,y2-.045,y2,'chk');}
 for(const o of OPEN){const t=o.s.t,[ra,rb]=sideRooms(o);const extNeg=!ra||ra.out,extPos=!rb||rb.out;
  const fT1=o.t1,fT2=o.t2,c=o.c;
  if(t==='w'||t==='v'){const y1=o.y0+o.sill,y2=o.y0+o.head;
@@ -37,10 +40,10 @@ for(const o of OPEN){const t=o.s.t,[ra,rb]=sideRooms(o);const extNeg=!ra||ra.out
    if(inside.curt){const cy=o.y0;for(const [p,q] of [[o.A-1.3,o.A+.2],[o.B-.2,o.B+1.3]])along(o,p,q,iT+s*.25,iT+s*.45,cy+.15,cy+9.3,'curtain',C('#d9cdb8'));
     along(o,o.A-1.5,o.B+1.5,iT+s*.3,iT+s*.36,cy+9.35,cy+9.45,'metal');}}}
  else if(t==='d'){const len=o.B-o.A-.1,dir=o.s.h==='a'?1:-1,hinge=o.s.h==='a'?o.A+.05:o.B-.05;addDoor(o,hinge,len,dir,o.s.sw);
-  for(const [p,q] of [[fT1-.06,fT1],[fT2,fT2+.06]]){along(o,o.A-.3,o.A,p,q,o.y0,o.y0+o.head+.3,'wood');along(o,o.B,o.B+.3,p,q,o.y0,o.y0+o.head+.3,'wood');along(o,o.A-.3,o.B+.3,p,q,o.y0+o.head,o.y0+o.head+.3,'wood');}}
+  chaukhat(o);}
  else if(t==='md'||t==='fd'){const half=(o.B-o.A)/2-.05,glass=t==='fd',sw=glass?1:1;addDoor(o,o.A+.05,half,1,sw,glass);addDoor(o,o.B-.05,half,-1,sw,glass);
-  if(extNeg)frameRing(o,fT1-.14,fT1,.5,'gran');if(extPos)frameRing(o,fT2,fT2+.14,.5,'gran');}
- else if(t==='o'&&o.s.arch){for(const [p,q] of [[fT1-.06,fT1],[fT2,fT2+.06]]){along(o,o.A-.35,o.A,p,q,o.y0,o.y0+o.head+.35,'wood');along(o,o.B,o.B+.35,p,q,o.y0,o.y0+o.head+.35,'wood');along(o,o.A-.35,o.B+.35,p,q,o.y0+o.head,o.y0+o.head+.35,'wood');}}}
+  chaukhat(o,.42);}
+ else if(t==='o'&&o.s.arch){chaukhat(o,.35);}}
 // tall stair windows (span both floors)
 for(const [a,b] of [[1462,1573],[1642,1756]]){const x1=X(a),x2=X(b),z=Z(208),y1=F0+7.5,y2=F1+9;
  box('ff','glass',x1,y1,z-.015,x2,y2,z+.015);
