@@ -43,14 +43,14 @@ function archX(g,k,xf,xb,zc,w,ys,yt,col=WHITE,N=12){const r=w/2,b=u=>ys+Math.sqr
   quad(g,k,[xb,b0,za],[xf,b0,za],[xf,b1,zb],[xb,b1,zb],col);}}
 function tvWall(g,y){const F=SX0+.06,lightOak=C('#ffffff'),darkW=C('#5a3d2a');
  // backing panel: the same dark wood planks as the old TV wall, in a wood frame, running to the washroom-door corner; the part beyond the wall end stands free (wood back towards the passage)
- box(g,'wood',SX0-.42,y,Z(1060),F,y+8,Z(1433),{fk:{X:'woodP'},col:lightOak,solid:1});
- box(g,'wood',F,y+7.84,Z(1060),F+.04,y+8,Z(1433),{col:lightOak});box(g,'wood',F,y,Z(1060),F+.04,y+7.84,Z(1060)+.14,{col:lightOak});box(g,'wood',F,y,Z(1433)-.14,F+.04,y+7.84,Z(1433),{col:lightOak});
- for(const p of [1072,1086,1353.5,1367.5])box(g,'wood',F,y,Z(p),F+.05,y+7.84,Z(p)+.1,{col:lightOak});   // pairs of slim battens either side of the TV, mirrored
- tv(g,y,[1289,1122,1335,1322],'E');   // 55" TV centred on the whole wooden run (display column to the washroom corner): about a third on the extension, the rest on the wall
+ box(g,'wood',SX0-.42,y,Z(1094),F,y+8,Z(1433),{fk:{X:'woodP'},col:lightOak,solid:1});
+ box(g,'wood',F,y+7.84,Z(1094),F+.04,y+8,Z(1433),{col:lightOak});box(g,'wood',F,y,Z(1094),F+.04,y+7.84,Z(1094)+.14,{col:lightOak});box(g,'wood',F,y,Z(1433)-.14,F+.04,y+7.84,Z(1433),{col:lightOak});
+ for(const p of [1106,1120,1387.5,1401.5])box(g,'wood',F,y,Z(p),F+.05,y+7.84,Z(p)+.1,{col:lightOak});   // pairs of slim battens either side of the TV, mirrored
+ tv(g,y,[1289,1156,1335,1356],'E');   // 55" TV, 9" towards the washroom: a small part on the wooden extension, the rest on the wall
  // floating shelf with a warm LED strip under it
- box(g,'wood',F,y+6.45,Z(1147),F+.75,y+6.57,Z(1297),{col:lightOak});box(g,'emit',F+.08,y+6.43,Z(1152),F+.65,y+6.45,Z(1292),{col:C('#ffd9a0')});
+ box(g,'wood',F,y+6.45,Z(1181),F+.75,y+6.57,Z(1331),{col:lightOak});box(g,'emit',F+.08,y+6.43,Z(1186),F+.65,y+6.45,Z(1326),{col:C('#ffd9a0')});
  // low console on tapered legs: drawers either side, slatted centre door
- const cx1=F,cx2=F+1.3,z1=Z(1132),z2=Z(1312),L=z2-z1,y1=y+.5,y2=y+1.85;
+ const cx1=F,cx2=F+1.3,z1=Z(1166),z2=Z(1346),L=z2-z1,y1=y+.5,y2=y+1.85;
  box(g,'wood',cx1,y1,z1,cx2,y2,z2,{col:lightOak,solid:1});
  const a=z1+L*.33,b=z2-L*.33;box(g,'wood',cx2,y1+.12,a+.03,cx2+.01,y2-.12,b-.03,{col:darkW});
  for(let zz=a+.08;zz<b-.06;zz+=.13)box(g,'wood',cx2,y1+.12,zz,cx2+.03,y2-.12,zz+.06,{col:lightOak});
@@ -59,7 +59,7 @@ function tvWall(g,y){const F=SX0+.06,lightOak=C('#ffffff'),darkW=C('#5a3d2a');
  for(const [lx,lz] of [[cx1+.2,z1+.25],[cx2-.2,z1+.25],[cx1+.2,z2-.25],[cx2-.2,z2-.25]])
   hexa(g,'wood',[[lx-.035,y,lz-.035],[lx+.035,y,lz-.035],[lx+.035,y,lz+.035],[lx-.035,y,lz+.035],[lx-.06,y1,lz-.06],[lx+.06,y1,lz-.06],[lx+.06,y1,lz+.06],[lx-.06,y1,lz+.06]],darkW);
  // open display column at the free end (see-through): arched niche, spindles with wooden balls, a shelf for décor, closed base
- const xb=SX0-.7,xf=SX0+.3,za=Z(1012),zb=Z(1060),t=.07,zc=(za+zb)/2,w=zb-za-2*t,xm=(xf+xb)/2;
+ const xb=SX0-.7,xf=SX0+.3,za=Z(1046),zb=Z(1094),t=.07,zc=(za+zb)/2,w=zb-za-2*t,xm=(xf+xb)/2;
  box(g,'wood',xb,y,za,xf,y+8,za+t,{col:lightOak});box(g,'wood',xb,y,zb-t,xf,y+8,zb,{col:lightOak});
  box(g,'wood',xb,y,za+t,xf,y+1.3,zb-t,{col:lightOak});SOLIDS.push({x1:xb,x2:xf,z1:za,z2:zb,y1:y,y2:y+8});
  box(g,'wood',xf,y+.15,za+t+.06,xf+.01,y+1.15,zb-t-.06,{col:darkW,f:'X'});
@@ -70,7 +70,7 @@ function tvWall(g,y){const F=SX0+.06,lightOak=C('#ffffff'),darkW=C('#5a3d2a');
  box(g,'lac',xm-.1,y+3.28,zc+.08,xm+.1,y+3.8,zc+.28,{col:C('#c9b28f')});ball(g,'wood',xm,y+3.48,zc-.17,.13,C('#c99a6a'),12,6);   // vase and a round wooden ornament
  box(g,'lac',xm-.16,y+6.28,zc-.16,xm+.16,y+6.62,zc+.16,{col:C('#8a5a3c')});   // small potted plant in the arched niche
  for(let i=0;i<6;i++){const an=i*1.05,rr=.06+R()*.08;PLANTS.push([g,xm+Math.cos(an)*rr,y+6.75+R()*.35,zc+Math.sin(an)*rr,.12+R()*.08,0]);}
- FURN.push({lv:0,k:'box',r:[SX0-.42,Z(1060),F,Z(1193)]},{lv:0,k:'box',r:[xb,za,xf,zb]},{lv:0,k:'box',r:[cx1,z1,cx2,z2],t:'T.V. UNIT'});}
+ FURN.push({lv:0,k:'box',r:[SX0-.42,Z(1094),F,Z(1193)]},{lv:0,k:'box',r:[xb,za,xf,zb]},{lv:0,k:'box',r:[cx1,z1,cx2,z2],t:'T.V. UNIT'});}
 
 // glass-doors: 5'-6" (168 cm) women figures for judging real sizes: smooth rounded body parts (head, hair, torso, dress, arms, legs) in natural poses.
 // Local frame: origin (hx,hz) on the floor plan, F = facing ('-x','+x','-z','+z'); u = to the side, v = forward, y = height.
