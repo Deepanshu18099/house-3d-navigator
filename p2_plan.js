@@ -1,7 +1,7 @@
 // ---------- rooms (plan pixel rects) — smallest first for lookup
 const ROOMS=[
  {id:'puja',lv:0,r:[[828,1011,1033,1193]],n:'Puja',sz:`4'-0" × 4'-6"`,d:[`Open to the passage along its full 4'-0" side (no wall stub)`,'Marble mandir with a lit niche','A 5\'-6" (168 cm) woman sits cross-legged on a mat facing the mandir, for scale']},
- {id:'wash1',lv:0,r:[[1289,1456,1608,1819]],n:'Common washroom',sz:`7'-0" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the lounge, 9" off the TV wall`,`2'-0" ventilator (north)`,'WC, vanity basin, shower with glass screen','Now a plain rectangle: it takes in the old almirah alcove of the drawing room']},
+ {id:'wash1',lv:0,r:[[1289,1456,1608,1819]],n:'Common washroom',sz:`7'-0" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the lounge, 9" off the TV wall`,`2'-0" ventilator (north)`,'WC, vanity basin, open shower (no glass screen)','Now a plain rectangle: it takes in the old almirah alcove of the drawing room']},
  {id:'wash2',lv:0,r:[[1629,1456,1944,1819]],n:'Washroom (bedroom)',sz:`7'-0" × 8'-0"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the bedroom`,`2'-0" ventilator (north)`,'WC, vanity basin, shower']},
  {id:'mwash',lv:0,r:[[2370,895,2644,1274],[2160,1113,2370,1274]],n:'Master washroom',sz:`8'-4½" × 6'-0" + 4'-7½" × 3'-6"`,fl:'tileF',wm:'tileW',d:[`2'-6" door from the dress`,`2'-0" ventilator (west)`,'Shower with glass screen; WC and basin in the alcove']},
  {id:'dress',lv:0,r:[[2160,784,2353,1096]],n:'Dress',sz:`4'-3" × 6'-10½"`,fl:'woodF',d:['Open to the master bedroom','Dressing table with lit mirror, drawers and stool on the north wall, in place of the wardrobe',`2'-6" door to the washroom, right beside the dressing table`]},
