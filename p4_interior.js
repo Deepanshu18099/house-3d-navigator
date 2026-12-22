@@ -72,13 +72,60 @@ function tvWall(g,y){const F=SX0+.06,lightOak=C('#ffffff'),darkW=C('#5a3d2a');
  for(let i=0;i<6;i++){const an=i*1.05,rr=.06+R()*.08;PLANTS.push([g,xm+Math.cos(an)*rr,y+6.75+R()*.35,zc+Math.sin(an)*rr,.12+R()*.08,0]);}
  FURN.push({lv:0,k:'box',r:[SX0-.42,Z(1060),F,Z(1193)]},{lv:0,k:'box',r:[xb,za,xf,zb]},{lv:0,k:'box',r:[cx1,z1,cx2,z2],t:'T.V. UNIT'});}
 
+// glass-doors: 5'-6" (168 cm) women figures for judging real sizes: smooth rounded body parts (head, hair, torso, dress, arms, legs) in natural poses.
+// Local frame: origin (hx,hz) on the floor plan, F = facing ('-x','+x','-z','+z'); u = to the side, v = forward, y = height.
+function LP(hx,hz,F,u,v){return F==='-x'?[hx-v,hz+u]:F==='+x'?[hx+v,hz-u]:F==='-z'?[hx-u,hz-v]:[hx+u,hz+v];}
+function LB(g,k,hx,hz,F,u1,u2,v1,v2,y1,y2,o){const p=LP(hx,hz,F,u1,v1),q=LP(hx,hz,F,u2,v2);box(g,k,Math.min(p[0],q[0]),y1,Math.min(p[1],q[1]),Math.max(p[0],q[0]),y2,Math.max(p[1],q[1]),o);}
+// smooth-shaded quad straight into the batch (per-vertex normals), wound to face its normals
+function qs(g,k,P,N,col){const d=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],A=d(P[2],P[0]),B=d(P[3],P[1]),n=[A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]];
+ const m=[0,1,2].map(i=>N[0][i]+N[1][i]+N[2][i]+N[3][i]);if(n[0]*m[0]+n[1]*m[1]+n[2]*m[2]<0){P=[P[0],P[3],P[2],P[1]];N=[N[0],N[3],N[2],N[1]];}
+ const id=g+'|'+k;let b=BUF.get(id);if(!b){b={g,k,p:[],n:[],u:[],c:[],i:[]};BUF.set(id,b);}const o=b.p.length/3;
+ for(let i=0;i<4;i++){b.p.push(P[i][0],P[i][1],P[i][2]);b.n.push(N[i][0],N[i][1],N[i][2]);b.u.push(P[i][0]*.7+P[i][2]*.3,P[i][1]*.7);b.c.push(col.r,col.g,col.b);}b.i.push(o,o+1,o+2,o,o+2,o+3);}
+function figKit(g,hx,hz,F){const W=(u,y,v)=>{const p=LP(hx,hz,F,u,v);return [p[0],y,p[1]];},D=(u,y,v)=>{const p=LP(0,0,F,u,v),l=Math.hypot(p[0],y,p[1])||1;return [p[0]/l,y/l,p[1]/l];};
+ const grid=(k,col,nu,nv,f,wrap=1)=>{for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([a,b])=>f(wrap?a%nu:a,b));qs(g,k,c.map(q=>q[0]),c.map(q=>q[1]),col);}};
+ const ell=(k,col,cu,cy,cv,ru,ry,rv,nu=14,nv=10)=>grid(k,col,nu,nv,(i,j)=>{const t=2*Math.PI*i/nu,f=-Math.PI/2+Math.PI*j/nv,cu2=Math.cos(f)*Math.cos(t),cv2=Math.cos(f)*Math.sin(t),sy=Math.sin(f);
+  return [W(cu+ru*cu2,cy+ry*sy,cv+rv*cv2),D(cu2/ru,sy/ry,cv2/rv)];});
+ // capsule from A to B (local [u,y,v]) with end radii rA, rB
+ const cap=(k,col,A,B,rA,rB,nu=12,m=4)=>{const ax=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],L=Math.hypot(...ax)||1,dd=ax.map(x=>x/L);
+  let e1=Math.abs(dd[1])<.9?[dd[2],0,-dd[0]]:[1,0,0];const l1=Math.hypot(...e1);e1=e1.map(x=>x/l1);const e2=[dd[1]*e1[2]-dd[2]*e1[1],dd[2]*e1[0]-dd[0]*e1[2],dd[0]*e1[1]-dd[1]*e1[0]];
+  grid(k,col,nu,2*m+1,(i,j)=>{const t=2*Math.PI*i/nu,top=j>m,c=top?B:A,r=top?rB:rA,f=top?Math.PI/2*(j-m-1)/m:-Math.PI/2+Math.PI/2*j/m;
+   const n=[0,1,2].map(a=>Math.cos(f)*(Math.cos(t)*e1[a]+Math.sin(t)*e2[a])+Math.sin(f)*dd[a]);return [W(c[0]+r*n[0],c[1]+r*n[1],c[2]+r*n[2]),D(n[0],n[1],n[2])];});};
+ // upright tube through rings [y, ru, rv, cv], closed at both ends
+ const tube=(k,col,R,nu=18)=>{grid(k,col,nu,R.length-1,(i,j)=>{const t=2*Math.PI*i/nu,[y,ru,rv,cv=0]=R[j];return [W(ru*Math.cos(t),y,cv+rv*Math.sin(t)),D(Math.cos(t)/ru,0,Math.sin(t)/rv)];});
+  for(const [e,s] of [[R[0],-1],[R[R.length-1],1]])grid(k,col,nu,1,(i,j)=>{const t=2*Math.PI*i/nu,[y,ru,rv,cv=0]=e,f=j?0:1;return [W(f*ru*Math.cos(t),y,cv+f*rv*Math.sin(t)),D(0,s,0)];});};
+ return {ell,cap,tube};}
+const SKIN=C('#c69c7e'),HAIR=C('#231b17');
+function figHead(K,y0,cv){   // y0 = shoulder height; neck, head, nose, hair with a bun
+ K.cap('white',SKIN,[0,y0-.05,cv],[0,y0+.33,cv+.02],.09,.085);K.ell('white',SKIN,0,y0+.63,cv+.02,.26,.36,.3);K.ell('white',SKIN,0,y0+.6,cv+.31,.04,.06,.05,8,6);
+ K.ell('white',HAIR,0,y0+.68,cv-.07,.285,.36,.3);K.ell('white',HAIR,0,y0+.52,cv-.38,.15,.14,.13,10,8);}
+function figTorso(K,col,yb,cv){   // yb = hip base; returns shoulder height
+ K.tube('fabric',col,[[yb,.5,.38,cv],[yb+.6,.43,.3,cv],[yb+1.15,.52,.35,cv],[yb+1.52,.56,.32,cv],[yb+1.66,.42,.24,cv]]);
+ for(const s of [-1,1])K.ell('fabric',col,s*.5,yb+1.55,cv,.17,.14,.17,10,8);return yb+1.6;}
+function womanStand(g,hx,y,hz,F,col){const K=figKit(g,hx,hz,F);   // at a counter, hands over it
+ K.tube('fabric',col,[[y+.15,.7,.5,.05],[y+1.4,.58,.42,.02],[y+2.6,.5,.36],[y+3.35,.43,.3]]);for(const s of [-1,1])K.ell('white',SKIN,s*.18,y+.08,.42,.11,.08,.2,10,6);
+ const sh=figTorso(K,col,y+2.9,0);figHead(K,sh,0);
+ for(const s of [-1,1]){K.cap('fabric',col,[s*.55,sh-.08,0],[s*.6,sh-.9,.22],.13,.11);K.cap('white',SKIN,[s*.6,sh-.9,.22],[s*.42,sh-1.05,1.1],.09,.07);K.ell('white',SKIN,s*.4,sh-1.07,1.25,.07,.04,.13,10,6);}
+ const p=LP(hx,hz,F,0,0);SOLIDS.push({x1:p[0]-.7,x2:p[0]+.7,z1:p[1]-.7,z2:p[1]+.7,y1:y,y2:y+5.5});}
+function womanSofa(g,hx,seat,hz,F,floor,knee,col){const K=figKit(g,hx,hz,F);   // knee = distance from the hip to the seat's front edge
+ K.ell('fabric',col,0,seat+.25,.15,.56,.28,.45);
+ for(const s of [-1,1]){K.cap('fabric',col,[s*.24,seat+.28,.1],[s*.26,seat+.32,knee],.24,.19);K.cap('fabric',col,[s*.26,seat+.3,knee],[s*.24,floor+.3,knee+.15],.16,.12);K.ell('white',SKIN,s*.24,floor+.08,knee+.35,.11,.08,.22,10,6);}
+ const sh=figTorso(K,col,seat+.12,-.05);figHead(K,sh,-.05);
+ for(const s of [-1,1]){K.cap('fabric',col,[s*.55,sh-.08,-.05],[s*.6,sh-.85,.2],.13,.11);K.cap('white',SKIN,[s*.6,sh-.85,.2],[s*.35,seat+.6,1.0],.09,.07);K.ell('white',SKIN,s*.32,seat+.58,1.14,.07,.04,.13,10,6);}}
+function womanFloor(g,hx,floor,hz,F,col){const K=figKit(g,hx,hz,F),seat=floor+.05;   // cross-legged on a mat, hands joined
+ LB(g,'rug',hx,hz,F,-1.15,1.15,-.7,1.35,floor,floor+.05,{col:C('#7c2a2a')});
+ K.ell('fabric',col,0,seat+.28,0,.55,.28,.42);
+ for(const s of [-1,1]){K.cap('fabric',col,[s*.25,seat+.22,.05],[s*.9,seat+.3,.7],.22,.18);K.cap('fabric',col,[s*.9,seat+.25,.7],[-s*.2,seat+.15,.95],.15,.12);K.ell('white',SKIN,-s*.38,seat+.1,.95,.2,.07,.1,10,6);}
+ const sh=figTorso(K,col,seat+.15,0);figHead(K,sh,0);
+ for(const s of [-1,1]){K.cap('fabric',col,[s*.55,sh-.08,0],[s*.58,sh-.75,.18],.13,.11);K.cap('white',SKIN,[s*.58,sh-.75,.18],[s*.06,sh-.42,.5],.09,.07);}
+ K.ell('white',SKIN,0,sh-.27,.54,.08,.2,.06,10,8);
+ const p=LP(hx,hz,F,0,.3);SOLIDS.push({x1:p[0]-1,x2:p[0]+1,z1:p[1]-1,z2:p[1]+1,y1:floor,y2:floor+3});}
 // ---------- ground floor
 {const g='gf',y=F0;
  // lounge
  // glass-doors: the passage part of this wall is gone; the TV sits on a wooden partition that runs on from the end of the drawing-room wall
  // (half the TV on the wall, half on the wooden extension), with an open display column at its free end, a floating shelf and a low console
  tvWall(g,y);
- sofa(g,y,[1790,1045,1927,1439],'W',C('#cbbfae'),1,0);sofa(g,y,[1500,1310,1790,1439],'N',C('#cbbfae'),1,0);
+ sofa(g,y,[1790,1045,1927,1439],'W',C('#cbbfae'),1,0);womanSofa(g,X(1927)-1.1,y+1.5,Z(1165),'-x',y,(1927-1790)/S-1.1,C('#a8616c'));   // glass-doors: 5'-6" woman sitting on the sofa, facing the TVsofa(g,y,[1500,1310,1790,1439],'N',C('#cbbfae'),1,0);
  box(g,'fabric',X(1790),y+1.1,Z(1439)-.75,SX3-.75,y+2.75,Z(1439),{col:C('#cbbfae')});
  table(g,y,[1630,1080,1720,1250],1.35);rug(g,y,[1420,1030,1780,1330],C('#e2d8c8'));
 art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
@@ -94,13 +141,14 @@ art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
  // glass-doors: fridge in the north-east corner, sink beside it under the east window, hob + chimney on the south wall beside the small window, cabinets everywhere else
  box(g,'tileW',KX,y+2.92,KZ,X(1100),y+4.6,KZ+.04,{col:C('#c9d3c6')});box(g,'tileW',X(1224),y+2.92,KZ,X(1255),y+4.6,KZ+.04,{col:C('#c9d3c6')});box(g,'tileW',KX,y+2.92,KZ,KX+.04,y+4.6,Z(500),{col:C('#c9d3c6')});
  box(g,'lac',KX,y+4.6,KZ,X(978),y+7.2,KZ+1.15,{col:up});box(g,'lac',KX,y+4.6,KZ+2,KX+1.15,y+7.2,Z(500),{col:up});box(g,'lac',KX,y+6.1,Z(700),KX+2.35,y+7.2,Z(790),{col:up});
- box(g,'screen',X(990),y+2.92,KZ+.3,X(1080),y+2.96,KZ+1.75);box(g,'steel',X(985),y+5.7,KZ,X(1085),y+6.3,KZ+1.7);box(g,'steel',X(1011),y+6.3,KZ,X(1059),y+10,KZ+.9);
+ box(g,'screen',X(990),y+2.92,KZ+.3,X(1080),y+2.96,KZ+1.75);womanStand(g,X(1035),y,KZ+2.6,'-z',C('#5f8a87'));   // glass-doors: 5'-6" woman at the hob, for scalebox(g,'steel',X(985),y+5.7,KZ,X(1085),y+6.3,KZ+1.7);box(g,'steel',X(1011),y+6.3,KZ,X(1059),y+10,KZ+.9);
  box(g,'steel',KX+.35,y+2.6,Z(548),KX+1.7,y+2.94,Z(653));box(g,'chrome',KX+.22,y+2.92,Z(597),KX+.34,y+3.9,Z(603));box(g,'chrome',KX+.22,y+3.78,Z(597),KX+.8,y+3.88,Z(603));
  {const fx=X(854),fX=X(960),z1=Z(700),z2=Z(790);   // glass-doors: double-door fridge (~340 L): 2'-0" wide, 2'-4" deep, 5'-9" tall, freezer on top, air gap at the back
   box(g,'steel',fx,y,z1,fX,y+5.75,z2,{solid:1});box(g,'metal',fX,y+3.86,z1+.03,fX+.01,y+3.92,z2-.03);box(g,'metal',fX,y,z1+.05,fX+.01,y+.25,z2-.05);
   box(g,'chrome',fX,y+4.1,z1+.1,fX+.07,y+5.25,z1+.16);box(g,'chrome',fX,y+2.1,z1+.1,fX+.07,y+3.6,z1+.16);}
  // foyer & passage
  // puja
+ womanFloor(g,X(868)+2.1,y,Z(1102),'-x',C('#d08a3a'));   // glass-doors: 5'-6" woman sitting cross-legged facing the mandir
  bp(g,'white',[828,1040,868,1165],y,y+2.6,{solid:1});box(g,'wood',X(828),y+2.6,Z(1035),X(828)+.15,y+7,Z(1170));box(g,'emit',X(828)+.15,y+3.4,Z(1085),X(828)+.25,y+4.6,Z(1120),{col:C('#ffcf8a')});
  // drawing room
  // glass-doors: sofa under the north window facing the TV, armchair by the verandah door, bed against the west wall, side table without a lamp
