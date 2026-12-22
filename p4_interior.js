@@ -42,15 +42,15 @@ function archX(g,k,xf,xb,zc,w,ys,yt,col=WHITE,N=12){const r=w/2,b=u=>ys+Math.sqr
   quad(g,k,[xf,b1,zb],[xf,b0,za],[xf,yt,za],[xf,yt,zb],col);quad(g,k,[xb,b0,za],[xb,b1,zb],[xb,yt,zb],[xb,yt,za],col);
   quad(g,k,[xb,b0,za],[xf,b0,za],[xf,b1,zb],[xb,b1,zb],col);}}
 function tvWall(g,y){const F=SX0+.06,lightOak=C('#ffffff'),darkW=C('#5a3d2a');
- // backing panel: the same dark wood planks as the old TV wall, in a wood frame; the part beyond the wall end stands free (wood back towards the passage)
- box(g,'wood',SX0-.42,y,Z(1060),F,y+8,Z(1350),{fk:{X:'woodP'},col:lightOak,solid:1});
- box(g,'wood',F,y+7.84,Z(1060),F+.04,y+8,Z(1350),{col:lightOak});box(g,'wood',F,y,Z(1060),F+.04,y+7.84,Z(1060)+.14,{col:lightOak});box(g,'wood',F,y,Z(1350)-.14,F+.04,y+7.84,Z(1350),{col:lightOak});
- for(const p of [1072,1086,1316,1330])box(g,'wood',F,y,Z(p),F+.05,y+7.84,Z(p)+.1,{col:lightOak});   // pairs of slim oak battens either side of the TV
- tv(g,y,[1289,1100,1335,1300],'E');   // 55" TV centred on the wall end: half on the wall, half on the extension
+ // backing panel: the same dark wood planks as the old TV wall, in a wood frame, running to the washroom-door corner; the part beyond the wall end stands free (wood back towards the passage)
+ box(g,'wood',SX0-.42,y,Z(1060),F,y+8,Z(1433),{fk:{X:'woodP'},col:lightOak,solid:1});
+ box(g,'wood',F,y+7.84,Z(1060),F+.04,y+8,Z(1433),{col:lightOak});box(g,'wood',F,y,Z(1060),F+.04,y+7.84,Z(1060)+.14,{col:lightOak});box(g,'wood',F,y,Z(1433)-.14,F+.04,y+7.84,Z(1433),{col:lightOak});
+ for(const p of [1072,1086,1353.5,1367.5])box(g,'wood',F,y,Z(p),F+.05,y+7.84,Z(p)+.1,{col:lightOak});   // pairs of slim battens either side of the TV, mirrored
+ tv(g,y,[1289,1122,1335,1322],'E');   // 55" TV centred on the whole wooden run (display column to the washroom corner): about a third on the extension, the rest on the wall
  // floating shelf with a warm LED strip under it
- box(g,'wood',F,y+6.45,Z(1125),F+.75,y+6.57,Z(1275),{col:lightOak});box(g,'emit',F+.08,y+6.43,Z(1130),F+.65,y+6.45,Z(1270),{col:C('#ffd9a0')});
+ box(g,'wood',F,y+6.45,Z(1147),F+.75,y+6.57,Z(1297),{col:lightOak});box(g,'emit',F+.08,y+6.43,Z(1152),F+.65,y+6.45,Z(1292),{col:C('#ffd9a0')});
  // low console on tapered legs: drawers either side, slatted centre door
- const cx1=F,cx2=F+1.3,z1=Z(1110),z2=Z(1290),L=z2-z1,y1=y+.5,y2=y+1.85;
+ const cx1=F,cx2=F+1.3,z1=Z(1132),z2=Z(1312),L=z2-z1,y1=y+.5,y2=y+1.85;
  box(g,'wood',cx1,y1,z1,cx2,y2,z2,{col:lightOak,solid:1});
  const a=z1+L*.33,b=z2-L*.33;box(g,'wood',cx2,y1+.12,a+.03,cx2+.01,y2-.12,b-.03,{col:darkW});
  for(let zz=a+.08;zz<b-.06;zz+=.13)box(g,'wood',cx2,y1+.12,zz,cx2+.03,y2-.12,zz+.06,{col:lightOak});
