@@ -24,8 +24,8 @@ for(const r of LR){r.on=true;const g=GROUPS[r.id==='terrace'?'roof':r.out?'gfc':
    const x=q[0]+w*((cx+.5)/inRow),z=q[1]+d*((cz+.5)/rows),b=new THREE.BoxGeometry(sz,.04,sz);b.translate(x,r.ceil-.03,z);geos.push(b);}
   r.pm=panelMat();const m=new THREE.Mesh(mergeGeometries(geos),r.pm);g.add(m);}}
 // light switch plates by each room's entrance
-for(const r of LR){if(r.out)continue;const o=OPEN.find(o=>['d','md','o','fd'].includes(o.s.t)&&sideRooms(o).includes(r));if(!o)continue;
- const [ra]=sideRooms(o),side=ra===r?-1:1,t=side<0?o.t1-.04:o.t2+.04,a=o.B+.75,y=LVY[r.lv]+4.2;
+for(const r of LR){if(r.out)continue;const o=OPEN.find(o=>['d','md','o','fd'].includes(o.s.t)&&!o.s.np&&sideRooms(o).includes(r));if(!o)continue;
+ const [ra]=sideRooms(o),side=ra===r?-1:1,t=side<0?o.t1-.04:o.t2+.04,a=o.s.pa?o.A-.75:o.B+.75,y=LVY[r.lv]+4.2;
  const plate=new THREE.Mesh(new THREE.BoxGeometry(o.hz?.3:.06,.45,o.hz?.06:.3),new THREE.MeshStandardMaterial({color:0xf4f2ee,roughness:.5}));
  const dot=new THREE.Mesh(new THREE.BoxGeometry(o.hz?.08:.08,.08,o.hz?.08:.08),new THREE.MeshStandardMaterial({color:0x222222,emissive:0x77ff99,emissiveIntensity:1.5}));
  o.hz?(plate.position.set(a,y,t),dot.position.set(a,y+.1,t+side*.03)):(plate.position.set(t,y,a),dot.position.set(t+side*.03,y+.1,a));
