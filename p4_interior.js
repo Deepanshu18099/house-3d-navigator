@@ -123,7 +123,7 @@ function wing(lv){const g=gOf(lv),y=LVY[lv];
   const xc=(xa+xb)/2;box(g,'fabric',xc-.55,y+1.35,zw-2.25,xc+.55,y+1.6,zw-1.25,{col:C('#b8a48c'),solid:1});box(g,'metal',xc-.08,y,zw-1.86,xc+.08,y+1.35,zw-1.7);}
  wc(g,y,[2205,1170,2255,1274],'N');vanity(g,y,[2290,1215,2368,1274],'N');screenG(g,y,X(2470),Z(1100),X(2470)+.04,Z(1274));head(g,y,X(2580),Z(1190));
  bed(g,y,[2200,1312,2476,1620],'S',C('#a9b5a0'),C('#6d7b72'));side(g,y,[2130,1312,2195,1375]);side(g,y,[2480,1312,2545,1375]);
- wardrobe(g,y,[2552,1585,2644,1819],'W',C('#cdb79c'));table(g,y,[2030,1745,2215,1819],2.5);chair(g,y,[2085,1680,2155,1740],'S',C('#6d7b72'));rug(g,y,[2150,1450,2520,1760],C('#d6d0c2'));
+ wardrobe(g,y,[2552,1585,2644,1819],'W',C('#cdb79c'));   // glass-doors: 3 doorstable(g,y,[1975,1745,2160,1819],2.5);chair(g,y,[2030,1680,2100,1740],'S',C('#6d7b72'));rug(g,y,[2150,1450,2520,1760],C('#d6d0c2'));
  art(lv,X(2140)-.04,Z(1040),'W',2,2.6,5,lv+1);}
 wing(0);wing(1);
 // first floor: bedroom washroom, open terrace, balcony
