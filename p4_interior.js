@@ -144,6 +144,14 @@ art(0,SX3-.04,Z(1235),'W',4.6,2.8,5.5,0);
  // puja
  womanFloor(g,X(868)+2.1,y,Z(1102),'-x',C('#d08a3a'));   // glass-doors: 5'-6" woman sitting cross-legged facing the mandir
  bp(g,'white',[828,1040,868,1165],y,y+2.6,{solid:1});box(g,'wood',X(828),y+2.6,Z(1035),X(828)+.15,y+7,Z(1170));box(g,'emit',X(828)+.15,y+3.4,Z(1085),X(828)+.25,y+4.6,Z(1120),{col:C('#ffcf8a')});
+ {// guest-door-lounge: wooden jaali between the foyer and the puja (the wall is gone): posts, ceiling beam and plinth, with a simple square lattice you can see through
+  const lo=C('#ffffff'),x0=X(828),x1=X(1050),zc=Z(1002.5),top=y+10,xa=x0+.25,xb=x1-.33,ya=y+.33,yb=top-.33;
+  box(g,'wood',x0,y,zc-.14,xa,top,zc+.14,{col:lo});box(g,'wood',xb,y,zc-.14,x1,top,zc+.14,{col:lo});
+  box(g,'wood',xa,yb,zc-.14,xb,top,zc+.14,{col:lo});box(g,'wood',xa,y,zc-.14,xb,ya,zc+.14,{col:lo});
+  const nx=8,px=(xb-xa)/nx,ny=Math.round((yb-ya)/px),py=(yb-ya)/ny;
+  for(let i=1;i<nx;i++){const c=xa+i*px;box(g,'wood',c-.05,ya,zc-.1,c+.05,yb,zc+.1,{col:lo});}
+  for(let j=1;j<ny;j++){const c=ya+j*py;box(g,'wood',xa,c-.05,zc-.085,xb,c+.05,zc+.085,{col:lo});}
+  SOLIDS.push({x1:x0,x2:x1,z1:zc-.14,z2:zc+.14,y1:y,y2:top});FURN.push({lv:0,k:'box',r:[x0,zc-.14,x1,zc+.14]});}
  // drawing room
  // glass-doors: sofa under the north window facing the TV, armchair by the verandah door, bed against the west wall, side table without a lamp
  sofa(g,y,[755,1700,995,1815],'N',C('#8e9a8a'));table(g,y,[815,1560,940,1650],1.3);chair(g,y,[648,1400,748,1500],'E',C('#8e9a8a'));
