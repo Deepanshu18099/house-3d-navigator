@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>House 3D navigator</title>
+<meta name="claude:search" content="A walkable 3D model of a two-storey house with design branches, like git branches. A tree of variants lets you switch between design experiments, such as mirrored stairs, and keep your position to compare them. Each branch is a full 3D walkthrough with a street gate, rooms, stairs to the first floor, a minimap and a drone view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pn:light-dark(rgba(249,245,238,.97),rgba(27,28,30,.96));--ink:light-dark(#211f1c,#efe8dc);--mut:light-dark(#6a635a,#b3ab9e);--ac:#8a5130;--ac2:light-dark(#efe2d1,#3b2c22);--ln:light-dark(rgba(0,0,0,.13),rgba(255,255,255,.15))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#e9e2d6;color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#view{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#br{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center}
+#pill{display:flex;align-items:center;gap:8px;background:var(--pn);border:1px solid var(--ln);border-radius:22px;padding:7px 16px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.18);min-height:42px}
+#pill small{color:var(--mut);font-weight:600}
+#pill svg{flex:none}
+#panel{display:none;margin-top:8px;width:min(400px,calc(100vw - 24px));max-height:72vh;overflow:auto;background:var(--pn);border:1px solid var(--ln);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:14px 16px}
+#panel.open{display:block}
+#panel h2{font-size:16px;margin:0 0 2px}
+#panel p{margin:0 0 10px;color:var(--mut);font-size:13px}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:14px;padding-left:18px;border-left:2px solid var(--ln)}
+.tree li{position:relative;margin:7px 0}
+.tree ul>li::before{content:'';position:absolute;left:-18px;top:22px;width:16px;border-top:2px solid var(--ln)}
+.node{width:100%;text-align:left;border:1px solid var(--ln);background:transparent;border-radius:10px;padding:8px 11px;display:grid;gap:1px}
+.node:hover{border-color:var(--ac)}
+.node.on{border-color:var(--ac);background:var(--ac2)}
+.node b{font-size:14.5px;display:flex;align-items:center;gap:6px}
+.node .t{font-weight:600}
+.node .n{font-size:13px;color:var(--mut)}
+.node .m{font-size:12px;color:var(--mut)}
+.tag{font-size:11px;font-weight:800;color:#fff;background:var(--ac);border-radius:10px;padding:1px 8px}
+</style>
+<iframe id="view" title="3D house view"></iframe>
+<div id="br">
+ <button id="pill" aria-expanded="false" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3.5-11.2 7"/></svg><span id="cur">main</span><small id="cnt"></small><span aria-hidden="true">▾</span></button>
+ <div id="panel" role="dialog" aria-label="Design branches">
+  <h2>Design branches</h2>
+  <p>Pick a branch to walk it. Your position and view carry over, so you can compare the same spot.</p>
+  <ul class="tree" id="tree"></ul>
+ </div>
+</div>
+<script>
+{
+const BR=[{"name": "approved", "parent": "main", "title": "Approved changes", "notes": "Accepted changes on the base: lounge open to the foyer and passage with the dark-wood TV wall; common washroom door from the lounge 9\" off the TV wall, washroom 7'-0\" x 8'-0\" with no glass screen; straight guest-room wall, 5'-6\" guest windows, wardrobe in the north-east corner; puja 4'-0\" x 4'-6\" open to a 4'-6\" passage; jangla 5'-0\" square in the terrace floor over the lounge; no skylight, roller curtains on the tall windows; U-shaped kitchen with the fridge in the corner and the sink under the east window; solid corners on the terrace and balcony railings; 5'-6\" figures for scale; no first-floor washroom for the secondary bedroom (open terrace there); the lobby opens onto the terrace over the lounge; no pergola", "date": "2026-12-22", "subject": "Chajja edge band runs the full north side, now that the first-floor washroom is gone", "commits": 31}, {"name": "glass-doors", "parent": "washroom-from-hall", "title": "Glass main door, wider windows, closed upper hall", "notes": "Main entrance: glass doors that open as you approach plus the wooden doors as a second pair (F); wider windows where the walls allow; first floor: closed hall over the lounge that the stairs open into, arch to the bedroom lobby, door to the terrace; lounge: the foyer opening and the passage wall are gone (open up to the ceiling, no chaukhat) and the TV sits on a pale-oak partition that extends from the drawing-room wall, with an open display column, floating shelf and low console; terrace and balcony railings get solid wall at their corners, as in the design image; kitchen: fridge in the north-east corner, sink beside it under the 4'-2\" east window, hob and chimney on the south wall beside a 2'-6\" window, cabinets on the rest; 5'-6\" women figures for scale: cooking at the hob, sitting on the lounge sofa, sitting at the puja", "date": "2026-12-22", "subject": "Merge branch 'washroom-from-hall' into glass-doors", "commits": 36}, {"name": "guest-door-lounge", "parent": "approved", "title": "Guest room door from the lounge", "notes": "From approved: the guest room opens off the lounge through a 3'-0\" door by the washroom corner (no door from the passage); the TV wall is one 6'-0\" wooden panel from the foyer opening to that door, with the 55\" TV, shelf and console in its centre and fluted dark-wood strips either side (no open display column); the picture moves over the guest bed; a wooden jaali (simple see-through square lattice) replaces the wall between the foyer and the puja", "date": "2026-12-23", "subject": "guest-door-lounge: wooden jaali (simple see-through square lattice) instead of the wall between the foyer and the puja", "commits": 3}, {"name": "main", "parent": null, "title": "Agreed design", "notes": "Open first floor with hall-size chajja, continuous under-stair unit, guest bed, site with road on the south", "date": "2026-12-22", "subject": "Walls stop a hair under the slab above (no flicker streaks on terrace floors)", "commits": 29}, {"name": "mirror-stairs", "parent": "main", "title": "Stairs mirrored", "notes": "U-stair reversed: starts at the lounge line with the long flight on the west side, arrives over the short flight on the kitchen side onto a first-floor gallery; kitchen opening fully open", "date": "2026-12-22", "subject": "Merge branch 'main' into mirror-stairs", "commits": 4}, {"name": "no-ff-bedroom", "parent": "approved", "title": "First floor: master suite only", "notes": "The first-floor secondary bedroom and its washroom are removed: open terrace over the ground-floor bedroom wing, with parapets and solid railing corners; the lobby's door opens onto this north terrace; the roof covers the master suite only, with a new column under the corner of the chajja", "date": "2026-12-22", "subject": "No door to the north terrace (the lobby is open to the terrace already); chajja edge meets the east band", "commits": 2}, {"name": "washroom-from-hall", "parent": "mirror-stairs", "title": "Washroom door from the hall", "notes": "Common washroom entered from the lounge corner by the TV wall; door from the guest room removed", "date": "2026-12-22", "subject": "Merge branch 'mirror-stairs' into washroom-from-hall", "commits": 2}];
+const $=id=>document.getElementById(id),F=$('view'),panel=$('panel'),pill=$('pill');
+const names=new Set(BR.map(b=>b.name));
+const kids=p=>BR.filter(b=>(names.has(b.parent)?b.parent:null)===p);
+let cur=null;
+function node(b){const li=document.createElement('li'),bt=document.createElement('button');bt.className='node'+(b.name===cur?' on':'');bt.type='button';
+ const t=document.createElement('b');t.textContent=b.name;if(b.name===cur){const s=document.createElement('span');s.className='tag';s.textContent='viewing';t.appendChild(s);}
+ const ti=document.createElement('span');ti.className='t';ti.textContent=b.title||'';
+ const n=document.createElement('span');n.className='n';n.textContent=b.notes||'';
+ const m=document.createElement('span');m.className='m';m.textContent=`${b.commits} commit${b.commits===1?'':'s'}${b.parent?' on top of '+b.parent:''} · last change ${b.date}`;
+ bt.append(t,ti,n,m);bt.onclick=()=>{go(b.name);};li.appendChild(bt);
+ const ch=kids(b.name);if(ch.length){const ul=document.createElement('ul');ch.forEach(c=>ul.appendChild(node(c)));li.appendChild(ul);}return li;}
+function render(){$('tree').replaceChildren(...kids(null).map(node));$('cur').textContent=cur;$('cnt').textContent=`${BR.length} branch${BR.length===1?'':'es'}`;}
+function view(){try{const n=F.contentWindow.__nav;if(!n||!F.contentWindow.__ready)return null;const P=n.P;return {x:P.x,z:P.z,feet:P.feet,yaw:P.yaw,pitch:P.pitch};}catch(e){return null;}}
+function load(name){const v=view();cur=name;render();F.src='branches/'+name+'.html';
+ F.onload=()=>{let t=0;const iv=setInterval(()=>{t++;try{const w=F.contentWindow;if(w.__ready){clearInterval(iv);
+   if(v){const s=w.document.getElementById('start');if(s)s.style.display='none';Object.assign(w.__nav.P,v,{camY:v.feet+5.4,vy:0});}
+   w.document.getElementById('c')?.focus();}}catch(e){clearInterval(iv);}if(t>300)clearInterval(iv);},100);};}
+function go(name){panel.classList.remove('open');pill.setAttribute('aria-expanded','false');if(name===cur){F.focus();return;}if(location.hash!=='#'+name)location.hash=name;else load(name);}
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));const name=names.has(h)?h:(names.has('main')?'main':BR[0]?.name);if(name&&name!==cur)load(name);}
+pill.onclick=()=>{const o=panel.classList.toggle('open');pill.setAttribute('aria-expanded',String(o));};
+addEventListener('keydown',e=>{if(e.key==='Escape'){panel.classList.remove('open');pill.setAttribute('aria-expanded','false');}});
+addEventListener('hashchange',fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
