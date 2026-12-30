@@ -1,13 +1,13 @@
 // ---------- doors, windows, openings
 const DOORS=[];
-const doorMat=new THREE.MeshStandardMaterial({map:tWoodP,roughness:.55}),hMat=new THREE.MeshStandardMaterial({color:0xcccccc,metalness:1,roughness:.2});
+const doorMat=new THREE.MeshStandardMaterial({map:tWoodP,roughness:.55}),winFrameMat=new THREE.MeshStandardMaterial({color:0x1d1e20,metalness:.6,roughness:.4}),hMat=new THREE.MeshStandardMaterial({color:0xcccccc,metalness:1,roughness:.2});
 const glassLeafMat=MAT.glass.clone();glassLeafMat.vertexColors=false;
 function leaf(len,ht,hz,dir,glass){const geo=hz?new THREE.BoxGeometry(len,ht,.14):new THREE.BoxGeometry(.14,ht,len);
  hz?geo.translate(dir*len/2,ht/2,0):geo.translate(0,ht/2,dir*len/2);
  const m=new THREE.Mesh(geo,glass?glassLeafMat:doorMat);m.castShadow=!glass;
  const hg=hz?new THREE.BoxGeometry(.06,.5,.3):new THREE.BoxGeometry(.3,.5,.06);const hp=len-.3;hz?hg.translate(dir*hp,3.4,0):hg.translate(0,3.4,dir*hp);
  const grp=new THREE.Group();grp.add(m,new THREE.Mesh(hg,hMat));
- if(glass){const fm=new THREE.MeshStandardMaterial({color:0x1d1e20,metalness:.6,roughness:.4});
+ if(glass){const fm=winFrameMat;   // glass-door frames follow the window-frame colour
   for(const [u1,u2,v1,v2] of [[0,len,0,.25],[0,len,ht-.25,ht],[0,.2,0,ht],[len-.2,len,0,ht],[0,len,2.9,3.05]]){
    const bg=hz?new THREE.BoxGeometry(u2-u1,v2-v1,.16):new THREE.BoxGeometry(.16,v2-v1,u2-u1);const mu=dir*(u1+u2)/2,mv=(v1+v2)/2;
    hz?bg.translate(mu,mv,0):bg.translate(0,mv,mu);const e=new THREE.Mesh(bg,fm);e.castShadow=true;grp.add(e);}}
@@ -31,16 +31,43 @@ function along(o,a1,a2,t1,t2,y1,y2,k,col,g){g=g||gOf(o.lv);o.hz?box(g,k,a1,y1,t1
 function frameRing(o,t1,t2,w,k,g){const y1=o.y0+o.sill,y2=o.y0+o.head;
  along(o,o.A-w,o.A,t1,t2,o.sill?y1-w:y1,y2+w,k,0,g);along(o,o.B,o.B+w,t1,t2,o.sill?y1-w:y1,y2+w,k,0,g);along(o,o.A,o.B,t1,t2,y2,y2+w,k,0,g);if(o.sill)along(o,o.A,o.B,t1,t2,y1-w,y1,k,0,g);}
 const BLK=C('#1d1e20');
+// ---------- windows: each is its own object, built in both types - classic (side-hung shutters meeting at the middle)
+// and sliding (twin-track frame, two panels overlapping at the middle); the window-type switch shows one per window
+const WINS=[];
+function wGeo(L){const P=[],N=[],U=[],I=[];
+ for(const [x1,y1,z1,x2,y2,z2] of L)for(const [q,n] of [[[[x2,y1,z2],[x2,y1,z1],[x2,y2,z1],[x2,y2,z2]],[1,0,0]],[[[x1,y1,z1],[x1,y1,z2],[x1,y2,z2],[x1,y2,z1]],[-1,0,0]],
+   [[[x1,y1,z2],[x2,y1,z2],[x2,y2,z2],[x1,y2,z2]],[0,0,1]],[[[x2,y1,z1],[x1,y1,z1],[x1,y2,z1],[x2,y2,z1]],[0,0,-1]],
+   [[[x1,y2,z2],[x2,y2,z2],[x2,y2,z1],[x1,y2,z1]],[0,1,0]],[[[x1,y1,z1],[x2,y1,z1],[x2,y1,z2],[x1,y1,z2]],[0,-1,0]]]){
+  const b=P.length/3;for(const p of q){P.push(...p);N.push(...n);U.push((n[0]?p[2]:p[0])/2,(n[1]?p[2]:p[1])/2);}I.push(b,b+1,b+2,b,b+2,b+3);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);return g;}
+function addWindow(o,y1,y2){const c=o.c,A=o.A,B=o.B,W=B-A,f=.12,s=.09,q1=y1+f,q2=y2-f,ym=(q1+q2)/2;
+ const bx=(L,a1,a2,t1,t2,b1,b2)=>L.push(o.hz?[a1,b1,t1,a2,b2,t2]:[t1,b1,a1,t2,b2,a2]);
+ const sash=(L,a,b,t1,t2)=>{bx(L,a,b,t1,t2,q1,q1+s);bx(L,a,b,t1,t2,q2-s,q2);bx(L,a,a+s,t1,t2,q1,q2);bx(L,b-s,b,t1,t2,q1,q2);};
+ // classic: outer frame, one shutter (narrow windows) or two meeting at the middle, lever handles by the meeting stiles
+ const K=[];bx(K,A,B,c-.08,c+.08,y1,q1);bx(K,A,B,c-.08,c+.08,q2,y2);bx(K,A,A+f,c-.08,c+.08,y1,y2);bx(K,B-f,B,c-.08,c+.08,y1,y2);
+ const n=W>2.6?2:1,sw=(W-2*f)/n;
+ for(let i=0;i<n;i++){const a=A+f+i*sw,b=a+sw;sash(K,a,b,c-.06,c+.06);const hx=n===2&&i?a+s+.05:b-s-.05;
+  for(const d of [-1,1]){bx(K,hx-.025,hx+.025,c+d*.06,c+d*.1,ym-.12,ym+.12);bx(K,hx-.025,hx+.025,c+d*.08,c+d*.1,ym+.08,ym+.12);}}
+ // sliding: deep twin-track frame, two panels on separate tracks overlapping 3" at the middle, pull bars on the leading edges
+ const S=[],m=(A+B)/2,ov=.125;bx(S,A,B,c-.1,c+.1,y1,q1);bx(S,A,B,c-.1,c+.1,q2,y2);bx(S,A,A+f,c-.1,c+.1,y1,y2);bx(S,B-f,B,c-.1,c+.1,y1,y2);
+ bx(S,A+f,B-f,c-.005,c+.005,y1,q1+.04);bx(S,A+f,B-f,c-.005,c+.005,q2-.04,y2);   // the rail between the two tracks
+ for(const [a,b,t1,t2,lead] of [[A+f,m+ov,c-.085,c-.015,1],[m-ov,B-f,c+.015,c+.085,0]]){sash(S,a,b,t1,t2);
+  const hx=lead?b-s-.04:a+s+.04,t=lead?t1:t2,d=lead?-1:1;bx(S,hx-.02,hx+.02,Math.min(t,t+d*.05),Math.max(t,t+d*.05),ym-.4,ym+.4);}
+ const grp=GROUPS[gOf(o.lv)],classic=new THREE.Mesh(wGeo(K),winFrameMat),slide=new THREE.Mesh(wGeo(S),winFrameMat);
+ const w={id:`${o.lv}:${Math.round(A*12)}:${Math.round(c*12)}:${o.hz?'h':'v'}`,classic,slide};classic.userData.win=slide.userData.win=w;
+ const p=[[A,y1,c-.12],[B,y2,c+.12]].map(([a,y,t])=>o.hz?new THREE.Vector3(a,y,t):new THREE.Vector3(t,y,a));
+ w.box=new THREE.Box3().setFromPoints(p);slide.visible=false;grp.add(classic,slide);WINS.push(w);}
 // chaukhat: the same door frame on every door and arched opening - lining through the wall plus a 4" face frame on both sides
 function chaukhat(o,w=.33){const y0=o.y0,y2=o.y0+o.head;for(const [p,q] of [[o.t1-.07,o.t1],[o.t2,o.t2+.07]]){along(o,o.A-w,o.A,p,q,y0,y2+w,'chk');along(o,o.B,o.B+w,p,q,y0,y2+w,'chk');along(o,o.A-w,o.B+w,p,q,y2,y2+w,'chk');}
  along(o,o.A,o.A+.045,o.t1,o.t2,y0,y2,'chk');along(o,o.B-.045,o.B,o.t1,o.t2,y0,y2,'chk');along(o,o.A,o.B,o.t1,o.t2,y2-.045,y2,'chk');}
 for(const o of OPEN){const t=o.s.t,[ra,rb]=sideRooms(o);const extNeg=!ra||ra.out,extPos=!rb||rb.out;
  const fT1=o.t1,fT2=o.t2,c=o.c;
  if(t==='w'||t==='v'){const y1=o.y0+o.sill,y2=o.y0+o.head;
-  // black frame + glass + mullion
-  along(o,o.A,o.B,c-.08,c+.08,y1,y1+.12,'metal');along(o,o.A,o.B,c-.08,c+.08,y2-.12,y2,'metal');
-  along(o,o.A,o.A+.12,c-.08,c+.08,y1,y2,'metal');along(o,o.B-.12,o.B,c-.08,c+.08,y1,y2,'metal');
-  if(o.B-o.A>2.6)along(o,(o.A+o.B)/2-.06,(o.A+o.B)/2+.06,c-.08,c+.08,y1,y2,'metal');
+  // frame: windows get their own object in both types (classic or sliding, chosen per window); ventilators keep a plain frame
+  if(t==='w')addWindow(o,y1,y2);
+  else{along(o,o.A,o.B,c-.08,c+.08,y1,y1+.12,'winf');along(o,o.A,o.B,c-.08,c+.08,y2-.12,y2,'winf');
+   along(o,o.A,o.A+.12,c-.08,c+.08,y1,y2,'winf');along(o,o.B-.12,o.B,c-.08,c+.08,y1,y2,'winf');}
   along(o,o.A,o.B,c-.015,c+.015,y1,y2,'glass');
   if(extNeg)frameRing(o,fT1-.12,fT1,.42,'gran');if(extPos)frameRing(o,fT2,fT2+.12,.42,'gran');
   const inside=extNeg?rb:ra,iT=extNeg?fT2:fT1,s=extNeg?1:-1;
@@ -55,8 +82,8 @@ for(const o of OPEN){const t=o.s.t,[ra,rb]=sideRooms(o);const extNeg=!ra||ra.out
 // tall stair windows (span both floors)
 for(const [a,b] of [[1462,1573],[1642,1756]]){const x1=X(a),x2=X(b),z=Z(208),y1=F0+7.5,y2=F1+9;
  box('ff','glass',x1,y1,z-.015,x2,y2,z+.015);
- for(const yy of [y1,F1-.6,F1+3,F1+6,y2-.12])box('ff','metal',x1,yy,z-.08,x2,yy+.12,z+.08);
- box('ff','metal',x1,y1,z-.08,x1+.12,y2,z+.08);box('ff','metal',x2-.12,y1,z-.08,x2,y2,z+.08);}
+ for(const yy of [y1,F1-.6,F1+3,F1+6,y2-.12])box('ff','winf',x1,yy,z-.08,x2,yy+.12,z+.08);
+ box('ff','winf',x1,y1,z-.08,x1+.12,y2,z+.08);box('ff','winf',x2-.12,y1,z-.08,x2,y2,z+.08);}
 
 // ---------- plinth, floors, slabs, roofs
 for(const r of [[811,192,2678,1853],[608,1193,811,1853],[452,379,811,1193],[452,1193,608,1223]])bp('gf','granG',r,0,F0,{walk:1,f:'xXzZY',fk:{Y:'marble'}});
